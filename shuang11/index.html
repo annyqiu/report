@@ -3,20 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>白牌美妆 · 双11增长指南</title>
+<title>白牌美妆 · 大促专区</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
          background: linear-gradient(160deg, #7A1220 0%, #B3272F 45%, #E4572E 100%);
          min-height: 100vh; padding: 40px 20px 60px; color: #fff; }
   .container { max-width: 900px; margin: 0 auto; }
-  .hero { text-align: center; margin-bottom: 40px; }
+  .hero { text-align: center; margin-bottom: 26px; }
   .badge { display: inline-block; background: rgba(255,255,255,.16); border: 1px solid rgba(255,225,160,.45);
            color: #FFE7A3; font-size: 12px; font-weight: 700; letter-spacing: 2px;
            padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; }
   h1 { font-size: 32px; font-weight: 800; letter-spacing: 1px; margin-bottom: 12px;
        text-shadow: 0 2px 12px rgba(0,0,0,.18); }
   .sub { font-size: 14px; color: rgba(255,255,255,.82); line-height: 1.7; }
+  .mod-title { margin: 36px 0 14px; font-size: 18px; font-weight: 800; letter-spacing: .5px; color: #fff;
+               display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .mod-title::before { content: ""; width: 5px; height: 18px; border-radius: 2px; background: #FFC94D; align-self: center; }
+  .mod-note { font-size: 11.5px; font-weight: 500; color: rgba(255,255,255,.72); letter-spacing: 0; }
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
   .card { display: block; background: rgba(255,255,255,.97); border-radius: 14px; padding: 24px 22px;
           text-decoration: none; color: #3A1220; box-shadow: 0 10px 28px rgba(60,10,15,.22);
@@ -49,6 +53,15 @@
         font-size: 13px; font-weight: 700; color: #B3272F; }
   .go::after { content: "→"; transition: transform .18s ease; }
   .card:hover .go::after { transform: translateX(4px); }
+  .card.slot { background: rgba(255,255,255,.10); border: 1.5px dashed rgba(255,255,255,.42);
+               box-shadow: none; cursor: default; color: #fff; }
+  .card.slot::before { display: none; }
+  .card.slot:hover { transform: none; box-shadow: none; }
+  .card.slot .no { color: #FFE7A3; }
+  .card.slot h2 { color: #fff; }
+  .card.slot .desc { color: rgba(255,255,255,.72); }
+  .card.slot .go { color: rgba(255,255,255,.6); }
+  .card.slot .go::after { content: ""; }
   .tip { margin-top: 34px; text-align: center; font-size: 12px; color: rgba(255,255,255,.7); line-height: 1.8; }
   .sec-title { margin: 38px 0 14px; font-size: 14px; font-weight: 800; letter-spacing: 1px; color: #FFE7A3;
                display: flex; align-items: center; gap: 10px; }
@@ -60,19 +73,47 @@
   .links a:hover { background: rgba(255,255,255,.24); transform: translateY(-2px); }
   .links .lk { margin-left: auto; font-size: 13px; color: rgba(255,255,255,.75); }
   .links .sub2 { display: block; font-size: 11.5px; font-weight: 500; color: rgba(255,255,255,.68); margin-top: 3px; }
+  .back { display: inline-block; margin-top: 22px; font-size: 12.5px; color: rgba(255,255,255,.78); text-decoration: none; }
+  .back:hover { color: #fff; }
 </style>
 </head>
 <body>
 <div class="container">
   <div class="hero">
-    <span class="badge">2026 · 双11 专题</span>
-    <h1>白牌美妆 · 双11增长指南</h1>
-    <p class="sub">从平台政策到人货场落地，再到真实商家增长案例 —— 四份材料一次对齐</p>
+    <span class="badge">2026 · 大促专区</span>
+    <h1>白牌美妆 · 大促专区</h1>
+    <p class="sub">双12&amp;年终狂欢 / 双11增长指南 —— 活动政策、报名玩法与真实案例合集，持续更新</p>
   </div>
 
+  <p class="mod-title" id="d12">双12&amp;年终狂欢 <span class="mod-note">报名窗口 12.4-12.30 · 后续内容持续更新</span></p>
+  <div class="cards">
+    <!-- 新增双12期次：复制下面这张 <a class="card"> 卡片，插入到本注释之前；同时把 NEW 角标移到最新一条，并按需删掉一张预留卡 -->
+    <a class="card" href="../d12-year-end-campaign.html">
+      <span class="tag-new">NEW</span>
+      <div class="no">第一期</div>
+      <h2>【双12&amp;年终狂欢·第一期】报名开启！活动节奏与玩法全解</h2>
+      <p class="desc">活动窗口 12.4-12.30；活动节奏、小店玩法、补贴规则、满减券额、双11白牌满减案例与高效参与打法一次讲清。</p>
+      <span class="go">查看报告</span>
+    </a>
+
+    <div class="card slot">
+      <div class="no">第二期 · 预留</div>
+      <h2>后续内容待上线</h2>
+      <p class="desc">下一期双12&amp;年终狂欢材料上线后，直接替换这张预留卡；新的期次始终排在最前。</p>
+      <span class="go">待更新</span>
+    </div>
+
+    <div class="card slot">
+      <div class="no">更多期次 · 预留</div>
+      <h2>持续更新</h2>
+      <p class="desc">玩法复盘、案例与扶持信息等内容可继续在此模块下追加，模块结构不用改。</p>
+      <span class="go">预留位</span>
+    </div>
+  </div>
+
+  <p class="mod-title" id="shuang11">双11增长指南 <span class="mod-note">四份材料 · 倒序排列</span></p>
   <div class="cards">
     <a class="card" href="../baipai_beauty_double11_growth_guide_02.html">
-      <span class="tag-new">NEW</span>
       <div class="no">第三期</div>
       <h2>【双11增长指南·第三期】白牌扶持加码，单日最高5倍扶持金</h2>
       <p class="desc">最新扶持政策加码解读：白牌商家如何借势把 GMV 做到 2 倍以上。</p>
@@ -122,6 +163,7 @@
   </div>
 
   <p class="tip">数据来源：腾讯广告视频号直播 · 本土美妆行业<br>如需完整材料，可联系行业运营获取</p>
+  <a class="back" href="../nav.html">← 返回报告中心</a>
 </div>
 </body>
 </html>
