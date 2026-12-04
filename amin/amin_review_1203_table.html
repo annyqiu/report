@@ -1,0 +1,464 @@
+<!DOCTYPE html><html lang="zh-CN"><head><script>(function(){window.__idata_artifact_error__=[];function _record(t){t=String(t==null?'unknown error':t).slice(0,5000);window.__idata_artifact_error__.push(t);try{window.parent&&window.parent.postMessage({type:'artifact-error',message:t.slice(0,500)},'*');}catch(_e){}}window.addEventListener('error',function(ev){var parts=[];if(ev.error&&(ev.error.stack||ev.error.message)){parts.push(String(ev.error.stack||ev.error.message));}else{parts.push(ev.message||'Unknown error');}if(ev.filename){parts.push('\n(at '+ev.filename+':'+(ev.lineno||'?')+':'+(ev.colno||'?')+')');}_record(parts.join('\n'));},true);window.addEventListener('unhandledrejection',function(ev){var r=ev.reason;_record((r&&(r.stack||r.message))||r||'Unhandled Promise rejection');});})();</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿敏 · 竞价广告复盘（11.16-11.29）</title>
+<style>
+:root{
+  --blue:#2B5CE6;--blue-d:#1B3FA8;--ink:#0F172A;--ink2:#334155;--muted:#64748B;
+  --line:#E6EBF3;--bg:#F4F6FA;--green:#0E9F6E;--red:#DC2626;--amber:#D97706;--violet:#7C5CF0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 26px}
+.hero{background:linear-gradient(135deg,#111C4E 0%,#2B5CE6 58%,#1B3FA8 100%);color:#fff;padding:40px 0 34px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 68%)}
+.hero h1{font-size:29px;font-weight:800;letter-spacing:.4px;line-height:1.3}
+.hero .meta{margin-top:9px;font-size:13px;color:rgba(255,255,255,.78)}
+.hero .meta i{font-style:normal;color:#fff;font-weight:700}
+.hero .tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:9px}
+.hero .tag{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:8px;
+  padding:8px 13px;font-size:12.5px;color:rgba(255,255,255,.92)}
+.hero .tag b{font-size:16px;font-weight:800;color:#fff;margin:0 3px;letter-spacing:.3px}
+.hero .tag b.g{color:#7EF0C4}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:center;gap:11px;margin-bottom:6px}
+.sec-h .n{width:28px;height:28px;border-radius:9px;background:var(--blue);color:#fff;font-size:13px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.sec-h h2{font-size:19px;font-weight:800;letter-spacing:.3px}
+.sec-h .hint{margin-left:auto;font-size:12px;color:var(--muted)}
+.take{background:linear-gradient(90deg,#EEF3FF,#F7F9FF 70%,#fff);border-left:4px solid var(--blue);
+  border-radius:0 10px 10px 0;padding:13px 18px;font-size:13.8px;color:#1E2A45;line-height:1.72;margin:12px 0 18px}
+.take b{color:var(--blue-d)}
+.take .warn{color:var(--red);font-weight:800}
+.take .good{color:var(--green);font-weight:800}
+.card{background:#fff;border-radius:14px;padding:22px 24px;margin-bottom:16px;
+  box-shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -18px rgba(16,24,40,.28)}
+.card-h{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.card-h h3{font-size:15.5px;font-weight:800}
+.card-h span{font-size:12px;color:var(--muted)}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:#F8FAFF;border:1px solid #E7EDFA;border-radius:11px;padding:14px 15px}
+.kpi-l{font-size:12px;color:var(--muted);font-weight:600}
+.kpi-v{font-size:25px;font-weight:800;color:var(--blue-d);line-height:1.25;margin-top:3px;letter-spacing:.2px}
+.kpi-v small{font-size:12px;font-weight:600;color:var(--muted);margin-left:2px}
+.kpi-d{font-size:12px;font-weight:700;margin-top:5px}
+.kpi-d.pos{color:var(--green)} .kpi-d.neg{color:var(--red)}
+.kpi-s{color:var(--muted);font-weight:500;margin-left:6px}
+.cmp{margin-bottom:14px}
+.cmp:last-child{margin-bottom:0}
+.cmp-title{font-size:12.8px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.cmp-title em{font-style:normal;font-size:11.5px;color:var(--muted);font-weight:600;margin-left:8px}
+.cmp-row{display:flex;align-items:center;gap:9px;margin-bottom:5px}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;align-items:start}
+.cmp-grid .cmp{margin-bottom:0}
+.cmp-tag{font-size:10.5px;font-weight:800;color:var(--muted);width:28px;flex:none}
+.cmp-tag.me{color:var(--blue)}
+.track{flex:1;height:11px;background:#F1F4FA;border-radius:6px;overflow:hidden}
+.fill{display:block;height:100%;border-radius:6px}
+.fill.me{background:linear-gradient(90deg,#6E93F2,#2B5CE6)}
+.fill.bm{background:#D7DEEA}
+.stack{margin-top:4px}
+.stack-bar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid #EFF2F8}
+.stack-bar i{display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:#fff;
+  border-right:2px solid #fff;white-space:nowrap;overflow:hidden}
+.stack-bar i:last-child{border-right:none}
+.stack-lab{font-size:12px;font-weight:700;color:var(--ink2);margin:14px 0 6px;display:flex;justify-content:space-between}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:11px;font-size:11.5px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend em{width:9px;height:9px;border-radius:3px;display:inline-block}
+.note{display:flex;gap:10px;padding:12px 14px;border-radius:10px;font-size:12.8px;line-height:1.7;margin-top:14px}
+.note .ico{font-weight:900;flex:none}
+.note.red{background:#FEF4F4;border:1px solid #F9DADA;color:#8F1D1D}
+.note.green{background:#F1FBF6;border:1px solid #CDEEDD;color:#0B5E43}
+.note.blue{background:#F3F6FF;border:1px solid #DEE7FB;color:#1E3A8A}
+.note.amber{background:#FFFAF0;border:1px solid #F8E6C2;color:#7C4A03}
+.note b{font-weight:800}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.rooms.two{grid-template-columns:repeat(2,1fr)}
+.room{border:1px solid var(--line);border-radius:12px;padding:15px 16px;background:linear-gradient(180deg,#FBFCFE,#fff)}
+.room-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.room-h b{font-size:14px}
+.room-h .rk{font-size:10.5px;font-weight:800;color:#fff;background:#94A3B8;border-radius:5px;padding:1px 6px}
+.room-h .rk.t1{background:var(--blue)}
+.room-v{font-size:22px;font-weight:800;color:var(--ink)}
+.room-v small{font-size:11.5px;color:var(--muted);font-weight:600;margin-left:2px}
+.room-d{font-size:11.5px;font-weight:700;margin-top:2px}
+.room-d.pos{color:var(--green)} .room-d.neg{color:var(--red)}
+.room-m{margin-top:10px;padding-top:9px;border-top:1px dashed #E8EDF6;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.room-m b{color:var(--ink);font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:#F4F7FD;color:#3B4A66;font-weight:800;font-size:11.8px;text-align:left;padding:9px 10px;border-bottom:1px solid #E1E8F4}
+td{padding:9px 10px;border-bottom:1px solid #F1F4F9;color:var(--ink2)}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td b{color:var(--ink);font-weight:800}
+.tbl-wrap{overflow-x:auto}
+table.mini th{padding:6px 8px;font-size:11px}
+table.mini td{padding:6px 8px;font-size:11.8px}
+table.mini td[rowspan]{vertical-align:middle}
+.pill{font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.pill.g{color:#0B7A55;background:#E6F7F0}
+.pill.r{color:#9B1C1C;background:#FEF0F0}
+.pill.b{color:#1E40AF;background:#EEF3FF}
+.pill.n{color:#475569;background:#F1F5F9}
+.pri{font-size:11px;font-weight:800;border-radius:5px;padding:2px 7px;color:#fff}
+.pri.p0{background:#DC2626} .pri.p1{background:#D97706} .pri.p2{background:#64748B}
+details{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--blue-d);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";font-size:11px}
+details[open] summary::before{content:"▾ "}
+.footer{text-align:center;color:#94A3B8;font-size:11.5px;padding:34px 0 44px}
+.tabbar{display:flex;gap:12px;margin-top:34px}
+.tabbtn{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:14px 20px;text-align:left;
+  font-size:15px;font-weight:800;color:var(--ink2);cursor:pointer;display:flex;flex-direction:column;gap:4px;
+  box-shadow:0 1px 2px rgba(16,24,40,.05);transition:border-color .15s,box-shadow .15s;font-family:inherit}
+.tabbtn em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted)}
+.tabbtn:hover{border-color:#9DB4F0}
+.tabbtn.active{border-color:var(--blue);background:linear-gradient(135deg,#F0F4FF,#FFFFFF);color:var(--blue-d);
+  box-shadow:0 8px 22px -12px rgba(43,92,230,.5)}
+.tabbtn.active em{color:var(--blue)}
+.funnel{display:flex;align-items:stretch;gap:12px;margin:6px 0 2px}
+.fstage{flex:none;width:88px;background:#EEF3FE;border:1px solid #D9E3F8;border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;
+  font-size:12px;font-weight:800;color:#1E3A8A;text-align:center;line-height:1.4;position:relative}
+.fstage:not(:last-child)::after{content:"▸";position:absolute;right:-15px;top:50%;transform:translateY(-50%);
+  color:#9DB4F0;font-size:13px;font-weight:900;z-index:1}
+.fstep{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;overflow:hidden}
+.fstep .fnm{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.fstep .fformula{font-size:10px;color:var(--muted);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fstep .fvals{display:flex;align-items:baseline;gap:8px;margin-top:3px;white-space:nowrap}
+.fstep .fme{font-size:15.5px;font-weight:800;color:var(--blue-d)}
+.fstep .fbm{font-size:11px;color:var(--muted);font-weight:600}
+.fvd{margin-left:auto;font-size:10.5px;font-weight:800;border-radius:5px;padding:2px 8px;white-space:nowrap;flex:none}
+.fvd.ok{color:#0B7A55;background:#E6F7F0}
+.fvd.gap{color:#9B1C1C;background:#FEF0F0}
+.fstep.gap{border-color:#F2B8B8;background:#FFFBFB}
+.fchain{font-size:12px;color:var(--ink2);background:#F7F9FE;border:1px dashed #D5E0F5;border-radius:8px;
+  padding:9px 14px;margin-top:13px;font-weight:600;line-height:1.75}
+.fchain b{color:var(--blue-d)}
+.fchain .gap{color:var(--red);font-weight:800}
+.lc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 12px 8px;margin:6px 0 14px}
+.lc svg text{font-family:inherit}
+.lc-legend{display:flex;gap:18px;justify-content:center;align-items:center;margin-top:8px;
+  font-size:12px;color:var(--ink2);font-weight:600;flex-wrap:wrap}
+.lc-legend i{display:inline-block;width:20px;height:3.5px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.lc-legend .dim{color:var(--muted);font-weight:500;font-size:11px}
+/* ===== 流量结构 ROI 表（占比看条形图，ROI 单表） ===== */
+table.mini.flow th.num,table.mini.flow td.num{text-align:center}
+table.mini.flow td,table.mini.flow th{padding-left:6px;padding-right:6px}
+table.mini.flow th:first-child,table.mini.flow td:first-child{width:34%}
+table.mini.flow th.num{white-space:nowrap}
+/* ===== 对比/环比行：底色区分 + 负数红正数绿 ===== */
+/* 表格内的对比/环比行必须用 cmp-tr（cmp-row 是 .cmp 对比条的 flex 行，撞上会让 tr 变 flex 而错列） */
+table.mini tr.cmp-tr>td{background:#F1F5FB}
+table.mini tr.cmp-tr>td:first-child{font-weight:800;color:#334155}
+/* ===== 差于标杆/大盘的关键指标：粉色底突出 ===== */
+table.mini td.bad{background:#FDE8F1 !important;color:#9D174D !important;font-weight:800}
+@media (max-width:900px){.kpi-grid,.rooms{grid-template-columns:1fr}}
+
+.tcap{font-size:11px;color:#94A3B8;font-weight:600;margin:0 0 5px}
+table.mini.wide{min-width:100%}
+table.mini.wide th,table.mini.wide td{white-space:nowrap;padding:5px 7px}
+table.mini.wide th{font-size:10.5px}
+table.mini.wide td{font-size:11px}
+/* 宽表：不吸附首列（sticky 会遮挡/撑宽首列，用户明确不要） */
+table.mini.wide th:first-child,table.mini.wide td:first-child{background:#fff}
+table.mini.wide th:first-child{background:#F4F7FD}
+
+/* 流量结构两级表头（不横向滚动，红线 30） */
+table.mini.grp{table-layout:fixed;width:100%;min-width:0}
+table.mini.grp th,table.mini.grp td{white-space:normal;word-break:break-word;
+  overflow-wrap:anywhere;padding:5px 3px}
+table.mini.grp thead th{line-height:1.2;font-size:10px}
+table.mini.grp th.grp-h{text-align:center;font-weight:800;color:#334155;background:#F1F5FB;
+  border-bottom:1px solid #DCE3EF;letter-spacing:.3px}
+table.mini.grp thead tr:nth-child(2) th{font-weight:700;color:#475569;background:#F8FAFD}
+table.mini.grp tbody td{font-size:11px}
+table.mini.grp tbody td:first-child{font-size:10.5px}
+table.mini.grp tbody td:last-child{font-size:10.5px;line-height:1.3;color:#475569}
+</style></head><body>
+<div class="hero"><div class="wrap">
+  <h1>阿敏 · 竞价广告复盘</h1>
+  <div class="meta">复盘周期 11.16-11.29（14 天） ｜ 对比 11.02-11.15（14 天） ｜ 链路：直播 ｜ 对标：标杆客户</div>
+  <div class="tags">
+    <div class="tag" style="background:rgba(126,240,196,.2);border-color:rgba(126,240,196,.55);font-weight:800">表格版 · 完整数据表</div>
+    <span class="tag">直播日均 1.03 万 ▼86%</span>
+    <span class="tag">下单 ROI 2.36 ▼27%（门槛 2.5 的 94%）</span>
+    <span class="tag">素材点击率 3.19% ▲106% vs 标杆</span>
+    <span class="tag">14日退款 40% 高于大盘 33%</span>
+  </div>
+</div></div>
+<div class="wrap">
+<div class="sec">
+  <div class="sec-h"><span class="n">00</span><h2>一句话结论</h2><span class="hint">先看这三条，再看后面</span></div>
+  <div class="take">本期直播日均 1.03 万（环比 -86%）、下单 ROI 2.36（-27%）——<b>没有守住考核门槛 2.5，达成度只有 94%</b>。两间直播间一达标一未达标：高端护肤 2.77（111%）已过门槛，主力间麦珂娜-阿敏 2.13（85%）未达标，且承担 64% 的消耗。量的节奏也不稳：66% 的消耗压在 11-24、11-26 两天（5.10 + 4.44 万），开播只有 4 天 / 6 天。素材端钩子很强（点击率是标杆的 2.1 倍 / 1.4 倍），但<b>前 3 秒留不住人</b>（3s 完播 16% / 4% vs 标杆 37%）。</div>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-l">最大的成绩</div>
+      <div style="background:#F3FBF7;border:1px solid #CFEDDF;border-radius:10px;padding:12px 14px">
+        <div style="font-size:13.5px;font-weight:800;color:#0B6B4C;margin-top:6px;line-height:1.6">高端护肤已过门槛，承接链强于标杆</div>
+        <div style="font-size:12.2px;color:#3F6B5B;margin-top:6px;line-height:1.65">高端护肤 ROI 2.77 = 门槛 2.5 的 111%；两间素材 CVR 10.34% / 11.10% 均高于标杆 6.29%，人均观看 217 / 150 秒 vs 标杆 138 秒</div>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-l">最大的风险</div>
+      <div style="background:#FEF6F6;border:1px solid #F7D9D9;border-radius:10px;padding:12px 14px">
+        <div style="font-size:13.5px;font-weight:800;color:#9B1C1C;margin-top:6px;line-height:1.6">主力间 ROI 未达标，整体差 6%</div>
+        <div style="font-size:12.2px;color:#7C3B3B;margin-top:6px;line-height:1.65">麦珂娜-阿敏 ROI 2.13（门槛的 85%）、占 64% 消耗；整体 2.36（94%）——现在加量只会等比放大缺口</div>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-l">最硬的短板</div>
+      <div style="background:#FFFAF1;border:1px solid #F6E3BF;border-radius:10px;padding:12px 14px">
+        <div style="font-size:13.5px;font-weight:800;color:#8A5205;margin-top:6px;line-height:1.6">素材前 3 秒留存塌方</div>
+        <div style="font-size:12.2px;color:#7A5A28;margin-top:6px;line-height:1.65">3s 完播 16% / 4% vs 标杆 37%（低 57% / 90%）；新广告占比 6% / 1%（建议 10-30%），补新素材不足</div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="padding:14px 18px">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span style="font-size:13px;font-weight:800;color:#334155">策略路径</span>
+      <span class="pill r">P0 迁量到高端护肤 + 压主力间成本</span><span style="color:#94A3B8">→</span>
+      <span class="pill" style="background:#FFF7E8;color:#8A5205;border:1px solid #F6E3BF">P1 修素材前 3 秒</span><span style="color:#94A3B8">→</span>
+      <span class="pill n">P2 退款与店铺治理</span>
+    </div>
+  </div>
+  <div class="notes">
+        <div class="note green"><span class="ico">✓</span><span>高端护肤是本期唯一过门槛的组合：ROI 2.77（门槛 2.5 的 111%）、下单成本 229 元低于门槛上限 254 元，安全垫 11%；两间素材 CVR 10.34% / 11.10% 均高于标杆 6.29%，素材点击率 3.19% / 2.21% 是标杆 1.55% 的 2.1 倍 / 1.4 倍——承接与钩子都在标杆之上。</span></div>
+        <div class="note red"><span class="ico">!</span><span>主力间麦珂娜-阿敏 ROI 2.13 只有门槛的 85%，却承担 64% 消耗（0.66 万/日）——这是整体未达标的直接原因。两条达标路径：① 下单成本从 227 元压到 193 元（-15%）；② 客单价从 484 元抬到 568 元以上（+17%）。整体口径需把成本从 228 元压到 215 元（-6%）。两者没做到之前，加量只会等比放大缺口。</span></div>
+        <div class="note amber"><span class="ico">!</span><span>两个基建动作：① 新广告占比 6%（麦珂娜-阿敏）/ 1%（高端护肤），远低于 10-30% 的建议区间——补新素材不足会直接压低有效参竞素材数；② 3s 完播 16% / 4% vs 标杆 37%，素材平均时长 42 秒 / 7 秒（高端护肤 7 秒大概率口径异常，先核对）——前 3 秒钩子与点击后内容衔接是主修方向。</span></div>
+        <div class="note blue"><span class="ico">i</span><span>期望 ROI 门槛（红线口径）：阿敏考核 ROI＞2.5。达成度 = 本期 ROI ÷ 2.5 —— 整体 2.36（94%）、麦珂娜-阿敏 2.13（85%）、麦珂娜高端护肤 2.77（111%）。<b>客户侧只有高端护肤一处达标</b>；门槛对应下单成本上限：整体 215 元（现 228 元）、麦珂娜-阿敏 193 元（现 227 元）、高端护肤 254 元（现 229 元，已达标）。</span></div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-h"><span class="n">01</span><h2>成绩单</h2><span class="hint">本周期 vs 上周期</span></div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-l">日均消耗</div><div class="kpi-v">1.03<span class="kpi-s">万</span></div><div class="kpi-t">▼ 86%</div></div>
+    <div class="kpi"><div class="kpi-l">下单 ROI</div><div class="kpi-v">2.36</div><div class="kpi-t">▼ 27%</div></div>
+    <div class="kpi"><div class="kpi-l">点击率</div><div class="kpi-v">3.48<span class="kpi-s">%</span></div><div class="kpi-t">▼ 25%</div></div>
+    <div class="kpi"><div class="kpi-l">下单成本</div><div class="kpi-v">228<span class="kpi-s">元</span></div><div class="kpi-t">▼ 19%</div></div>
+    <div class="kpi"><div class="kpi-l">下单单价</div><div class="kpi-v">537<span class="kpi-s">元</span></div><div class="kpi-t">▼ 41%</div></div>
+    <div class="kpi"><div class="kpi-l">竞价 CPM</div><div class="kpi-v">269<span class="kpi-s">元</span></div><div class="kpi-t">▼ 22%</div></div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>1.1　直播链路成绩单</h3><span>本周期 14 天 vs 上周期 14 天</span></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>指标</th><th class="num">本周期</th><th class="num">上周期</th><th class="num">环比</th></tr></thead>
+      <tbody><tr><td>日均消耗(万)</td><td class="num">1.03</td><td class="num">7.34</td><td class="num"><b style="color:#DC2626">-86%</b></td></tr><tr><td>点击率</td><td class="num">3.48%</td><td class="num">4.63%</td><td class="num"><b style="color:#DC2626">-25%</b></td></tr><tr><td>下单率</td><td class="num"><b style="color:#0B7A55">3.40%</b></td><td class="num">2.62%</td><td class="num"><b style="color:#0B7A55">+29%</b></td></tr><tr><td>下单ROI</td><td class="num"><b style="color:#DC2626">2.36</b></td><td class="num">3.24</td><td class="num"><b style="color:#DC2626">-27%</b></td></tr><tr><td>下单成本(元)</td><td class="num"><b style="color:#0B7A55">228</b></td><td class="num">282</td><td class="num"><b style="color:#0B7A55">-19%</b></td></tr><tr><td>下单单价(元)</td><td class="num">537</td><td class="num">915</td><td class="num">-41%</td></tr><tr><td>竞价CPM(元)</td><td class="num">269</td><td class="num">343</td><td class="num">-22%</td></tr><tr><td>计价率</td><td class="num">0.73</td><td class="num">0.86</td><td class="num">-15%</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>成本端有改善：下单成本 228 元（-19%）、CPM 269 元（-22%）、下单率 3.40%（+29%）——点击之后的转化效率在提升，说明承接链路没坏。</span></div>
+          <div class="note red"><span class="ico">!</span><span>但 ROI 仍降 27% 至 2.36：下单单价 537 元（-41%）的下滑幅度大于下单成本（-19%），收入端掉得比成本快——这是 ROI 未达门槛 2.5 的核心原因，靠压成本只能补一部分，客单价必须同时稳住。</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>1.1b　分天日耗曲线</h3><span>本周期逐日直播日耗（万）· 14 天</span></div>
+    <div class="lc"><svg viewBox="0 0 860 252" width="100%" style="display:block" role="img" aria-label="分天日耗曲线图"><line x1="48" y1="18.0" x2="846" y2="18.0" stroke="#EDF1F7" stroke-width="1"/><text x="41" y="22.0" text-anchor="end" font-size="11" fill="#94A3B8">5.7</text><line x1="48" y1="69.0" x2="846" y2="69.0" stroke="#EDF1F7" stroke-width="1"/><text x="41" y="73.0" text-anchor="end" font-size="11" fill="#94A3B8">4.3</text><line x1="48" y1="120.0" x2="846" y2="120.0" stroke="#EDF1F7" stroke-width="1"/><text x="41" y="124.0" text-anchor="end" font-size="11" fill="#94A3B8">2.9</text><line x1="48" y1="171.0" x2="846" y2="171.0" stroke="#EDF1F7" stroke-width="1"/><text x="41" y="175.0" text-anchor="end" font-size="11" fill="#94A3B8">1.4</text><line x1="48" y1="222.0" x2="846" y2="222.0" stroke="#EDF1F7" stroke-width="1"/><text x="41" y="226.0" text-anchor="end" font-size="11" fill="#94A3B8">0.0</text><text x="48.0" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">11-16</text><text x="170.8" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">11-18</text><text x="293.5" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">11-20</text><text x="416.3" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">11-22</text><text x="539.1" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">11-24</text><text x="661.8" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">11-26</text><text x="784.6" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">11-28</text><text x="846.0" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">11-29</text><polyline points="48.0,222.0 109.4,222.0 170.8,188.1 232.2,189.5 293.5,206.6 354.9,222.0 416.3,222.0 477.7,222.0 539.1,39.9 600.5,172.0 661.8,63.4 723.2,182.0 784.6,222.0 846.0,222.0" fill="none" stroke="#1D4ED8" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="539.1" cy="39.9" r="3.4" fill="#1D4ED8"/><text x="539.1" y="30.9" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">峰值 5.10万</text><line x1="48" y1="185.4" x2="846" y2="185.4" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 4"/><text x="846" y="180.4" text-anchor="end" font-size="11" fill="#64748B">日均 1.02万</text></svg><div class="lc-legend"><span><i style="background:#1D4ED8"></i>总日耗</span><span class="dim">单位：万/日 · 仅本期</span></div></div>
+    <div class="notes">
+          <div class="note blue"><span class="ico">i</span><span>节奏高度脉冲：11-24 单日 5.10 万、11-26 4.44 万（两天占 66%），其余 12 天合计 4.81 万；11-16/17、11-21/22/23、11-28/29 共 7 天零消耗（真实停投）。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-h"><span class="n">02</span><h2>分直播间数据</h2><span class="hint">2 个直播间 · 合计日均 1.03 万</span></div>
+  <div class="take">两间直播间分工明确：麦珂娜-阿敏承担 64% 消耗（0.66 万/日）但 ROI 2.13 未达门槛；高端护肤只有 0.37 万/日、ROI 2.77 已达标。缩量期两间的点击率都下滑（-28% / -20%），但下单率同步提升（+30% / +17%）——量缩之后人群更精准，效率结构反而在改善。</div>
+  <div class="card">
+    <div class="card-h"><h3>2.1　直播间一览</h3><span>日均消耗 / 环比 / 点击率 / 下单率 / ROI / 单价 / 出价 / 计价率（各指标含环比）</span></div>
+        <div class="tbl-wrap"><table class="mini w14">
+      <thead><tr><th>直播间</th><th class="num">日均消耗(万)</th><th class="num">环比</th><th class="num">点击率</th><th class="num">点击率环比</th><th class="num">下单率</th><th class="num">下单率环比</th><th class="num">下单ROI</th><th class="num">ROI环比</th><th class="num">下单单价(元)</th><th class="num">单价环比</th><th class="num">出价(元)</th><th class="num">出价环比</th><th class="num">计价率</th></tr></thead>
+      <tbody><tr><td>麦珂娜-阿敏</td><td class="num">0.66</td><td class="num"><b style="color:#DC2626">-88%</b></td><td class="num">3.18%</td><td class="num"><b style="color:#DC2626">-28%</b></td><td class="num"><b style="color:#0B7A55">3.14%</b></td><td class="num"><b style="color:#0B7A55">+30%</b></td><td class="num"><b style="color:#DC2626">2.13</b></td><td class="num"><b style="color:#DC2626">-32%</b></td><td class="num">484</td><td class="num">-49%</td><td class="num">338</td><td class="num">+2%</td><td class="num">0.71</td></tr><tr><td>麦珂娜高端护肤</td><td class="num">0.37</td><td class="num"><b style="color:#DC2626">-78%</b></td><td class="num">4.43%</td><td class="num"><b style="color:#DC2626">-20%</b></td><td class="num"><b style="color:#0B7A55">3.97%</b></td><td class="num"><b style="color:#0B7A55">+17%</b></td><td class="num"><b style="color:#0B7A55">2.77</b></td><td class="num"><b style="color:#DC2626">-22%</b></td><td class="num">635</td><td class="num">-22%</td><td class="num">286</td><td class="num">+0%</td><td class="num">0.77</td></tr><tr><td><b>合计</b></td><td class="num"><b>1.03</b></td><td class="num"><b>-86%</b></td><td class="num"><b>3.48%</b></td><td class="num"><b>-25%</b></td><td class="num"><b>3.40%</b></td><td class="num"><b>+29%</b></td><td class="num"><b>2.36</b></td><td class="num"><b>-27%</b></td><td class="num"><b>537</b></td><td class="num"><b>-41%</b></td><td class="num"><b>326</b></td><td class="num"><b>+1%</b></td><td class="num"><b>0.73</b></td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>高端护肤是效率样板：点击率 4.43%（两间最高）、下单率 3.97%（+17%）、ROI 2.77（门槛的 111%）、计价率 0.77——同样的市场环境下它守住了 ROI，说明这间的素材与承接组合是可复制的。</span></div>
+          <div class="note red"><span class="ico">!</span><span>主力间麦珂娜-阿敏 ROI 2.13（门槛的 85%）是全局缺口来源：消耗 -88%、ROI -32%、下单单价 484 元（-49%）——单价掉近一半是 ROI 塌陷的主因；先把客单价拉回 568 元以上，或把下单成本压到 193 元以内，再谈放量。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>直播间名称逐字取自基础版报告；消耗占比：麦珂娜-阿敏 64%、高端护肤 36%（0.66 + 0.37 = 1.03 万闭合）。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-h"><span class="n">03</span><h2>vs 标杆：直播链路</h2><span class="hint">基建 / 流量 / 素材 / 漏斗 / 退款 / 产品能力</span></div>
+  <div class="card">
+    <div class="card-h"><h3>3.1　基建对比</h3><span>分直播间 vs 标杆 · 日均口径</span></div>
+    
+    <div class="card-sub">规模与单条效率</div>
+        <div class="tcap" style="color:#334155;font-weight:700">直播间：麦珂娜-阿敏<span style="color:#94A3B8;font-weight:600"> · 基建指标对比 · 完整表（13 列，可横向滚动查看）</span></div><div class="tbl-wrap"><table class="mini wide"><thead><tr><th>客户简称</th><th>视频号名称</th><th class="num">日均消耗</th><th class="num">账户数</th><th class="num">项目&广告数</th><th class="num">新广告占比</th><th class="num">创意指纹数</th><th class="num">创意指纹条均消耗</th><th class="num">4+m重复广告占比</th><th class="num">创意重复度</th><th class="num">开播天数</th><th class="num">直播单场时长</th><th class="num">平均每小时创意指纹条均消耗</th></tr></thead><tbody><tr><td>标杆客户</td><td>标杆 TOP1 直播间</td><td class="num">—</td><td class="num">33</td><td class="num">377</td><td class="num">25%</td><td class="num">3813</td><td class="num">163</td><td class="num">3%</td><td class="num">37</td><td class="num">14</td><td class="num">712</td><td class="num">13.77</td></tr><tr><td>阿敏</td><td>麦珂娜-阿敏</td><td class="num">0.66</td><td class="num bad">16</td><td class="num bad">104</td><td class="num bad">6%</td><td class="num">1259</td><td class="num bad">73</td><td class="num bad">4%</td><td class="num bad">42</td><td class="num">4</td><td class="num">423</td><td class="num bad">10.40</td></tr><tr class="cmp-tr"><td>对比</td><td>对比</td><td class="num"><b style="color:#DC2626">-85%</b></td><td class="num"><b style="color:#DC2626">-52%</b></td><td class="num"><b style="color:#DC2626">-72%</b></td><td class="num"><b style="color:#DC2626">-76%</b></td><td class="num"><b style="color:#DC2626">-67%</b></td><td class="num"><b style="color:#DC2626">-55%</b></td><td class="num"><b style="color:#0B7A55">+21%</b></td><td class="num"><b style="color:#0B7A55">+12%</b></td><td class="num"><b style="color:#DC2626">-71%</b></td><td class="num"><b style="color:#DC2626">-41%</b></td><td class="num">-</td></tr></tbody></table></div><div class="tcap" style="margin-top:16px;color:#334155;font-weight:700">直播间：麦珂娜高端护肤<span style="color:#94A3B8;font-weight:600"> · 基建指标对比 · 完整表（13 列，可横向滚动查看）</span></div><div class="tbl-wrap"><table class="mini wide"><thead><tr><th>客户简称</th><th>视频号名称</th><th class="num">日均消耗</th><th class="num">账户数</th><th class="num">项目&广告数</th><th class="num">新广告占比</th><th class="num">创意指纹数</th><th class="num">创意指纹条均消耗</th><th class="num">4+m重复广告占比</th><th class="num">创意重复度</th><th class="num">开播天数</th><th class="num">直播单场时长</th><th class="num">平均每小时创意指纹条均消耗</th></tr></thead><tbody><tr><td>标杆客户</td><td>标杆 TOP1 直播间</td><td class="num">—</td><td class="num">33</td><td class="num">377</td><td class="num">25%</td><td class="num">3813</td><td class="num">163</td><td class="num">3%</td><td class="num">37</td><td class="num">14</td><td class="num">712</td><td class="num">13.77</td></tr><tr><td>阿敏</td><td>麦珂娜高端护肤</td><td class="num">0.37</td><td class="num bad">10</td><td class="num bad">197</td><td class="num bad">1%</td><td class="num">739</td><td class="num bad">69</td><td class="num">3%</td><td class="num">29</td><td class="num">9</td><td class="num">386</td><td class="num bad">10.79</td></tr><tr class="cmp-tr"><td>对比</td><td>对比</td><td class="num"><b style="color:#DC2626">-92%</b></td><td class="num"><b style="color:#DC2626">-70%</b></td><td class="num"><b style="color:#DC2626">-48%</b></td><td class="num"><b style="color:#DC2626">-96%</b></td><td class="num"><b style="color:#DC2626">-81%</b></td><td class="num"><b style="color:#DC2626">-58%</b></td><td class="num"><b style="color:#0B7A55">+7%</b></td><td class="num"><b style="color:#DC2626">-21%</b></td><td class="num"><b style="color:#DC2626">-36%</b></td><td class="num"><b style="color:#DC2626">-46%</b></td><td class="num">-</td></tr></tbody></table></div>
+    <div class="card-sub">重复度与开播节奏</div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>直播间</th><th class="num">4+m重复占比</th><th class="num">创意重复度</th><th class="num">开播天数</th><th class="num">单场时长(分)</th><th class="num">每小时条均(元)</th></tr></thead>
+      <tbody><tr><td>麦珂娜-阿敏</td><td class="num"><b style="color:#DC2626">4%</b></td><td class="num bad"><b style="color:#DC2626">42%</b></td><td class="num"><b style="color:#DC2626">4</b></td><td class="num"><b style="color:#DC2626">423</b></td><td class="num">10.40</td></tr><tr><td>麦珂娜高端护肤</td><td class="num">3%</td><td class="num"><b style="color:#0B7A55">29%</b></td><td class="num"><b style="color:#DC2626">9</b></td><td class="num"><b style="color:#DC2626">386</b></td><td class="num">10.79</td></tr><tr><td>标杆客户</td><td class="num">3%</td><td class="num">37%</td><td class="num">14</td><td class="num">712</td><td class="num">13.77</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>4+m 重复广告占比 4% / 3%，与标杆 3% 基本持平——没有「重复建广告」的坏习惯，创意重复度 42% / 29%（标杆 37%）也在合理区间，这是本期的基建优势。</span></div>
+          <div class="note red"><span class="ico">!</span><span>两个动作：① 新广告占比只有 6% / 1%（建议 10-30%，标杆 25%）——新素材补给严重不足，会直接压低有效参竞素材数与消耗天花板，先按每周 2-3 组新品补；② 开播天数 4 天 / 9 天（标杆 14 天）、单场时长 423 / 386 分钟（标杆 712 分钟）——量没投出去首先卡在开播节奏上。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>创意指纹条均消耗 73 元 / 69 元 vs 标杆 163 元：广告数（104 / 197 个）不算少，但每条分到的消耗只有标杆的 42%-45%——与其继续加广告，不如把消耗集中到已跑出量的广告上，并把创意指纹数（1259 / 739 条 vs 3813 条）补起来。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：基建为分直播间日均口径；4+m重复广告占比为在线广告口径，直播链路按推广标的物维度可取值；标杆行日均消耗按脱敏要求不展示。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="card">
+    <div class="card-h"><h3>3.2　流量结构</h3><span>分流量消耗占比（%）· 客户行在上、标杆行在下</span></div>
+    <div></div><div></div>
+    <div></div><div></div>
+    
+        <div class="tcap" style="color:#334155;font-weight:700">直播间：麦珂娜-阿敏<span style="color:#94A3B8;font-weight:600"> · 流量分布对比 · 完整表（两级表头 · 17 列） · 机会判定＝该版位占比低于标杆 且 该版位 ROI 高于自身整体 ROI</span></div><div class="tbl-wrap"><table class="mini wide grp"><thead><tr><th rowspan="2">客户简称</th><th rowspan="2">视频号名称</th><th rowspan="2" class="num">整体日均消耗</th><th rowspan="2" class="num">整体ROI</th><th colspan="6" class="grp-h">分流量消耗占比</th><th colspan="6" class="grp-h">分流量ROI</th><th rowspan="2">机会判定</th></tr><tr><th class="num">微信视频号</th><th class="num">微信朋友圈</th><th class="num">微信公众号</th><th class="num">PCAD</th><th class="num">微信小程序</th><th class="num">移动联盟</th><th class="num">微信视频号</th><th class="num">微信朋友圈</th><th class="num">微信公众号</th><th class="num">PCAD</th><th class="num">微信小程序</th><th class="num">移动联盟</th></tr></thead><colgroup><col style="width:7%"><col style="width:10%"><col style="width:7.5%"><col style="width:6.5%"><col style="width:5.1%"><col style="width:5.1%"><col style="width:5.1%"><col style="width:5.1%"><col style="width:5.1%"><col style="width:5.1%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:7.2%"></colgroup><tbody><tr><td>标杆客户</td><td>标杆 TOP1 直播间</td><td class="num">—</td><td class="num">1.27</td><td class="num">61%</td><td class="num">7%</td><td class="num">6%</td><td class="num">11%</td><td class="num">11%</td><td class="num">2%</td><td class="num">1.24</td><td class="num">1.21</td><td class="num">1.66</td><td class="num">1.58</td><td class="num">1.19</td><td class="num">0.06</td><td>—</td></tr><tr><td>阿敏</td><td>麦珂娜-阿敏</td><td class="num">0.66</td><td class="num">2.13</td><td class="num">33%</td><td class="num">23%</td><td class="num">6%</td><td class="num">1%</td><td class="num">36%</td><td class="num">1%</td><td class="num">2.35</td><td class="num">1.36</td><td class="num">5.37</td><td class="num">5.62</td><td class="num">1.73</td><td class="num">4.85</td><td>机会流量：视频号、平台与内容、移动联盟</td></tr><tr class="cmp-tr"><td>对比</td><td>对比</td><td class="num">-</td><td class="num">-</td><td class="num"><b style="color:#DC2626">-28%</b></td><td class="num"><b style="color:#0B7A55">+15%</b></td><td class="num"><b style="color:#DC2626">-1%</b></td><td class="num"><b style="color:#DC2626">-10%</b></td><td class="num"><b style="color:#0B7A55">+25%</b></td><td class="num"><b style="color:#DC2626">-1%</b></td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td>—</td></tr></tbody></table></div><div class="tcap" style="margin-top:16px;color:#334155;font-weight:700">直播间：麦珂娜高端护肤<span style="color:#94A3B8;font-weight:600"> · 流量分布对比 · 完整表（两级表头 · 17 列） · 机会判定＝该版位占比低于标杆 且 该版位 ROI 高于自身整体 ROI</span></div><div class="tbl-wrap"><table class="mini wide grp"><thead><tr><th rowspan="2">客户简称</th><th rowspan="2">视频号名称</th><th rowspan="2" class="num">整体日均消耗</th><th rowspan="2" class="num">整体ROI</th><th colspan="6" class="grp-h">分流量消耗占比</th><th colspan="6" class="grp-h">分流量ROI</th><th rowspan="2">机会判定</th></tr><tr><th class="num">微信视频号</th><th class="num">微信朋友圈</th><th class="num">微信公众号</th><th class="num">PCAD</th><th class="num">微信小程序</th><th class="num">移动联盟</th><th class="num">微信视频号</th><th class="num">微信朋友圈</th><th class="num">微信公众号</th><th class="num">PCAD</th><th class="num">微信小程序</th><th class="num">移动联盟</th></tr></thead><colgroup><col style="width:7%"><col style="width:10%"><col style="width:7.5%"><col style="width:6.5%"><col style="width:5.1%"><col style="width:5.1%"><col style="width:5.1%"><col style="width:5.1%"><col style="width:5.1%"><col style="width:5.1%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:5.2%"><col style="width:7.2%"></colgroup><tbody><tr><td>标杆客户</td><td>标杆 TOP1 直播间</td><td class="num">—</td><td class="num">1.27</td><td class="num">61%</td><td class="num">7%</td><td class="num">6%</td><td class="num">11%</td><td class="num">11%</td><td class="num">2%</td><td class="num">1.24</td><td class="num">1.21</td><td class="num">1.66</td><td class="num">1.58</td><td class="num">1.19</td><td class="num">0.06</td><td>—</td></tr><tr><td>阿敏</td><td>麦珂娜高端护肤</td><td class="num">0.37</td><td class="num">2.77</td><td class="num">31%</td><td class="num">32%</td><td class="num">4%</td><td class="num">3%</td><td class="num">30%</td><td class="num">0%</td><td class="num">2.90</td><td class="num">2.21</td><td class="num">3.59</td><td class="num">9.35</td><td class="num">2.64</td><td class="num">-</td><td>机会流量：视频号、公众号、平台与内容</td></tr><tr class="cmp-tr"><td>对比</td><td>对比</td><td class="num">-</td><td class="num">-</td><td class="num"><b style="color:#DC2626">-31%</b></td><td class="num"><b style="color:#0B7A55">+25%</b></td><td class="num"><b style="color:#DC2626">-2%</b></td><td class="num"><b style="color:#DC2626">-9%</b></td><td class="num"><b style="color:#0B7A55">+19%</b></td><td class="num"><b style="color:#DC2626">-2%</b></td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td>—</td></tr></tbody></table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>版位效率全面高于标杆：两间在微信视频号 ROI 2.35 / 2.90（标杆 1.24）、公众号 5.37 / 3.59（标杆 1.66）、平台与内容广告 5.62 / 9.35（标杆 1.58）——没有一个版位跑输标杆，版位质量是本期最稳的一层。</span></div>
+          <div class="note red"><span class="ico">!</span><span>机会流量（占比低于标杆 且 该版位 ROI 高于自身整体）：<b>麦珂娜-阿敏 = 微信视频号 + 平台与内容广告 + 移动联盟</b>（33% vs 61%、1% vs 11%、1% vs 2%，版位 ROI 2.35 / 5.62 / 4.85 均高于自身 2.13）；<b>高端护肤 = 微信视频号 + 微信公众号 + 平台与内容广告</b>（31% vs 61%、4% vs 6%、3% vs 11%，ROI 2.90 / 3.59 / 9.35 均高于自身 2.77）。增投动作：加智投、3.0 智能版位或 3.0 版位单投基建。注意该判定只说明版位间谁更值得给量，不代表达标——麦珂娜-阿敏整体 ROI 2.13 仍在门槛 2.5 之下（差 15%）。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>两间都在小程序与朋友圈上重仓（小程序 36% / 30%、朋友圈 23% / 32%，均远高于标杆 11% / 7%），而这两个版位 ROI 1.73 / 2.64 与 1.36 / 2.21 都低于自家视频号——扩量时应把新增预算优先给视频号与 PCAD，而不是继续加小程序。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>版位 ROI 取基础版报告分流量 ROI；标杆各版位 ROI 为同链路同周期标杆直播间口径；差距 = 客户 − 标杆（负数红、正数绿）。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="card">
+    <div class="card-h"><h3>3.3　素材指标</h3><span>3s完播 · 平均播放时长 · 素材点击率 · eco分 vs 标杆</span></div>
+    <div class="kpi-grid k4">
+      <div class="kpi"><div class="kpi-l">麦珂娜-阿敏 3s完播</div><div class="kpi-v">16<span class="kpi-s">%</span></div><div class="kpi-t">低于标杆 57%</div></div>
+      <div class="kpi"><div class="kpi-l">麦珂娜-阿敏 平均播放时长</div><div class="kpi-v">9.17<span class="kpi-s">秒</span></div><div class="kpi-t">高于标杆 25%</div></div>
+      <div class="kpi"><div class="kpi-l">麦珂娜-阿敏 素材点击率</div><div class="kpi-v">3.19<span class="kpi-s">%</span></div><div class="kpi-t">高于标杆 106%</div></div>
+      <div class="kpi"><div class="kpi-l">麦珂娜-阿敏 eco分</div><div class="kpi-v">2365</div><div class="kpi-t">高于标杆 3%</div></div>
+    </div>
+    
+        <div class="tcap" style="color:#334155;font-weight:700">直播间：麦珂娜-阿敏<span style="color:#94A3B8;font-weight:600"> · 素材指标对比 · 完整表（16 列，可横向滚动查看）</span></div><div class="tbl-wrap"><table class="mini wide"><thead><tr><th>客户简称</th><th>视频号名称</th><th class="num">日均消耗</th><th class="num">2s完播率</th><th class="num">3s完播率</th><th class="num">5s完播率</th><th class="num">7s完播率</th><th class="num">10s完播率</th><th class="num">平均播放时长</th><th class="num">平均有效播放进度</th><th class="num">点击率</th><th class="num">cvr</th><th class="num">CTCVR</th><th class="num">出价</th><th class="num">eco分</th><th class="num">平均素材时长</th></tr></thead><tbody><tr><td>标杆客户</td><td>标杆 TOP1 直播间</td><td class="num">—</td><td class="num">48%</td><td class="num">37%</td><td class="num">26%</td><td class="num">19%</td><td class="num">12%</td><td class="num">7.34</td><td class="num">9.43</td><td class="num">1.55%</td><td class="num">6.30%</td><td class="num">7.77%</td><td class="num">270</td><td class="num">2299</td><td class="num">78</td></tr><tr><td>阿敏</td><td>麦珂娜-阿敏</td><td class="num">0.22</td><td class="num bad">21%</td><td class="num bad">16%</td><td class="num bad">10%</td><td class="num bad">8%</td><td class="num bad">4%</td><td class="num">9.17</td><td class="num">21.79</td><td class="num">3.19%</td><td class="num">10.34%</td><td class="num">30.24%</td><td class="num">343</td><td class="num">2365</td><td class="num">42</td></tr><tr class="cmp-tr"><td>vs 标杆</td><td class="num">—</td><td class="num">—</td><td class="num"><b style="color:#DC2626">-56%</b></td><td class="num"><b style="color:#DC2626">-57%</b></td><td class="num"><b style="color:#DC2626">-62%</b></td><td class="num"><b style="color:#DC2626">-58%</b></td><td class="num"><b style="color:#DC2626">-67%</b></td><td class="num"><b style="color:#0B7A55">+25%</b></td><td class="num"><b style="color:#0B7A55">+131%</b></td><td class="num"><b style="color:#0B7A55">+106%</b></td><td class="num"><b style="color:#0B7A55">+64%</b></td><td class="num"><b style="color:#0B7A55">+289%</b></td><td class="num"><b style="color:#0B7A55">+27%</b></td><td class="num"><b style="color:#0B7A55">+3%</b></td><td class="num"><b style="color:#DC2626">-46%</b></td></tr><tr class="cmp-tr"><td>对比</td><td>对比</td><td class="num"><b style="color:#DC2626">-92%</b></td><td class="num"><b style="color:#DC2626">-56%</b></td><td class="num"><b style="color:#DC2626">-57%</b></td><td class="num"><b style="color:#DC2626">-60%</b></td><td class="num"><b style="color:#DC2626">-58%</b></td><td class="num"><b style="color:#DC2626">-66%</b></td><td class="num"><b style="color:#0B7A55">+25%</b></td><td class="num"><b style="color:#0B7A55">+131%</b></td><td class="num"><b style="color:#0B7A55">+106%</b></td><td class="num"><b style="color:#0B7A55">+64%</b></td><td class="num"><b style="color:#0B7A55">+289%</b></td><td class="num"><b style="color:#0B7A55">+27%</b></td><td class="num"><b style="color:#0B7A55">+3%</b></td><td class="num">-</td></tr></tbody></table></div><div class="tcap" style="margin-top:16px;color:#334155;font-weight:700">直播间：麦珂娜高端护肤<span style="color:#94A3B8;font-weight:600"> · 素材指标对比 · 完整表（16 列，可横向滚动查看）</span></div><div class="tbl-wrap"><table class="mini wide"><thead><tr><th>客户简称</th><th>视频号名称</th><th class="num">日均消耗</th><th class="num">2s完播率</th><th class="num">3s完播率</th><th class="num">5s完播率</th><th class="num">7s完播率</th><th class="num">10s完播率</th><th class="num">平均播放时长</th><th class="num">平均有效播放进度</th><th class="num">点击率</th><th class="num">cvr</th><th class="num">CTCVR</th><th class="num">出价</th><th class="num">eco分</th><th class="num">平均素材时长</th></tr></thead><tbody><tr><td>标杆客户</td><td>标杆 TOP1 直播间</td><td class="num">—</td><td class="num">48%</td><td class="num">37%</td><td class="num">26%</td><td class="num">19%</td><td class="num">12%</td><td class="num">7.34</td><td class="num">9.43</td><td class="num">1.55%</td><td class="num">6.30%</td><td class="num">7.77%</td><td class="num">270</td><td class="num">2299</td><td class="num">78</td></tr><tr><td>阿敏</td><td>麦珂娜高端护肤</td><td class="num">0.11</td><td class="num bad">5%</td><td class="num bad">4%</td><td class="num bad">3%</td><td class="num bad">2%</td><td class="num bad">1%</td><td class="num">8.51</td><td class="num">120.31</td><td class="num">2.21%</td><td class="num">11.09%</td><td class="num">24.00%</td><td class="num">297</td><td class="num">2326</td><td class="num">7</td></tr><tr class="cmp-tr"><td>vs 标杆</td><td class="num">—</td><td class="num">—</td><td class="num"><b style="color:#DC2626">-90%</b></td><td class="num"><b style="color:#DC2626">-89%</b></td><td class="num"><b style="color:#DC2626">-88%</b></td><td class="num"><b style="color:#DC2626">-89%</b></td><td class="num"><b style="color:#DC2626">-92%</b></td><td class="num"><b style="color:#0B7A55">+16%</b></td><td class="num"><b style="color:#0B7A55">+1176%</b></td><td class="num"><b style="color:#0B7A55">+43%</b></td><td class="num"><b style="color:#0B7A55">+76%</b></td><td class="num"><b style="color:#0B7A55">+209%</b></td><td class="num"><b style="color:#0B7A55">+10%</b></td><td class="num"><b style="color:#0B7A55">+1%</b></td><td class="num"><b style="color:#DC2626">-91%</b></td></tr><tr class="cmp-tr"><td>对比</td><td>对比</td><td class="num"><b style="color:#DC2626">-96%</b></td><td class="num"><b style="color:#DC2626">-90%</b></td><td class="num"><b style="color:#DC2626">-90%</b></td><td class="num"><b style="color:#DC2626">-90%</b></td><td class="num"><b style="color:#DC2626">-90%</b></td><td class="num"><b style="color:#DC2626">-92%</b></td><td class="num"><b style="color:#0B7A55">+16%</b></td><td class="num"><b style="color:#0B7A55">+1176%</b></td><td class="num"><b style="color:#0B7A55">+43%</b></td><td class="num"><b style="color:#0B7A55">+76%</b></td><td class="num"><b style="color:#0B7A55">+209%</b></td><td class="num"><b style="color:#0B7A55">+10%</b></td><td class="num"><b style="color:#0B7A55">+1%</b></td><td class="num">-</td></tr></tbody></table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>钩子与有效曝光质量都在标杆之上：素材点击率 3.19% / 2.21%（标杆 1.55%，高 106% / 43%）、平均播放时长 9.17 / 8.51 秒（标杆 7.34 秒，高 25% / 16%）、eco 分 2365 / 2326（标杆 2299，高 3% / 1%）——点击进来的用户愿意看，素材后半段不弱。</span></div>
+          <div class="note red"><span class="ico">!</span><span>短板是前 3 秒：3s 完播 16% / 4% vs 标杆 37%（低 57% / 90%），5s / 7s / 10s 同步塌（10% / 3%、8% / 2%、4% / 1%）；素材平均时长 42 秒 / 7 秒，均低于美妆 60 秒+ 的最佳区间。动作：主力素材拉长到 60 秒以上，并把前 3 秒从「先铺垫」改成「先给结果/先给冲突」——点击率已证明封面能抓人，前 3 秒留不住是内容衔接问题。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：eco 分为视频号流量·有效曝光·素材均值口径（量级约 2000+）；素材平均时长 = 平均播放时长 ÷ 平均有效播放进度；<b>高端护肤素材平均时长 7 秒、2s 完播 5% 大概率口径异常（极短视频样本），先核对再下结论</b>。点击率/完播率差距只归因素材吸引力。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="card">
+    <div class="card-h"><h3>3.3b　素材类型结构</h3><span>四类创意形式 · 客户 vs 大盘（直播链路）</span></div>
+        <div class="tbl-wrap"><table class="mini w9"><thead><tr><th>直播间</th><th>素材类型</th><th class="num">消耗占比</th><th class="num">消耗占比环比</th><th class="num">消耗占比环比</th><th class="num">广告数占比</th><th class="num">广告数占比环比</th><th class="num">广告数占比环比</th><th class="num">项目&广告数</th><th class="num">下单ROI</th><th class="num">出价(元)</th></tr></thead><tbody><tr><td rowspan="4">大盘（直播链路）</td><td>原生动态</td><td class="num">0%</td><td class="num">—</td><td class="num">—</td><td class="num">2%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">2.42</td><td class="num">65</td></tr><tr><td>横版视频</td><td class="num">2%</td><td class="num">—</td><td class="num">—</td><td class="num">6%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">1.46</td><td class="num">122</td></tr><tr><td>实时画面</td><td class="num">3%</td><td class="num">—</td><td class="num">—</td><td class="num">11%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">2.13</td><td class="num">117</td></tr><tr><td>竖版视频</td><td class="num">95%</td><td class="num">—</td><td class="num">—</td><td class="num">80%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">1.67</td><td class="num">113</td></tr><tr><td rowspan="4">麦珂娜-阿敏</td><td>原生动态</td><td class="num">0%</td><td class="num"><b style="color:#DC2626">-90%</b></td><td class="num"><b style="color:#DC2626">-90%</b></td><td class="num">3%</td><td class="num"><b style="color:#DC2626">-40%</b></td><td class="num"><b style="color:#DC2626">-40%</b></td><td class="num">12</td><td class="num"><b style="color:#DC2626">0.00</b></td><td class="num">333</td></tr><tr><td>横版视频</td><td class="num">0%</td><td class="num"><b style="color:#DC2626">-80%</b></td><td class="num"><b style="color:#DC2626">-80%</b></td><td class="num">11%</td><td class="num"><b style="color:#0B7A55">+11%</b></td><td class="num"><b style="color:#0B7A55">+11%</b></td><td class="num">39</td><td class="num">7.18</td><td class="num">312</td></tr><tr><td>实时画面</td><td class="num"><b style="color:#0B7A55">39%</b></td><td class="num"><b style="color:#0B7A55">+46%</b></td><td class="num"><b style="color:#0B7A55">+46%</b></td><td class="num"><b style="color:#0B7A55">13%</b></td><td class="num"><b style="color:#0B7A55">+24%</b></td><td class="num"><b style="color:#0B7A55">+24%</b></td><td class="num">45</td><td class="num"><b style="color:#DC2626">1.20</b></td><td class="num">341</td></tr><tr><td>竖版视频</td><td class="num">60%</td><td class="num"><b style="color:#DC2626">-15%</b></td><td class="num"><b style="color:#DC2626">-15%</b></td><td class="num">73%</td><td class="num"><b style="color:#DC2626">-2%</b></td><td class="num"><b style="color:#DC2626">-2%</b></td><td class="num">255</td><td class="num"><b style="color:#0B7A55">2.70</b></td><td class="num">326</td></tr><tr><td rowspan="4">麦珂娜高端护肤</td><td>原生动态</td><td class="num">0%</td><td class="num"><b style="color:#DC2626">-90%</b></td><td class="num"><b style="color:#DC2626">-90%</b></td><td class="num">0%</td><td class="num"><b style="color:#DC2626">-81%</b></td><td class="num"><b style="color:#DC2626">-81%</b></td><td class="num">1</td><td class="num"><b style="color:#DC2626">0.00</b></td><td class="num">235</td></tr><tr><td>横版视频</td><td class="num">0%</td><td class="num"><b style="color:#DC2626">-80%</b></td><td class="num"><b style="color:#DC2626">-80%</b></td><td class="num">1%</td><td class="num"><b style="color:#DC2626">-43%</b></td><td class="num"><b style="color:#DC2626">-43%</b></td><td class="num">4</td><td class="num"><b style="color:#DC2626">0.00</b></td><td class="num">265</td></tr><tr><td>实时画面</td><td class="num"><b style="color:#0B7A55">41%</b></td><td class="num"><b style="color:#0B7A55">+62%</b></td><td class="num"><b style="color:#0B7A55">+62%</b></td><td class="num"><b style="color:#0B7A55">6%</b></td><td class="num"><b style="color:#0B7A55">+28%</b></td><td class="num"><b style="color:#0B7A55">+28%</b></td><td class="num">19</td><td class="num"><b style="color:#0B7A55">2.47</b></td><td class="num">282</td></tr><tr><td>竖版视频</td><td class="num">59%</td><td class="num"><b style="color:#DC2626">-21%</b></td><td class="num"><b style="color:#DC2626">-21%</b></td><td class="num">92%</td><td class="num"><b style="color:#0B7A55">+1%</b></td><td class="num"><b style="color:#0B7A55">+1%</b></td><td class="num">277</td><td class="num"><b style="color:#0B7A55">2.98</b></td><td class="num">286</td></tr></tbody></table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>实时画面用得很重：占比 39%（麦珂娜-阿敏）/ 41%（高端护肤），远高于大盘 3%，且高端护肤实时画面 ROI 2.47 高于大盘 2.13——直播实时画面在本账户里是有效形式，继续保留；竖版视频 ROI 2.70 / 2.98 也大幅高于大盘 1.67，主力形式效率领先。</span></div>
+          <div class="note red"><span class="ico">!</span><span>麦珂娜-阿敏的实时画面 ROI 只有 1.20（大盘 2.13、自家竖版 2.70），却占了 39% 消耗——这是主力间 ROI 未达门槛 2.5 的一个具体来源：把这部分实时画面的量迁到竖版（2.70）或高端护肤的实时画面（2.47），整体 ROI 会直接改善。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>横版视频 ROI 7.18（麦珂娜-阿敏）与原生/横版 0.00（高端护肤）均为 0 消耗极小样本，不作评价；素材类型按创意形式ID归类：777 原生动态 / 720 横版视频 / 2407 实时画面 / 其余竖版视频。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="card">
+    <div class="card-h"><h3>3.4　承接漏斗</h3><span>广告点击 → 直播观看 → 商品点击 → 下单 · 麦珂娜-阿敏（TOP1 直播间）vs 标杆</span></div>
+    <div class="funnel">
+      <div class="fstage">广告<br>点击</div>
+      <div class="fstep gap">
+        <div class="fnm">直播观看率<span class="fvd gap">-2%</span></div>
+        <div class="fformula">直播间观看 ÷ 广告点击</div>
+        <div class="fvals"><span class="fme">88%</span><span class="fbm">标杆 90%</span></div>
+      </div>
+      <div class="fstage">直播间<br>观看</div>
+      <div class="fstep gap">
+        <div class="fnm">商品点击率<span class="fvd gap">-21%</span></div>
+        <div class="fformula">商品点击 ÷ 直播间观看</div>
+        <div class="fvals"><span class="fme">74%</span><span class="fbm">标杆 94%</span></div>
+      </div>
+      <div class="fstage">商品<br>点击</div>
+      <div class="fstep">
+        <div class="fnm">直播间下单率<span class="fvd ok">+113%</span></div>
+        <div class="fformula">直播间下单 ÷ 商品点击</div>
+        <div class="fvals"><span class="fme">15.80%</span><span class="fbm">标杆 7.43%</span></div>
+      </div>
+      <div class="fstage">下单</div>
+    </div>
+    <div class="fchain">三段相乘 = 88.22% × 74.16% × 15.80% = <b>10.34%</b>（素材 CVR），高于标杆三段相乘 89.88% × 94.12% × 7.43% = <b>6.29%</b> 共 64%；前两段略低于标杆（观看 -2%、商品点击 -21%），<b>直播间下单段 +113% 把综合转化拉到标杆之上</b>——漏斗结构是「进店弱一点、成交强很多」。</div>
+    <div style="margin-top:16px">
+    <div class="tbl-wrap"><table class="mini fnl">
+      <thead><tr><th>直播间</th><th class="num">直播观看率</th><th class="num">商品点击率</th><th class="num">直播间下单率</th><th class="num">下单率</th><th class="num">下单率环比</th><th class="num">CTCVR</th><th class="num">CTCVR环比</th><th class="num">下单ROI</th><th class="num">下单单价(元)</th><th class="num">人均观看时长(秒)</th><th class="num">人均观看时长环比</th></tr></thead>
+      <tbody><tr><td>麦珂娜-阿敏</td><td class="num bad">88%</td><td class="num bad">74%</td><td class="num"><b style="color:#0B7A55">15.80%</b></td><td class="num">10.34%</td><td class="num"><b style="color:#DC2626">-11%</b></td><td class="num"><b style="color:#0B7A55">30.24%</b></td><td class="num"><b style="color:#DC2626">-22%</b></td><td class="num bad">2.13</td><td class="num">484</td><td class="num"><b style="color:#0B7A55">217</b></td><td class="num"><b style="color:#DC2626">-17%</b></td></tr><tr class="cmp-tr"><td>vs 标杆</td><td class="num"><b style="color:#0B7A55">+4500%</b></td><td class="num"><b style="color:#0B7A55">+452%</b></td><td class="num"><b style="color:#DC2626">-86%</b></td><td class="num"><b style="color:#DC2626">-84%</b></td><td class="num">—</td><td class="num"><b style="color:#DC2626">-90%</b></td><td class="num">—</td><td class="num"><b style="color:#DC2626">-97%</b></td><td class="num">—</td><td class="num"><b style="color:#0B7A55">+281%</b></td><td class="num">—</td></tr><tr><td>麦珂娜高端护肤</td><td class="num bad">87%</td><td class="num bad">52%</td><td class="num"><b style="color:#0B7A55">24.75%</b></td><td class="num">11.10%</td><td class="num"><b style="color:#DC2626">-35%</b></td><td class="num"><b style="color:#0B7A55">24.00%</b></td><td class="num"><b style="color:#DC2626">-33%</b></td><td class="num"><b style="color:#0B7A55">2.77</b></td><td class="num">635</td><td class="num"><b style="color:#0B7A55">150</b></td><td class="num"><b style="color:#DC2626">-11%</b></td></tr><tr class="cmp-tr"><td>vs 标杆</td><td class="num"><b style="color:#0B7A55">+4450%</b></td><td class="num"><b style="color:#0B7A55">+348%</b></td><td class="num"><b style="color:#DC2626">-78%</b></td><td class="num"><b style="color:#DC2626">-83%</b></td><td class="num">—</td><td class="num"><b style="color:#DC2626">-92%</b></td><td class="num">—</td><td class="num"><b style="color:#DC2626">-96%</b></td><td class="num">—</td><td class="num"><b style="color:#0B7A55">+163%</b></td><td class="num">—</td></tr><tr><td>标杆客户</td><td class="num">90%</td><td class="num"><b style="color:#0B7A55">94%</b></td><td class="num">7.43%</td><td class="num">6.29%</td><td class="num">—</td><td class="num">7.77%</td><td class="num">—</td><td class="num">1.27</td><td class="num">—</td><td class="num">138</td><td class="num">—</td></tr></tbody>
+    </table></div>
+    </div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>直播间下单率 15.80% / 24.75% 是标杆 7.43% 的 2.1 倍 / 3.3 倍，人均观看时长 217 / 150 秒也高于标杆 138 秒——进店后的成交能力是本期最强一段，也是素材 CVR 能高于标杆 64% / 76% 的直接原因。</span></div>
+          <div class="note red"><span class="ico">!</span><span>但 CVR 环比在退：麦珂娜-阿敏 -11%、高端护肤 -35%，主因是商品点击率（上期 79% / 66% → 本期 74% / 52%）与直播间下单率（16.39% / 29.28% → 15.80% / 24.75%）双降——「进店后成交强」的优势正在被削弱，选品展示与讲解节奏需要回到上期水平。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：下单率 = 直播观看率 × 商品点击率 × 直播间下单率 = 素材 CVR，与「直播间下单率」（漏斗第三段）是两个不同字段；下单率环比为本期 vs 上期同窗口三段相乘；两间素材表 cvr 列（10.34% / 11.09%）与三段相乘一致。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="card">
+    <div class="card-h"><h3>3.5　退款与店铺三率</h3><span>三窗口退款 vs 大盘 · 店铺售后指标</span></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>主体</th><th class="num">24h退款率</th><th class="num">3日退款率</th><th class="num">14日退款率</th><th class="num">30日退款率</th><th class="num">总下单次数</th></tr></thead>
+      <tbody><tr><td>大盘（直播）</td><td class="num">11%</td><td class="num">22%</td><td class="num">33%</td><td class="num">35%</td><td class="num">—</td></tr><tr><td>阿敏整体</td><td class="num"><b style="color:#0B7A55">9%</b></td><td class="num"><b style="color:#0B7A55">20%</b></td><td class="num"><b style="color:#DC2626">40%</b></td><td class="num"><b style="color:#DC2626">45%</b></td><td class="num">630</td></tr><tr><td>麦珂娜-阿敏</td><td class="num"><b style="color:#0B7A55">8%</b></td><td class="num"><b style="color:#0B7A55">22%</b></td><td class="num"><b style="color:#DC2626">44%</b></td><td class="num"><b style="color:#DC2626">48%</b></td><td class="num">406</td></tr><tr><td>麦珂娜高端护肤</td><td class="num"><b style="color:#0B7A55">10%</b></td><td class="num"><b style="color:#0B7A55">17%</b></td><td class="num"><b style="color:#DC2626">33%</b></td><td class="num"><b style="color:#DC2626">39%</b></td><td class="num">224</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>短窗口退款优于大盘：整体 24h 9%（大盘 11%）、3 日 20%（大盘 22%），麦珂娜-阿敏 8% / 22%、高端护肤 10% / 17% 也全部优于大盘——下单即退的冲动型退款控制得不错，商品描述与预期基本一致。</span></div>
+          <div class="note red"><span class="ico">!</span><span>问题在长窗口：整体 14 日 40.16%（大盘 32.98%，高 7.2 个百分点）、30 日 44.60%（大盘 34.64%）；麦珂娜-阿敏最差（14 日 43.84%、30 日 47.54%），高端护肤 14 日 33.48% 只比大盘高 0.5 个百分点。动作：按退款原因拆麦珂娜-阿敏的 TOP3 商品，用后不满意集中在哪一类先定位，再改主推品结构与直播口播口径。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>样本分级：整体 630 单、麦珂娜-阿敏 406 单属「中等」（形态可信、程度待确认），高端护肤 224 单属「小样本」（先观察，不升级 P0）；退款三窗口为 24 小时 / 3 日 / 14 日（另附 30 日参考），大盘为当期直播链路口径。</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>店铺三率</h3><span>有效评论率 · 差评率 · 品退/纠纷/CCR vs 大盘</span></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>店铺</th><th class="num">下单次数</th><th class="num">有效评论率</th><th class="num">差评率</th><th class="num">品退率</th><th class="num">纠纷率</th><th class="num">14日CCR</th></tr></thead>
+      <tbody><tr><td>大盘均值</td><td class="num">—</td><td class="num">5.33%</td><td class="num">2.91%</td><td class="num">0.27%</td><td class="num">0.39%</td><td class="num">2.22%</td></tr><tr><td>麦珂娜MaycKeNa</td><td class="num">274</td><td class="num">5.47%</td><td class="num"><b style="color:#0B7A55">0.00%</b></td><td class="num"><b style="color:#0B7A55">0.00%</b></td><td class="num"><b style="color:#DC2626">0.85%</b></td><td class="num"><b style="color:#DC2626">2.69%</b></td></tr><tr><td>麦珂娜MaycKeNa贰号店</td><td class="num">211</td><td class="num">9.00%</td><td class="num"><b style="color:#DC2626">5.26%</b></td><td class="num"><b style="color:#0B7A55">0.00%</b></td><td class="num"><b style="color:#DC2626">0.43%</b></td><td class="num"><b style="color:#DC2626">2.29%</b></td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>主店麦珂娜MaycKeNa 差评率与品退率均为 0.00%（大盘 2.91% / 0.27%），有效评论率 5.47% 与大盘 5.33% 基本持平——主力店铺的商品质量与履约端没有硬伤。</span></div>
+          <div class="note red"><span class="ico">!</span><span>贰号店是明确的短板：差评率 5.26%（大盘 2.91%，高 81%）、14 日 CCR 2.29%（大盘 2.22%），且有效评论率 9.00% 为两店最高——评论最活跃、差评也最集中，说明该店的商品/物流体验有具体问题；建议先按差评内容拆 TOP3 原因，再决定是否继续给量。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>两店纠纷率 0.85% / 0.43% 均高于大盘 0.39%、CCR 2.69% / 2.29% 均高于 2.22%——售后响应时效与投诉处理是放量期要盯住的点，建议每周复盘一次 CCR 与纠纷率走势。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="card">
+    <div class="card-h"><h3>3.6　产品能力</h3><span>按客户视角组织 · 消耗占比与使用效果</span></div>
+    <div class="card-sub">智投类型结构（直播链路）</div>
+        <div class="tbl-wrap"><table class="mini w9"><thead><tr><th>直播间</th><th>智投类型</th><th>结算模式</th><th class="num">消耗占比</th><th class="num">消耗占比环比</th><th class="num">消耗占比环比</th><th class="num">项目&广告数</th><th class="num">创意数量</th><th class="num">下单ROI</th><th class="num">出价(元)</th></tr></thead><tbody><tr><td rowspan="3">大盘（直播链路）</td><td>3.0广告</td><td>oCPX</td><td class="num">3%</td><td class="num">—</td><td class="num">—</td><td class="num">2459</td><td class="num">3200</td><td class="num">2.07</td><td class="num">208</td></tr><tr><td>智投广告</td><td>oCPX</td><td class="num">4%</td><td class="num">—</td><td class="num">—</td><td class="num">1640</td><td class="num">6440</td><td class="num">2.46</td><td class="num">255</td></tr><tr><td>全域通</td><td>CPA</td><td class="num">0%</td><td class="num">—</td><td class="num">—</td><td class="num">130</td><td class="num">913</td><td class="num">2.42</td><td class="num">81</td></tr><tr><td rowspan="2">麦珂娜-阿敏</td><td>智投广告</td><td>oCPX</td><td class="num"><b style="color:#0B7A55">71%</b></td><td class="num"><b style="color:#0B7A55">+2%</b></td><td class="num"><b style="color:#0B7A55">+2%</b></td><td class="num">45</td><td class="num">195</td><td class="num"><b style="color:#DC2626">1.89</b></td><td class="num">340</td></tr><tr><td>3.0广告</td><td>oCPX</td><td class="num">29%</td><td class="num"><b style="color:#DC2626">-3%</b></td><td class="num"><b style="color:#DC2626">-3%</b></td><td class="num">59</td><td class="num">45</td><td class="num"><b style="color:#DC2626">1.76</b></td><td class="num">322</td></tr><tr><td rowspan="3">麦珂娜高端护肤</td><td>3.0广告</td><td>oCPX</td><td class="num"><b style="color:#0B7A55">92%</b></td><td class="num"><b style="color:#DC2626">-1%</b></td><td class="num"><b style="color:#DC2626">-1%</b></td><td class="num">189</td><td class="num">134</td><td class="num"><b style="color:#0B7A55">2.68</b></td><td class="num">285</td></tr><tr><td>智投广告</td><td>oCPX</td><td class="num">7%</td><td class="num"><b style="color:#0B7A55">+1%</b></td><td class="num"><b style="color:#0B7A55">+1%</b></td><td class="num">7</td><td class="num">21</td><td class="num"><b style="color:#0B7A55">3.86</b></td><td class="num">302</td></tr><tr><td>全域通</td><td>CPA</td><td class="num">1%</td><td class="num">—</td><td class="num">—</td><td class="num">1</td><td class="num">1</td><td class="num"><b style="color:#0B7A55">2.80</b></td><td class="num">—</td></tr></tbody></table></div>
+    <div class="card-sub">潜客优投（按直播间）</div>
+        <div class="tbl-wrap"><table class="mini w9"><thead><tr><th>直播间</th><th>状态</th><th class="num">消耗占比</th><th class="num">消耗占比环比</th><th class="num">消耗占比环比</th><th class="num">有消耗广告数</th><th class="num">调价系数</th><th class="num">下单ROI</th><th>使用效果</th></tr></thead><tbody><tr><td rowspan="2">麦珂娜-阿敏</td><td>未开启</td><td class="num">80%</td><td class="num"><b style="color:#0B7A55">+2%</b></td><td class="num"><b style="color:#0B7A55">+2%</b></td><td class="num">300</td><td class="num">1.00</td><td class="num">1.99</td><td>—</td></tr><tr><td>开启</td><td class="num">20%</td><td class="num"><b style="color:#DC2626">-7%</b></td><td class="num"><b style="color:#DC2626">-7%</b></td><td class="num">114</td><td class="num">1.14</td><td class="num"><b style="color:#0B7A55">2.72</b></td><td><b style="color:#0B7A55">正向</b></td></tr><tr><td rowspan="2">麦珂娜高端护肤</td><td>未开启</td><td class="num">92%</td><td class="num"><b style="color:#DC2626">-3%</b></td><td class="num"><b style="color:#DC2626">-3%</b></td><td class="num">225</td><td class="num">1.00</td><td class="num"><b style="color:#0B7A55">2.85</b></td><td>—</td></tr><tr><td>开启</td><td class="num">8%</td><td class="num"><b style="color:#0B7A55">+66%</b></td><td class="num"><b style="color:#0B7A55">+66%</b></td><td class="num">13</td><td class="num">1.24</td><td class="num"><b style="color:#DC2626">1.83</b></td><td>样本低不置信</td></tr></tbody></table></div>
+    <div class="card-sub">创意优投</div>
+        <div class="tbl-wrap"><table class="mini"><thead><tr><th>直播间</th><th>状态</th><th class="num">消耗占比</th><th class="num">消耗占比环比</th><th class="num">消耗占比环比</th><th class="num">下单ROI</th></tr></thead><tbody><tr><td rowspan="2">麦珂娜-阿敏</td><td>未开启</td><td class="num">87%</td><td class="num"><b style="color:#0B7A55">+2%</b></td><td class="num"><b style="color:#0B7A55">+2%</b></td><td class="num">2.15</td></tr><tr><td>开启</td><td class="num">13%</td><td class="num">—</td><td class="num">—</td><td class="num"><b style="color:#0B7A55">3.11</b></td></tr><tr><td>麦珂娜高端护肤</td><td>未开启</td><td class="num">100%</td><td class="num"><b style="color:#DC2626">-3%</b></td><td class="num"><b style="color:#DC2626">-3%</b></td><td class="num"><b style="color:#0B7A55">3.77</b></td></tr></tbody></table></div>
+    <div class="card-sub">商品表达（按推广产品库类型）</div>
+        <div class="tbl-wrap"><table class="mini w10"><thead><tr><th>直播间</th><th>推广产品库类型</th><th class="num">消耗占比</th><th class="num">消耗占比环比</th><th class="num">消耗占比环比</th><th class="num">4+m重复广告占比</th><th class="num">4+m重复占比环比</th><th class="num">4+m重复占比环比</th><th class="num">条均消耗(元)</th><th class="num">下单ROI</th></tr></thead><tbody><tr><td>麦珂娜-阿敏（主标的）</td><td>视频号直播</td><td class="num">59%</td><td class="num">—</td><td class="num">—</td><td class="num"><b style="color:#DC2626">8%</b></td><td class="num">—</td><td class="num">—</td><td class="num">65</td><td class="num">2.23</td></tr><tr><td>麦珂娜-阿敏（次标的）</td><td>视频号直播</td><td class="num">41%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">87</td><td class="num">1.99</td></tr><tr><td>麦珂娜高端护肤</td><td>视频号直播</td><td class="num">100%</td><td class="num">0%</td><td class="num">0%</td><td class="num"><b style="color:#0B7A55">3%</b></td><td class="num"><b style="color:#0B7A55">+65%</b></td><td class="num"><b style="color:#0B7A55">+65%</b></td><td class="num">69</td><td class="num">2.77</td></tr></tbody></table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>两个已验证的放大器：① 麦珂娜-阿敏的潜客优投 ROI 2.72 vs 未开启 1.99（正向，已占 20% 消耗）——分人群加价有效，可继续提高出价系数（现 1.14）；② 创意优投 ROI 3.11 vs 未开启 2.15（已开 13%）——对项目内 TOP3 素材继续加开。</span></div>
+          <div class="note red"><span class="ico">!</span><span>两个动作：① 麦珂娜-阿敏的智投广告 ROI 1.89（占 71% 消耗）低于其 3.0 广告 1.76 以外的期望水平，也低于门槛 2.5 的 76%——先调智投广告的出价与定向，把 ROI 拉到 2.5 以上再扩量；② 高端护肤潜客优投 ROI 1.83 低于未开启 2.85（13 个广告，样本低不置信）——先小幅调系数观察，不要直接关停。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>商品表达：麦珂娜-阿敏主标的 4+m 重复 8%、次标的为空值（数据不足），高端护肤 3%——主标的的配置有效，可把同一套商品表达复制到次标的上；两间的智投类型 ROI 差异明显（高端护肤 3.0 广告 2.68 / 智投 3.86，麦珂娜-阿敏 智投 1.89 / 3.0 广告 1.76），放量时应按各自的高效类型倾斜。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：智投类型按平台类型与结算模式拆分（3.0广告 / 智投广告 / 全域通；oCPX 与 CPA）；商品表达按推广产品库类型拆分，4+m 重复为在线广告口径；大盘为本土美妆直播链路同周期基准，日均消耗按脱敏要求不展示。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-h"><span class="n">05</span><h2>行动清单</h2><span class="hint">P0 / P1 / P2 一页纸</span></div>
+  <div class="card">
+    <div class="card-h"><h3>一页纸行动清单</h3><span>只给动作与口径，不设业绩目标</span></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th class="num">优先级</th><th>动作</th><th>对象</th><th>怎么动</th><th>依据数字</th></tr></thead>
+      <tbody><tr><td class="num" rowspan="2"><b style="color:#DC2626">P0</b></td><td>迁量到已过门槛组合</td><td>麦珂娜高端护肤</td><td>把麦珂娜-阿敏的预算迁 20%-30% 到高端护肤（同链路、ROI 已达标）；麦珂娜-阿敏的实时画面（ROI 1.20、占 39%）优先停，量转竖版（2.70）</td><td>高端护肤 ROI 2.77（门槛 111%）vs 麦珂娜-阿敏 2.13（85%）；实时画面 ROI 1.20 vs 自家竖版 2.70</td></tr><tr><td>压主力间下单成本</td><td>麦珂娜-阿敏</td><td>下单成本从 227 元压到 193 元（-15%），或把客单价从 484 元抬到 568 元以上；两者都没做到前不加量</td><td>ROI 2.13 = 门槛 2.5 的 85%；整体口径成本上限 215 元（现 228 元）</td></tr><tr><td class="num" rowspan="4">P1</td><td>修素材前 3 秒</td><td>两间直播间</td><td>主力素材拉到 60 秒以上，前 3 秒从「先铺垫」改成「先给结果/先给冲突」，与点击后内容对齐</td><td>3s 完播 16% / 4% vs 标杆 37%（低 57% / 90%）；素材平均时长 42 秒 / 7 秒</td></tr><tr><td>补新素材</td><td>两间直播间</td><td>新广告占比从 6% / 1% 补到 10-30%（每周 2-3 组新品），补足有效参竞素材数</td><td>新广告占比 6% / 1% vs 标杆 25%；创意指纹数 1259 / 739 条 vs 3813 条</td></tr><tr><td>机会版位增投</td><td>麦珂娜-阿敏 → 视频号 / PCAD / 联盟；高端护肤 → 视频号 / 公众号 / PCAD</td><td>加智投、3.0 智能版位或 3.0 版位单投基建；新增预算优先给视频号与 PCAD，不继续加小程序（36% / 30% 已重仓）</td><td>占比 33%/1%/1% 与 31%/4%/3% vs 标杆 61%/11%/2%、61%/6%/11%；版位 ROI 均高于自身整体</td></tr><tr><td>拉平开播节奏</td><td>两间直播间</td><td>开播天数从 4 天 / 9 天补到 10 天以上，单场时长向标杆 712 分钟靠；把 11-16/17、11-21~23、11-28/29 的空档补上</td><td>66% 消耗压在 11-24、11-26 两天；开播 4 / 9 天 vs 标杆 14 天</td></tr><tr><td class="num" rowspan="3">P2</td><td>退款治理</td><td>麦珂娜-阿敏（先动）</td><td>按退款原因拆 TOP3 商品，改主推品结构与直播口播口径；加 1h 客服拦截</td><td>14 日退款 44% vs 大盘 33%；30 日 48% vs 35%</td></tr><tr><td>贰号店差评治理</td><td>麦珂娜MaycKeNa贰号店</td><td>按差评内容拆 TOP3 原因（商品/物流/客服），修好前不给该店加量</td><td>差评率 5.26% vs 大盘 2.91%（高 81%）；CCR 2.29% vs 2.22%</td></tr><tr><td>优投开关微调</td><td>麦珂娜-阿敏加仓、高端护肤观察</td><td>麦珂娜-阿敏潜客优投提系数（现 1.14）、创意优投对 TOP3 素材加开；高端护肤潜客优投先小幅调系数观察</td><td>麦珂娜-阿敏 潜客 2.72 vs 1.99、创意优投 3.11 vs 2.15；高端护肤潜客 1.83 vs 2.85（样本低不置信）</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note blue"><span class="ico">i</span><span>优先级主线：P0 先解决 ROI 缺口（迁量到高端护肤 + 压主力间成本，这是加量的前置条件）→ P1 修素材前 3 秒 / 补新素材 / 机会版位 / 开播节奏（把量做起来）→ P2 退款与店铺治理（守底盘）。本期只有高端护肤一处过门槛（111%），麦珂娜-阿敏（85%）与整体（94%）未达标，因此「加量」动作只对高端护肤开放，且必须与「压成本」同步。</span></div>
+    </div>
+  </div>
+  <details>
+    <summary>口径附录</summary>
+    <div class="det-body">
+      <p>· 数据窗口：本周期 2026.11.16-11.29（14 天），对比周期 2026.11.02-11.15（14 天）；所有「日均」= 窗口合计 ÷ 14 天，取自基础版报告内文。</p>
+      <p>· 单链路客户（仅直播；本期小店直购日均 0.09 万低于 0.1 万门槛，按基础版规则未单独成链），加权 ROI 即直播链路 ROI 2.36；环比取基础版报告原值。</p>
+      <p>· 期望 ROI 门槛：阿敏考核 ROI＞2.5。达成度 = 本期 ROI ÷ 2.5 —— 整体 2.36（94%）、麦珂娜-阿敏 2.13（85%）、麦珂娜高端护肤 2.77（111%）；门槛对应下单成本上限：整体 215 元（现 228 元）、麦珂娜-阿敏 193 元（现 227 元）、高端护肤 254 元（现 229 元）。</p>
+      <p>· 标杆口径：按对标清单指定的候选标杆中取当期消耗 TOP1 直播间，标杆直播间按脱敏要求统称「标杆客户」；标杆/大盘的日均消耗绝对值不展示。</p>
+      <p>· 计价率为小数口径，0.8-1.2 为正常范围：整体 0.73、麦珂娜-阿敏 0.71、高端护肤 0.77 均略低于正常范围，本报告仅陈述不评价。</p>
+      <p>· 承接漏斗三段 = 直播观看率 × 商品点击率 × 直播间下单率，麦珂娜-阿敏 10.34% / 高端护肤 11.10% / 标杆 6.29%，与素材表 cvr 列一致。</p>
+      <p>· 退款三窗口为 24 小时 / 3 日 / 14 日（另附 30 日参考），大盘为当期直播链路口径；样本分级：整体 630 单（中等）、麦珂娜-阿敏 406 单（中等）、高端护肤 224 单（小样本先观察）。</p>
+      <p>· 高端护肤素材平均时长 7 秒、2s 完播 5% 大概率口径异常（极短视频样本），已标注不下结论；4+m重复广告占比为在线广告口径（直播按推广标的物维度取值）。</p>
+      <p>· 分天日耗 11-16/17、11-21/22/23、11-28/29 为真实无消耗（非数据缺失）；直播间清单：麦珂娜-阿敏、麦珂娜高端护肤（2 间，逐字取自基础版报告）。</p>
+    </div>
+  </details>
+  <div class="footer">阿敏 · 竞价广告复盘（11.16-11.29） ｜ 数据窗口与口径见附录 ｜ 生成于 2026-12-03</div>
+</div>
+</div>
+<script>
+function showTab(id,btn){
+  document.querySelectorAll('.tabpanel').forEach(function(p){p.style.display='none'});
+  document.getElementById(id).style.display='block';
+  document.querySelectorAll('.tabbtn').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+}
+</script>
+<script>(function(){var _h=0,_t;function m(){var b=document.body;if(!b)return 0;return Math.max(b.scrollHeight,b.offsetHeight,Math.ceil(b.getBoundingClientRect().height))}function s(){var h=m();if(h>0&&h!==_h){_h=h;window.parent.postMessage({type:"iframe-resize",height:h},"*")}}function d(){clearTimeout(_t);_t=setTimeout(s,150)}if(document.readyState==="complete")s();else window.addEventListener("load",s);window.addEventListener("resize",d);if(typeof ResizeObserver!=="undefined"){var ro=new ResizeObserver(d);ro.observe(document.documentElement);if(document.body)ro.observe(document.body)}})();</script><div id="__idata_artifact_err_overlay__" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);display:none;width:min(640px,calc(100vw - 48px));max-height:80vh;padding:24px 28px;background:#ffffff;border:1px solid #fca5a5;border-left:4px solid #ef4444;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.12);z-index:2147483646;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif;color:#7f1d1d;box-sizing:border-box;"><div style="display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;margin-bottom:14px;"><span style="display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;background:#ef4444;color:#fff;border-radius:50%;font-size:14px;font-weight:bold;flex-shrink:0;">!</span><span>图表渲染失败</span></div><pre id="__idata_artifact_err_msg__" style="margin:0;padding:14px 16px;background:#fef2f2;border-radius:8px;font-size:12px;line-height:1.65;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:#7f1d1d;max-height:60vh;overflow:auto;"></pre><div style="margin-top:12px;font-size:11px;color:#9ca3af;line-height:1.5;"><span id="__idata_artifact_err_copy_inline__" style="color:#5867ed;cursor:pointer;text-decoration:underline;">复制错误</span><span style="margin-left:4px;">报告给大模型可自动修复该脚本</span></div><div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;"><button id="__idata_artifact_err_copy_btn__" type="button" style="padding:6px 14px;font-size:12px;background:#fff;color:#5867ed;border:1px solid #5867ed;border-radius:6px;cursor:pointer;">复制错误</button><button id="__idata_artifact_err_ignore_btn__" type="button" style="padding:6px 14px;font-size:12px;background:#fff;color:#7f1d1d;border:1px solid #fca5a5;border-radius:6px;cursor:pointer;">忽略错误</button></div></div><script>(function(){var ov=document.getElementById('__idata_artifact_err_overlay__');var msg=document.getElementById('__idata_artifact_err_msg__');if(!ov||!msg)return;var shownSet={};var m=window.location.pathname.match(/\/artifacts_v2\/([^/]+)\/(.+)$/);var sessionId=m?m[1]:'';var artifactName=m?decodeURIComponent(m[2]):'';function _hash(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0;}return (h>>>0).toString(36);}function _ignoreKey(t){return 'adw:artifact:err-ignored:'+sessionId+':'+artifactName+':'+_hash(t);}function _show(t){if(!t||shownSet[t])return;shownSet[t]=1;try{if(localStorage.getItem(_ignoreKey(t))){return;}}catch(_e){}msg.textContent=String(t).slice(0,3000);ov.style.display='block';}var q=window.__idata_artifact_error__||[];for(var i=0;i<q.length;i++)_show(q[i]);window.addEventListener('error',function(ev){var parts=[];if(ev.error&&(ev.error.stack||ev.error.message)){parts.push(String(ev.error.stack||ev.error.message));}else{parts.push(ev.message||'Unknown error');}if(ev.filename){parts.push('\n(at '+ev.filename+':'+(ev.lineno||'?')+':'+(ev.colno||'?')+')');}_show(parts.join('\n'));});window.addEventListener('unhandledrejection',function(ev){var r=ev.reason;_show((r&&(r.stack||r.message))||r||'Unhandled Promise rejection');});function _copyError(){var txt=msg.textContent;if(!txt)return;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){},function(){_copyFallback(txt);});}else{_copyFallback(txt);}}function _copyFallback(txt){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_e){}document.body.removeChild(ta);}function _ignoreError(){var txt=msg.textContent;try{localStorage.setItem(_ignoreKey(txt),'1');}catch(_e){}ov.style.display='none';}var copyInline=document.getElementById('__idata_artifact_err_copy_inline__');if(copyInline)copyInline.addEventListener('click',_copyError);var copyBtn=document.getElementById('__idata_artifact_err_copy_btn__');if(copyBtn){copyBtn.addEventListener('click',function(){_copyError();var orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(function(){copyBtn.textContent=orig;},1500);});}var ignoreBtn=document.getElementById('__idata_artifact_err_ignore_btn__');if(ignoreBtn)ignoreBtn.addEventListener('click',_ignoreError);})();</script><style id="__adata_wm_style__">.__adata_wm__{position:fixed;inset:0;pointer-events:none;z-index:2147483647;background-repeat:repeat;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160'><text x='50%' y='50%' fill='rgba(0,0,0,0.08)' font-size='14' font-family='-apple-system,Segoe UI,sans-serif' text-anchor='middle' transform='rotate(-25 120 80)'>annyyguo</text></svg>")}</style><div class="__adata_wm__" aria-hidden="true"></div></body></html>
