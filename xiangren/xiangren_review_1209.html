@@ -1,0 +1,560 @@
+<!DOCTYPE html><html lang="zh-CN"><head><script>(function(){window.__idata_artifact_error__=[];function _record(t){t=String(t==null?'unknown error':t).slice(0,5000);window.__idata_artifact_error__.push(t);try{window.parent&&window.parent.postMessage({type:'artifact-error',message:t.slice(0,500)},'*');}catch(_e){}}window.addEventListener('error',function(ev){var parts=[];if(ev.error&&(ev.error.stack||ev.error.message)){parts.push(String(ev.error.stack||ev.error.message));}else{parts.push(ev.message||'Unknown error');}if(ev.filename){parts.push('\n(at '+ev.filename+':'+(ev.lineno||'?')+':'+(ev.colno||'?')+')');}_record(parts.join('\n'));},true);window.addEventListener('unhandledrejection',function(ev){var r=ev.reason;_record((r&&(r.stack||r.message))||r||'Unhandled Promise rejection');});})();</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>香仁 · 竞价广告复盘（11.23-12.06）</title>
+<style>
+:root{
+  --blue:#2B5CE6;--blue-d:#1B3FA8;--ink:#0F172A;--ink2:#334155;--muted:#64748B;
+  --line:#E6EBF3;--bg:#F4F6FA;--green:#0E9F6E;--red:#DC2626;--amber:#D97706;--violet:#7C5CF0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 26px}
+.hero{background:linear-gradient(135deg,#111C4E 0%,#2B5CE6 58%,#1B3FA8 100%);color:#fff;padding:40px 0 34px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 68%)}
+.hero h1{font-size:29px;font-weight:800;letter-spacing:.4px;line-height:1.3}
+.hero .meta{margin-top:9px;font-size:13px;color:rgba(255,255,255,.78)}
+.hero .meta i{font-style:normal;color:#fff;font-weight:700}
+.hero .tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:9px}
+.hero .tag{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:8px;
+  padding:8px 13px;font-size:12.5px;color:rgba(255,255,255,.92)}
+.hero .tag b{font-size:16px;font-weight:800;color:#fff;margin:0 3px;letter-spacing:.3px}
+.hero .tag b.g{color:#7EF0C4}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:center;gap:11px;margin-bottom:6px}
+.sec-h .n{width:28px;height:28px;border-radius:9px;background:var(--blue);color:#fff;font-size:13px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.sec-h h2{font-size:19px;font-weight:800;letter-spacing:.3px}
+.sec-h .hint{margin-left:auto;font-size:12px;color:var(--muted)}
+.take{background:linear-gradient(90deg,#EEF3FF,#F7F9FF 70%,#fff);border-left:4px solid var(--blue);
+  border-radius:0 10px 10px 0;padding:13px 18px;font-size:13.8px;color:#1E2A45;line-height:1.72;margin:12px 0 18px}
+.take b{color:var(--blue-d)}
+.take .warn{color:var(--red);font-weight:800}
+.take .good{color:var(--green);font-weight:800}
+.card{background:#fff;border-radius:14px;padding:22px 24px;margin-bottom:16px;
+  box-shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -18px rgba(16,24,40,.28)}
+.card-h{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.card-h h3{font-size:15.5px;font-weight:800}
+.card-h span{font-size:12px;color:var(--muted)}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:#F8FAFF;border:1px solid #E7EDFA;border-radius:11px;padding:14px 15px}
+.kpi-l{font-size:12px;color:var(--muted);font-weight:600}
+.kpi-v{font-size:25px;font-weight:800;color:var(--blue-d);line-height:1.25;margin-top:3px;letter-spacing:.2px}
+.kpi-v small{font-size:12px;font-weight:600;color:var(--muted);margin-left:2px}
+.kpi-d{font-size:12px;font-weight:700;margin-top:5px}
+.kpi-d.pos{color:var(--green)} .kpi-d.neg{color:var(--red)}
+.kpi-s{color:var(--muted);font-weight:500;margin-left:6px}
+.cmp{margin-bottom:14px}
+.cmp:last-child{margin-bottom:0}
+.cmp-title{font-size:12.8px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.cmp-title em{font-style:normal;font-size:11.5px;color:var(--muted);font-weight:600;margin-left:8px}
+.cmp-row{display:flex;align-items:center;gap:9px;margin-bottom:5px}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;align-items:start}
+.cmp-grid .cmp{margin-bottom:0}
+.cmp-tag{font-size:10.5px;font-weight:800;color:var(--muted);width:28px;flex:none}
+.cmp-tag.me{color:var(--blue)}
+.track{flex:1;height:11px;background:#F1F4FA;border-radius:6px;overflow:hidden}
+.fill{display:block;height:100%;border-radius:6px}
+.fill.me{background:linear-gradient(90deg,#6E93F2,#2B5CE6)}
+.fill.bm{background:#D7DEEA}
+.stack{margin-top:4px}
+.stack-bar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid #EFF2F8}
+.stack-bar i{display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:#fff;
+  border-right:2px solid #fff;white-space:nowrap;overflow:hidden}
+.stack-bar i:last-child{border-right:none}
+.stack-lab{font-size:12px;font-weight:700;color:var(--ink2);margin:14px 0 6px;display:flex;justify-content:space-between}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:11px;font-size:11.5px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend em{width:9px;height:9px;border-radius:3px;display:inline-block}
+.note{display:flex;gap:10px;padding:12px 14px;border-radius:10px;font-size:12.8px;line-height:1.7;margin-top:14px}
+.note .ico{font-weight:900;flex:none}
+.note.red{background:#FEF4F4;border:1px solid #F9DADA;color:#8F1D1D}
+.note.green{background:#F1FBF6;border:1px solid #CDEEDD;color:#0B5E43}
+.note.blue{background:#F3F6FF;border:1px solid #DEE7FB;color:#1E3A8A}
+.note.amber{background:#FFFAF0;border:1px solid #F8E6C2;color:#7C4A03}
+.note b{font-weight:800}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.rooms.two{grid-template-columns:repeat(2,1fr)}
+.room{border:1px solid var(--line);border-radius:12px;padding:15px 16px;background:linear-gradient(180deg,#FBFCFE,#fff)}
+.room-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.room-h b{font-size:14px}
+.room-h .rk{font-size:10.5px;font-weight:800;color:#fff;background:#94A3B8;border-radius:5px;padding:1px 6px}
+.room-h .rk.t1{background:var(--blue)}
+.room-v{font-size:22px;font-weight:800;color:var(--ink)}
+.room-v small{font-size:11.5px;color:var(--muted);font-weight:600;margin-left:2px}
+.room-d{font-size:11.5px;font-weight:700;margin-top:2px}
+.room-d.pos{color:var(--green)} .room-d.neg{color:var(--red)}
+.room-m{margin-top:10px;padding-top:9px;border-top:1px dashed #E8EDF6;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.room-m b{color:var(--ink);font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:#F4F7FD;color:#3B4A66;font-weight:800;font-size:11.8px;text-align:left;padding:9px 10px;border-bottom:1px solid #E1E8F4}
+td{padding:9px 10px;border-bottom:1px solid #F1F4F9;color:var(--ink2)}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td b{color:var(--ink);font-weight:800}
+.tbl-wrap{overflow-x:auto}
+table.mini th{padding:6px 8px;font-size:11px}
+table.mini td{padding:6px 8px;font-size:11.8px}
+table.mini td[rowspan]{vertical-align:middle}
+.pill{font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.pill.g{color:#0B7A55;background:#E6F7F0}
+.pill.r{color:#9B1C1C;background:#FEF0F0}
+.pill.b{color:#1E40AF;background:#EEF3FF}
+.pill.n{color:#475569;background:#F1F5F9}
+.pri{font-size:11px;font-weight:800;border-radius:5px;padding:2px 7px;color:#fff}
+.pri.p0{background:#DC2626} .pri.p1{background:#D97706} .pri.p2{background:#64748B}
+details{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--blue-d);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";font-size:11px}
+details[open] summary::before{content:"▾ "}
+.footer{text-align:center;color:#94A3B8;font-size:11.5px;padding:34px 0 44px}
+.tabbar{display:flex;gap:12px;margin-top:34px}
+.tabbtn{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:14px 20px;text-align:left;
+  font-size:15px;font-weight:800;color:var(--ink2);cursor:pointer;display:flex;flex-direction:column;gap:4px;
+  box-shadow:0 1px 2px rgba(16,24,40,.05);transition:border-color .15s,box-shadow .15s;font-family:inherit}
+.tabbtn em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted)}
+.tabbtn:hover{border-color:#9DB4F0}
+.tabbtn.active{border-color:var(--blue);background:linear-gradient(135deg,#F0F4FF,#FFFFFF);color:var(--blue-d);
+  box-shadow:0 8px 22px -12px rgba(43,92,230,.5)}
+.tabbtn.active em{color:var(--blue)}
+.funnel{display:flex;align-items:stretch;gap:12px;margin:6px 0 2px}
+.fstage{flex:none;width:88px;background:#EEF3FE;border:1px solid #D9E3F8;border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;
+  font-size:12px;font-weight:800;color:#1E3A8A;text-align:center;line-height:1.4;position:relative}
+.fstage:not(:last-child)::after{content:"▸";position:absolute;right:-15px;top:50%;transform:translateY(-50%);
+  color:#9DB4F0;font-size:13px;font-weight:900;z-index:1}
+.fstep{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;overflow:hidden}
+.fstep .fnm{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.fstep .fformula{font-size:10px;color:var(--muted);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fstep .fvals{display:flex;align-items:baseline;gap:8px;margin-top:3px;white-space:nowrap}
+.fstep .fme{font-size:15.5px;font-weight:800;color:var(--blue-d)}
+.fstep .fbm{font-size:11px;color:var(--muted);font-weight:600}
+.fvd{margin-left:auto;font-size:10.5px;font-weight:800;border-radius:5px;padding:2px 8px;white-space:nowrap;flex:none}
+.fvd.ok{color:#0B7A55;background:#E6F7F0}
+.fvd.gap{color:#9B1C1C;background:#FEF0F0}
+.fstep.gap{border-color:#F2B8B8;background:#FFFBFB}
+.fchain{font-size:12px;color:var(--ink2);background:#F7F9FE;border:1px dashed #D5E0F5;border-radius:8px;
+  padding:9px 14px;margin-top:13px;font-weight:600;line-height:1.75}
+.fchain b{color:var(--blue-d)}
+.fchain .gap{color:var(--red);font-weight:800}
+.lc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 12px 8px;margin:6px 0 14px}
+.lc svg text{font-family:inherit}
+.lc-legend{display:flex;gap:18px;justify-content:center;align-items:center;margin-top:8px;
+  font-size:12px;color:var(--ink2);font-weight:600;flex-wrap:wrap}
+.lc-legend i{display:inline-block;width:20px;height:3.5px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.lc-legend .dim{color:var(--muted);font-weight:500;font-size:11px}
+/* ===== 流量结构 ROI 表（占比看条形图，ROI 单表） ===== */
+table.mini.flow th.num,table.mini.flow td.num{text-align:center}
+table.mini.flow td,table.mini.flow th{padding-left:6px;padding-right:6px}
+table.mini.flow th:first-child,table.mini.flow td:first-child{width:34%}
+table.mini.flow th.num{white-space:nowrap}
+/* ===== 对比/环比行：底色区分 + 负数红正数绿 ===== */
+/* 表格内的对比/环比行必须用 cmp-tr（cmp-row 是 .cmp 对比条的 flex 行，撞上会让 tr 变 flex 而错列） */
+table.mini tr.cmp-tr>td{background:#F1F5FB}
+table.mini tr.cmp-tr>td:first-child{font-weight:800;color:#334155}
+/* ===== 差于标杆/大盘的关键指标：粉色底突出 ===== */
+table.mini td.bad{background:#FDE8F1 !important;color:#9D174D !important;font-weight:800}
+@media (max-width:900px){.kpi-grid,.rooms{grid-template-columns:1fr}}
+table.mini.assetx th,table.mini.assetx td{white-space:nowrap;font-size:11px;padding:5px 7px}table.mini.assetx th{font-size:10.5px}</style></head><body>
+<div class="hero"><div class="wrap">
+  <h1>香仁 · 竞价广告复盘</h1>
+  <div class="meta">复盘周期 11.23-12.06（14 天） ｜ 对比 11.09-11.22（14 天） ｜ 链路：直播 ｜ 对标：标杆客户</div>
+  <div class="tags">
+    <span class="tag">直播日均 0.48 万 ▼63%</span>
+    <span class="tag">下单 ROI 1.43 ▼23%（门槛 1.4 的 102%）</span>
+    <span class="tag">下单率 1.76% ▼49%</span>
+    <span class="tag">3s 完播 16% vs 标杆 50%</span>
+  </div>
+</div></div>
+<div class="wrap">
+<div class="sec">
+  <div class="sec-h"><span class="n">00</span><h2>一句话结论</h2><span class="hint">先看这三条，再看后面</span></div>
+  <div class="take">本期直播日均 0.48 万（环比 -63%）、下单 ROI 1.43（-23%）——<b>刚好踩在考核门槛 1.4 上，达成度 102%，安全垫只剩 2%</b>（上期是 133%）。ROI 掉下来的主因不是成本：下单成本 141 元只涨 27%，而下单率从 3.47% 腰斩到 1.76%（-49%），下单单价 202 元基本持平（-2%）——<b>是转化效率掉了，不是价格或出价的问题</b>。素材端两个硬伤：前 3 秒留不住人（3s 完播 16% vs 标杆 50%）、素材平均时长只有 28 秒（标杆 149 秒）。版位结构也错配：朋友圈吃掉 30% 消耗（标杆 2%），平台与内容广告只有 2%（标杆 21%）。</div>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-l">最大的成绩</div>
+      <div style="background:#F3FBF7;border:1px solid #CFEDDF;border-radius:10px;padding:12px 14px">
+        <div style="font-size:13.5px;font-weight:800;color:#0B6B4C;margin-top:6px;line-height:1.6">门槛没丢，短窗口退款优于大盘</div>
+        <div style="font-size:12.2px;color:#3F6B5B;margin-top:6px;line-height:1.65">ROI 1.43 = 门槛 1.4 的 102%，是本期唯一达标的硬指标；14 日退款 25% 低于大盘 27%，1h 退款 9% 也优于大盘 11%——商品与履约端没拖后腿</div>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-l">最大的风险</div>
+      <div style="background:#FEF6F6;border:1px solid #F7D9D9;border-radius:10px;padding:12px 14px">
+        <div style="font-size:13.5px;font-weight:800;color:#9B1C1C;margin-top:6px;line-height:1.6">安全垫只剩 2%，下单率腰斩</div>
+        <div style="font-size:12.2px;color:#7C3B3B;margin-top:6px;line-height:1.65">下单成本 141 元距门槛上限 144 元只剩 3 元空间；下单率 3.47% → 1.76%（-49%）是 ROI 下滑的直接来源，再掉一点就跌破门槛</div>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-l">最硬的短板</div>
+      <div style="background:#FFFAF1;border:1px solid #F6E3BF;border-radius:10px;padding:12px 14px">
+        <div style="font-size:13.5px;font-weight:800;color:#8A5205;margin-top:6px;line-height:1.6">素材前 3 秒与时长双低</div>
+        <div style="font-size:12.2px;color:#7A5A28;margin-top:6px;line-height:1.65">3s 完播 16% vs 标杆 50%（低 68%）、5s/7s/10s 同步塌；素材平均时长 28 秒 vs 标杆 149 秒；创意指纹 1129 条 vs 标杆 6053 条</div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="padding:14px 18px">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span style="font-size:13px;font-weight:800;color:#334155">策略路径</span>
+      <span class="pill r">P0 修下单率（承接链路）</span><span style="color:#94A3B8">→</span>
+      <span class="pill" style="background:#FFF7E8;color:#8A5205;border:1px solid #F6E3BF">P1 修素材前 3 秒 + 补基建</span><span style="color:#94A3B8">→</span>
+      <span class="pill n">P2 版位结构与店铺治理</span>
+    </div>
+  </div>
+  <div class="notes">
+        <div class="note green"><span class="ico">✓</span><span>两个稳的底盘：① ROI 1.43 守住门槛（102%），虽只差 2% 但没丢；② 退款短窗口优于大盘（1h 9% vs 11%、24h 12% vs 16%、14 日 25% vs 27%），说明商品描述与预期一致、冲动型退款少——这是敢继续放量的前提。</span></div>
+        <div class="note red"><span class="ico">!</span><span>ROI 缺口来自转化端而非成本端：下单率 1.76%（上期 3.47%，-49%）、CTCVR 2.36%（-33%），下单成本 141 元（+27%）与下单单价 202 元（-2%）都只是被动跟随。门槛对应成本上限 144 元、客单价下限 197 元——现在成本 141 元贴着上限、客单价 202 元贴着下限，<b>两头都没有缓冲</b>，必须先修下单率才能谈放量。</span></div>
+        <div class="note amber"><span class="ico">!</span><span>基建与素材两处同时偏弱：项目&广告数 32 个（标杆 385 个，低 92%）、创意指纹数 1129 条（标杆 6053 条，低 81%）、4+m 重复广告占比 20%（标杆 5%，高 302%）——重复建广告占了 1/5 的在线广告，却没有把创意数补起来；3s 完播 16% vs 标杆 50%、素材平均时长 28 秒 vs 标杆 149 秒，前 3 秒钩子与内容长度都要重做。</span></div>
+        <div class="note blue"><span class="ico">i</span><span>期望 ROI 门槛（红线口径）：香仁考核 ROI＞1.4。达成度 = 本期 ROI ÷ 1.4 —— 整体 1.43（102%）、上期 1.86（133%）。门槛对应下单成本上限 144 元（现 141 元）、客单价下限 197 元（现 202 元）。<b>本期是「踩线达标」，环比下滑 31 个百分点</b>，本报告所有加量建议都以「先修下单率」为前提。</span></div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-h"><span class="n">01</span><h2>成绩单</h2><span class="hint">本周期 vs 上周期</span></div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-l">日均消耗</div><div class="kpi-v">0.48<span class="kpi-s">万</span></div><div class="kpi-t">▼ 63%</div></div>
+    <div class="kpi"><div class="kpi-l">下单 ROI</div><div class="kpi-v">1.43</div><div class="kpi-t">▼ 23%</div></div>
+    <div class="kpi"><div class="kpi-l">点击率</div><div class="kpi-v">1.36<span class="kpi-s">%</span></div><div class="kpi-t">▲ 33%</div></div>
+    <div class="kpi"><div class="kpi-l">下单成本</div><div class="kpi-v">141<span class="kpi-s">元</span></div><div class="kpi-t">▲ 27%</div></div>
+    <div class="kpi"><div class="kpi-l">下单单价</div><div class="kpi-v">202<span class="kpi-s">元</span></div><div class="kpi-t">▼ 2%</div></div>
+    <div class="kpi"><div class="kpi-l">竞价 CPM</div><div class="kpi-v">34<span class="kpi-s">元</span></div><div class="kpi-t">▼ 15%</div></div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>1.1　直播链路成绩单</h3><span>本周期 14 天 vs 上周期 14 天</span></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>指标</th><th class="num">本周期</th><th class="num">上周期</th><th class="num">环比</th></tr></thead>
+      <tbody><tr><td>日均消耗(万)</td><td class="num">0.48</td><td class="num">1.29</td><td class="num"><b style="color:#DC2626">-63%</b></td></tr><tr><td>点击率</td><td class="num"><b style="color:#0B7A55">1.36%</b></td><td class="num">1.02%</td><td class="num"><b style="color:#0B7A55">+33%</b></td></tr><tr><td>下单率</td><td class="num"><b style="color:#DC2626">1.76%</b></td><td class="num">3.47%</td><td class="num"><b style="color:#DC2626">-49%</b></td></tr><tr><td>CTCVR</td><td class="num"><b style="color:#DC2626">2.36%</b></td><td class="num">3.54%</td><td class="num"><b style="color:#DC2626">-33%</b></td></tr><tr><td>下单ROI</td><td class="num"><b style="color:#DC2626">1.43</b></td><td class="num">1.86</td><td class="num"><b style="color:#DC2626">-23%</b></td></tr><tr><td>下单成本(元)</td><td class="num"><b style="color:#DC2626">141</b></td><td class="num">111</td><td class="num"><b style="color:#DC2626">+27%</b></td></tr><tr><td>下单单价(元)</td><td class="num">202</td><td class="num">207</td><td class="num">-2%</td></tr><tr><td>竞价CPM(元)</td><td class="num">34</td><td class="num">39</td><td class="num">-15%</td></tr><tr><td>出价(元)</td><td class="num">121</td><td class="num">116</td><td class="num">+4%</td></tr><tr><td>计价率</td><td class="num">1.05</td><td class="num">0.80</td><td class="num">+31%</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>点击端在改善：点击率 1.36%（+33%）、CPM 34 元（-15%）——同样预算能买到更多点击，素材封面与出价策略的方向是对的。</span></div>
+          <div class="note red"><span class="ico">!</span><span>但点击之后的每一段都在漏：下单率 1.76%（-49%）、CTCVR 2.36%（-33%），把点击端的改善全部吃掉，最终 ROI 1.43（-23%）。下单单价 202 元（-2%）说明不是货品降价的问题，<b>是点击进来的人不买</b>——承接链路（直播间话术、选品展示、商品点击引导）是主修方向。</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>1.1b　分天日耗曲线</h3><span>本周期逐日直播日耗（万）· 14 天</span></div>
+    <div class="lc"><svg viewBox="0 0 860 252" width="100%" style="display:block" role="img" aria-label="分天日耗曲线图"><line x1="48" y1="18.0" x2="846" y2="18.0" stroke="#EDF1F7" stroke-width="1"/><text x="41" y="22.0" text-anchor="end" font-size="11" fill="#94A3B8">1.7</text><line x1="48" y1="69.0" x2="846" y2="69.0" stroke="#EDF1F7" stroke-width="1"/><text x="41" y="73.0" text-anchor="end" font-size="11" fill="#94A3B8">1.3</text><line x1="48" y1="120.0" x2="846" y2="120.0" stroke="#EDF1F7" stroke-width="1"/><text x="41" y="124.0" text-anchor="end" font-size="11" fill="#94A3B8">0.8</text><line x1="48" y1="171.0" x2="846" y2="171.0" stroke="#EDF1F7" stroke-width="1"/><text x="41" y="175.0" text-anchor="end" font-size="11" fill="#94A3B8">0.4</text><line x1="48" y1="222.0" x2="846" y2="222.0" stroke="#EDF1F7" stroke-width="1"/><text x="41" y="226.0" text-anchor="end" font-size="11" fill="#94A3B8">0.0</text><text x="48.0" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">11-23</text><text x="170.8" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">11-25</text><text x="293.5" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">11-27</text><text x="416.3" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">11-29</text><text x="539.1" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">12-01</text><text x="661.8" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">12-03</text><text x="784.6" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">12-05</text><text x="846.0" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">12-06</text><polyline points="48.0,222.0 109.4,39.9 170.8,112.0 232.2,110.8 293.5,147.4 354.9,222.0 416.3,222.0 477.7,222.0 539.1,126.7 600.5,134.0 661.8,222.0 723.2,163.3 784.6,124.2 846.0,222.0" fill="none" stroke="#1D4ED8" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="109.4" cy="39.9" r="3.4" fill="#1D4ED8"/><text x="109.4" y="30.9" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">峰值 1.49万</text><line x1="48" y1="163.6" x2="846" y2="163.6" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 4"/><text x="846" y="158.6" text-anchor="end" font-size="11" fill="#64748B">日均 0.48万</text></svg><div class="lc-legend"><span><i style="background:#1D4ED8"></i>总日耗</span><span class="dim">单位：万/日 · 仅本期</span></div></div>
+    <div class="notes">
+          <div class="note blue"><span class="ico">i</span><span>投放节奏断续：11-24 单日 1.49 万是峰值，其后回落到 0.5-0.9 万；11-23、11-28~11-30、12-03、12-06 共 6 天零消耗（真实无消耗，非数据缺失）。全周期日均 0.61 万（含零消耗日）与链路日均 0.48 万的差异来自「日均」口径——链路日均按有消耗日摊算，本曲线为自然日口径。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-h"><span class="n">02</span><h2>分直播间数据</h2><span class="hint">1 个直播间 · 日均 0.48 万</span></div>
+  <div class="take">本期只有一间直播间 <b>香仁净香-福利号</b>（日均 0.48 万），与链路口径完全一致。缩量 63% 之后 ROI 也从 1.86 掉到 1.43：点击率反而涨了 33%（1.02% → 1.36%），但下单率腰斩（3.47% → 1.76%）、CTCVR -33%——<b>量的收缩没有带来效率提升，反而把承接端的短板暴露得更清楚</b>。</div>
+  <div class="card">
+    <div class="card-h"><h3>2.1　直播间一览</h3><span>日均消耗 / 环比 / 点击率 / 下单率 / ROI / 单价 / 出价 / 计价率（各指标含环比）</span></div>
+        <div class="tbl-wrap"><table class="mini w14">
+      <thead><tr><th>直播间</th><th class="num">日均消耗(万)</th><th class="num">环比</th><th class="num">点击率</th><th class="num">点击率环比</th><th class="num">下单率</th><th class="num">下单率环比</th><th class="num">下单ROI</th><th class="num">ROI环比</th><th class="num">下单单价(元)</th><th class="num">单价环比</th><th class="num">出价(元)</th><th class="num">出价环比</th><th class="num">计价率</th></tr></thead>
+      <tbody><tr><td>香仁净香-福利号</td><td class="num">0.48</td><td class="num"><b style="color:#DC2626">-63%</b></td><td class="num"><b style="color:#0B7A55">1.36%</b></td><td class="num"><b style="color:#0B7A55">+33%</b></td><td class="num"><b style="color:#DC2626">1.76%</b></td><td class="num"><b style="color:#DC2626">-49%</b></td><td class="num"><b style="color:#DC2626">1.43</b></td><td class="num"><b style="color:#DC2626">-23%</b></td><td class="num">202</td><td class="num">-2%</td><td class="num">121</td><td class="num">+4%</td><td class="num">1.05</td></tr><tr><td><b>合计</b></td><td class="num"><b>0.48</b></td><td class="num"><b>-63%</b></td><td class="num"><b>1.36%</b></td><td class="num"><b>+33%</b></td><td class="num"><b>1.76%</b></td><td class="num"><b>-49%</b></td><td class="num"><b>1.43</b></td><td class="num"><b>-23%</b></td><td class="num"><b>202</b></td><td class="num"><b>-2%</b></td><td class="num"><b>121</b></td><td class="num"><b>+4%</b></td><td class="num"><b>1.05</b></td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>点击率 1.36%（+33%）与 CPM 34 元（-15%）同步改善——同一批素材在缩量后反而更容易被点击，说明封面钩子是有效的，问题不在这层。</span></div>
+          <div class="note red"><span class="ico">!</span><span>下单率 1.76%（上期 3.47%）是本间唯一的实质恶化项，直接把 ROI 从 1.86 拉到 1.43。单价 202 元、出价 121 元、计价率 1.05 都在正常区间（计价率 0.8-1.2）——<b>出价和货品都没问题，问题在「点击进来之后为什么不买」</b>：先按 2.2.5 的漏斗逐段定位（观看率 72% / 商品点击 67% / 直播间下单 18.29%），再动话术与选品顺序。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>本间为唯一投放直播间，消耗占比 100%；直播间名称逐字取自基础版报告。缩量期样本变小，单日波动会被放大，判断趋势请以 14 天整体为准。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-h"><span class="n">03</span><h2>vs 标杆：直播链路</h2><span class="hint">基建 / 流量 / 素材 / 漏斗 / 退款 / 产品能力</span></div>
+  <div class="card">
+    <div class="card-h"><h3>3.1　基建对比</h3><span>vs 标杆 · 日均口径</span></div>
+    <div class="cmp-grid">
+          <div class="cmp">
+      <div class="cmp-title">项目&广告数<em>个</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:8.3%"></i></div>
+        <span class="cmp-val">32</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:100.0%"></i></div>
+        <span class="cmp-val dim">385</span>
+      </div>
+    </div>
+          <div class="cmp">
+      <div class="cmp-title">创意指纹数<em>条</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:18.7%"></i></div>
+        <span class="cmp-val">1129</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:100.0%"></i></div>
+        <span class="cmp-val dim">6053</span>
+      </div>
+    </div>
+          <div class="cmp">
+      <div class="cmp-title">创意指纹条均消耗<em>元</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:13.4%"></i></div>
+        <span class="cmp-val">59</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:100.0%"></i></div>
+        <span class="cmp-val dim">439</span>
+      </div>
+    </div>
+          <div class="cmp">
+      <div class="cmp-title">新广告占比<em>%</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:10.0%"></i></div>
+        <span class="cmp-val">2%</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:100.0%"></i></div>
+        <span class="cmp-val dim">20%</span>
+      </div>
+    </div>
+    </div>
+    <div class="card-sub">规模与单条效率</div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>直播间</th><th class="num">账户数</th><th class="num">项目&广告数</th><th class="num">新广告占比</th><th class="num">创意指纹数</th><th class="num">条均消耗(元)</th></tr></thead>
+      <tbody><tr><td>香仁净香-福利号</td><td class="num"><b style="color:#DC2626">4</b></td><td class="num bad"><b style="color:#DC2626">32</b></td><td class="num bad"><b style="color:#DC2626">2%</b></td><td class="num"><b style="color:#DC2626">1129</b></td><td class="num bad"><b style="color:#DC2626">59</b></td></tr><tr><td>标杆客户</td><td class="num">3</td><td class="num">385</td><td class="num">20%</td><td class="num">6053</td><td class="num">439</td></tr></tbody>
+    </table></div>
+    <div class="card-sub">重复度与开播节奏</div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>直播间</th><th class="num">4+m重复占比</th><th class="num">创意重复度</th><th class="num">开播天数</th><th class="num">单场时长(分)</th><th class="num">每小时条均(元)</th></tr></thead>
+      <tbody><tr><td>香仁净香-福利号</td><td class="num"><b style="color:#DC2626">20%</b></td><td class="num">59%</td><td class="num"><b style="color:#DC2626">11</b></td><td class="num"><b style="color:#DC2626">822</b></td><td class="num"><b style="color:#DC2626">4.33</b></td></tr><tr><td>标杆客户</td><td class="num">5%</td><td class="num">61%</td><td class="num">14</td><td class="num">1212</td><td class="num">21.73</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>账户数与创意重复度两项不输标杆：账户 4 个（标杆 3 个）、创意重复度 59%（标杆 61%）——账户结构没有冗余，重复建同款创意的毛病也不比标杆重。</span></div>
+          <div class="note red"><span class="ico">!</span><span>规模断层在「量」这一层：项目&广告数 32 个（标杆 385 个，低 92%）、创意指纹数 1129 条（标杆 6053 条，低 81%）、创意指纹条均消耗 59 元（标杆 439 元，低 87%）——日均 0.48 万的天花板首先是被基建卡住的，不是被市场卡住的。补量顺序：先补广告数（32 → 150+），再补创意指纹（1129 → 3000+）。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>4+m 重复广告占比 20%（标杆 5%，高 302%）+ 新广告占比 2%（标杆 20%，建议区间 10-30%）——一边有 1/5 的在线广告是重复的，一边几乎不补新素材，等于「重复建旧广告、不建新广告」。先把重复广告收敛到 10% 以内，腾出的量给新素材。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：基建为分直播间日均口径；4+m重复广告占比为在线广告口径，直播链路按推广标的物维度可取值；标杆行日均消耗按脱敏要求不展示。开播天数 11 天（标杆 14 天）、单场 822 分钟（标杆 1212 分钟）——节奏也欠一档。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="card">
+    <div class="card-h"><h3>3.2　流量结构</h3><span>分流量消耗占比（%）· 客户行在上、标杆行在下</span></div>
+    <div><div class="stack-lab"><span>香仁净香-福利号</span></div><div class="stack-bar"><i style="width:54.17%;background:#2B5CE6">52%</i><i style="width:31.25%;background:#7C5CF0">30%</i><i style="width:3.12%;background:#D97706"></i><i style="width:2.08%;background:#0E9F6E"></i><i style="width:9.38%;background:#5AA9F0">9%</i><i style="width:0.00%;background:#94A3B8"></i></div></div><div><div class="stack-lab"><span>标杆客户</span></div><div class="stack-bar"><i style="width:57.58%;background:#2B5CE6">57%</i><i style="width:2.02%;background:#7C5CF0"></i><i style="width:5.05%;background:#D97706"></i><i style="width:21.21%;background:#0E9F6E">21%</i><i style="width:13.13%;background:#5AA9F0">13%</i><i style="width:1.01%;background:#94A3B8"></i></div></div>
+    <div class="legend">
+  <span><em style="background:#2B5CE6"></em>视频号</span><span><em style="background:#7C5CF0"></em>朋友圈</span>
+  <span><em style="background:#D97706"></em>公众号</span><span><em style="background:#0E9F6E"></em>平台与内容</span>
+  <span><em style="background:#5AA9F0"></em>小程序</span><span><em style="background:#94A3B8"></em>移动联盟</span>
+</div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>直播间</th><th>版位</th><th class="num">客户ROI</th><th class="num">标杆ROI</th><th class="num">差距</th></tr></thead>
+      <tbody><tr><td>香仁净香-福利号</td><td>微信视频号</td><td class="num bad"><b style="color:#0B7A55">1.43</b></td><td class="num">1.76</td><td class="num"><b style="color:#DC2626">-0.33</b></td></tr><tr><td></td><td>微信朋友圈</td><td class="num bad"><b style="color:#DC2626">1.22</b></td><td class="num">1.83</td><td class="num"><b style="color:#DC2626">-0.61</b></td></tr><tr><td></td><td>微信公众号</td><td class="num"><b style="color:#0B7A55">2.25</b></td><td class="num">2.04</td><td class="num"><b style="color:#0B7A55">+0.21</b></td></tr><tr><td></td><td>平台与内容广告</td><td class="num"><b style="color:#0B7A55">2.30</b></td><td class="num">1.86</td><td class="num"><b style="color:#0B7A55">+0.44</b></td></tr><tr><td></td><td>微信小程序</td><td class="num bad"><b style="color:#0B7A55">1.63</b></td><td class="num">1.94</td><td class="num"><b style="color:#DC2626">-0.31</b></td></tr><tr><td></td><td>移动联盟</td><td class="num">—</td><td class="num">2.12</td><td class="num">—</td></tr><tr><td>标杆客户</td><td>微信视频号</td><td class="num">1.76</td><td class="num">—</td><td class="num">—</td></tr><tr><td></td><td>微信朋友圈</td><td class="num">1.83</td><td class="num">—</td><td class="num">—</td></tr><tr><td></td><td>微信公众号</td><td class="num">2.04</td><td class="num">—</td><td class="num">—</td></tr><tr><td></td><td>平台与内容广告</td><td class="num">1.86</td><td class="num">—</td><td class="num">—</td></tr><tr><td></td><td>微信小程序</td><td class="num">1.94</td><td class="num">—</td><td class="num">—</td></tr><tr><td></td><td>移动联盟</td><td class="num">2.12</td><td class="num">—</td><td class="num">—</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note red"><span class="ico">!</span><span>结构错配是本期的第二大问题：<b>朋友圈吃掉 30% 消耗（标杆 2%，超配 28 个百分点），但该版位 ROI 只有 1.22，是六个版位里最低的</b>；而 ROI 更高的平台与内容广告（2.30）只占 2%（标杆 21%）、微信公众号（2.25）只占 3%（标杆 5%）。朋友圈的量不降下来，整体 ROI 很难回到上期的 1.86。</span></div>
+          <div class="note green"><span class="ico">✓</span><span>两个跑赢标杆的版位：微信公众号 ROI 2.25（标杆 2.04，+0.21）、平台与内容广告 2.30（标杆 1.86，+0.44）——都是小占比高效率，属于明确的增投方向。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>机会流量（占比低于标杆 且 该版位 ROI 高于自身整体 1.43）：<b>微信公众号 + 平台与内容广告 + 微信小程序</b>（3% vs 5%、2% vs 21%、9% vs 13%，版位 ROI 2.25 / 2.30 / 1.63 均高于自身 1.43）。增投动作：加智投、3.0 智能版位或 3.0 版位单投基建；<b>同时把朋友圈从 30% 压到 15% 以内</b>，腾出的预算给上面三个版位。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>版位 ROI 取基础版报告分流量 ROI；标杆各版位 ROI 为同链路同周期标杆直播间口径；差距 = 客户 − 标杆（负数红、正数绿）。移动联盟客户本期无消耗（占比 0%），不参与判定。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="card">
+    <div class="card-h"><h3>3.3　素材指标</h3><span>3s完播 · 平均播放时长 · 素材点击率 · eco分 vs 标杆</span></div>
+    <div class="kpi-grid k4">
+      <div class="kpi"><div class="kpi-l">3s完播</div><div class="kpi-v">16<span class="kpi-s">%</span></div><div class="kpi-t">低于标杆 68%</div></div>
+      <div class="kpi"><div class="kpi-l">平均播放时长</div><div class="kpi-v">4.93<span class="kpi-s">秒</span></div><div class="kpi-t">低于标杆 71%</div></div>
+      <div class="kpi"><div class="kpi-l">素材点击率</div><div class="kpi-v">0.55<span class="kpi-s">%</span></div><div class="kpi-t">低于标杆 78%</div></div>
+      <div class="kpi"><div class="kpi-l">eco分</div><div class="kpi-v">2214</div><div class="kpi-t">低于标杆 5%</div></div>
+    </div>
+    <div class="cmp-grid">
+          <div class="cmp">
+      <div class="cmp-title">3s完播率<em>%</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:32.0%"></i></div>
+        <span class="cmp-val">16</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:100.0%"></i></div>
+        <span class="cmp-val dim">50</span>
+      </div>
+    </div>
+          <div class="cmp">
+      <div class="cmp-title">平均播放时长<em>秒</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:28.6%"></i></div>
+        <span class="cmp-val">5</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:100.0%"></i></div>
+        <span class="cmp-val dim">17</span>
+      </div>
+    </div>
+          <div class="cmp">
+      <div class="cmp-title">素材点击率<em>%</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:22.6%"></i></div>
+        <span class="cmp-val">1</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:100.0%"></i></div>
+        <span class="cmp-val dim">2</span>
+      </div>
+    </div>
+          <div class="cmp">
+      <div class="cmp-title">eco分<em>分</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:95.1%"></i></div>
+        <span class="cmp-val">2214</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:100.0%"></i></div>
+        <span class="cmp-val dim">2327</span>
+      </div>
+    </div>
+    </div>
+        <div class="tbl-wrap"><table class="mini w9">
+      <thead><tr><th>直播间</th><th class="num">3s完播</th><th class="num">5s完播</th><th class="num">7s完播</th><th class="num">10s完播</th><th class="num">素材平均时长(秒)</th><th class="num">平均播放时长(秒)</th><th class="num">素材点击率</th><th class="num">eco分</th></tr></thead>
+      <tbody><tr><td>香仁净香-福利号</td><td class="num"><b style="color:#DC2626">16%</b></td><td class="num"><b style="color:#DC2626">11%</b></td><td class="num"><b style="color:#DC2626">8%</b></td><td class="num"><b style="color:#DC2626">2%</b></td><td class="num"><b style="color:#DC2626">28</b></td><td class="num"><b style="color:#DC2626">4.93</b></td><td class="num"><b style="color:#DC2626">0.55%</b></td><td class="num"><b style="color:#DC2626">2214</b></td></tr><tr class="cmp-tr"><td>vs 标杆</td><td class="num"><b style="color:#DC2626">-68%</b></td><td class="num"><b style="color:#DC2626">-72%</b></td><td class="num"><b style="color:#DC2626">-76%</b></td><td class="num"><b style="color:#DC2626">-93%</b></td><td class="num"><b style="color:#DC2626">-81%</b></td><td class="num"><b style="color:#DC2626">-71%</b></td><td class="num"><b style="color:#DC2626">-77%</b></td><td class="num"><b style="color:#DC2626">-5%</b></td></tr><tr><td>标杆客户</td><td class="num">50%</td><td class="num">39%</td><td class="num">33%</td><td class="num">27%</td><td class="num">149</td><td class="num">17.24</td><td class="num">2.43%</td><td class="num">2327</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note red"><span class="ico">!</span><span>四项全面落后，且是「越往前越差」的形态：3s 完播 16% vs 标杆 50%（低 68%）、10s 完播 2% vs 27%（低 92%）、平均播放时长 4.93 秒 vs 17.24 秒（低 71%）——<b>用户点进来 5 秒内就滑走了</b>。素材平均时长只有 28 秒（标杆 149 秒），既没有足够内容承载，也没有给用户留下来的理由。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>素材点击率 0.55% vs 标杆 2.43%（低 78%），与 1.1 表「点击率 1.36%（+33%）」不矛盾：1.1 表是广告层点击率（含封面/标题），本表是微信视频号版位内的素材级点击率——<b>封面能抓人，但素材本体（前 3 秒画面与叙事）留不住人</b>。动作：主力素材从 28 秒拉长到 60-90 秒，前 3 秒改成「先给结果/先给冲突」，并把 3s 完播作为素材过审门槛（低于 25% 不上线）。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：eco 分为视频号流量·有效曝光·素材均值口径（量级约 2000+）；素材平均时长 = 平均播放时长 ÷ 平均有效播放进度；素材指标均带「微信视频号」版位过滤，与基础版 2.2.4 一致。环比：3s 完播 -17%、eco -5%、素材点击率 +21%。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="card">
+    <div class="card-h"><h3>3.3b　素材类型结构</h3><span>四类创意形式 · 客户 vs 大盘（直播链路）</span></div>
+        <div class="tbl-wrap"><table class="mini w9"><thead><tr><th>直播间</th><th>素材类型</th><th class="num">消耗占比</th><th class="num">消耗占比环比</th><th class="num">广告数占比</th><th class="num">广告数占比环比</th><th class="num">项目&广告数</th><th class="num">下单ROI</th><th class="num">出价(元)</th></tr></thead><tbody><tr><td rowspan="4">大盘（直播链路）</td><td>原生动态</td><td class="num">0%</td><td class="num">—</td><td class="num">3%</td><td class="num">—</td><td class="num">—</td><td class="num">1.97</td><td class="num">83</td></tr><tr><td>横版视频</td><td class="num">1%</td><td class="num">—</td><td class="num">7%</td><td class="num">—</td><td class="num">—</td><td class="num">1.58</td><td class="num">117</td></tr><tr><td>实时画面</td><td class="num">4%</td><td class="num">—</td><td class="num">11%</td><td class="num">—</td><td class="num">—</td><td class="num">2.32</td><td class="num">115</td></tr><tr><td>竖版视频</td><td class="num">94%</td><td class="num">—</td><td class="num">79%</td><td class="num">—</td><td class="num">—</td><td class="num">1.70</td><td class="num">118</td></tr><tr><td rowspan="4">香仁净香-福利号</td><td>原生动态</td><td class="num">0%</td><td class="num"><b style="color:#0B7A55">+1029%</b></td><td class="num">3%</td><td class="num"><b style="color:#DC2626">-13%</b></td><td class="num">3</td><td class="num"><b style="color:#DC2626">0.00</b></td><td class="num">0</td></tr><tr><td>横版视频</td><td class="num">1%</td><td class="num"><b style="color:#DC2626">-41%</b></td><td class="num">15%</td><td class="num"><b style="color:#DC2626">-6%</b></td><td class="num">13</td><td class="num"><b style="color:#0B7A55">3.53</b></td><td class="num">121</td></tr><tr><td>实时画面</td><td class="num">1%</td><td class="num"><b style="color:#DC2626">-74%</b></td><td class="num">2%</td><td class="num"><b style="color:#0B7A55">+132%</b></td><td class="num">2</td><td class="num"><b style="color:#0B7A55">2.50</b></td><td class="num">—</td></tr><tr><td>竖版视频</td><td class="num">98%</td><td class="num"><b style="color:#0B7A55">+4%</b></td><td class="num">80%</td><td class="num">0%</td><td class="num">70</td><td class="num"><b style="color:#DC2626">1.40</b></td><td class="num">120</td></tr></tbody></table></div>
+    <div class="notes">
+          <div class="note red"><span class="ico">!</span><span>竖版视频吃掉 98% 消耗（80% 广告数），ROI 只有 1.40——低于大盘竖版 1.70，也低于自家门槛 1.4 的临界线（恰好 1.40）。<b>把全部预算压在单一形式，且这个形式的效率还跑输大盘</b>，是 ROI 无缓冲的直接原因。</span></div>
+          <div class="note green"><span class="ico">✓</span><span>两个高效率形式被严重欠配：横版视频 13 个广告（占比 15%，高于大盘 7%）、ROI 3.53（大盘 1.58，2.2 倍），但只占 1% 消耗；实时画面 2 个广告、ROI 2.50（大盘 2.32）。<b>横版视频是本账户跑得最好的形式</b>——从 1% 提到 15% 是最高性价比的动作。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>素材类型按创意形式ID归类：777 原生动态 / 720 横版视频 / 2407 实时画面 / 其余竖版视频；直播链路四类全统计。原生动态 3 个广告 ROI 0.00、实时画面出价为「—」均为极小样本，不作评价。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="card">
+    <div class="card-h"><h3>3.4　承接漏斗</h3><span>广告点击 → 直播观看 → 商品点击 → 下单 · 香仁净香-福利号 vs 标杆</span></div>
+    <div class="funnel">
+      <div class="fstage">广告<br>点击</div>
+      <div class="fstep">
+        <div class="fnm">直播观看率<span class="fvd ok">+4%</span></div>
+        <div class="fformula">直播间观看 ÷ 广告点击</div>
+        <div class="fvals"><span class="fme">72%</span><span class="fbm">标杆 96%</span></div>
+      </div>
+      <div class="fstage">直播间<br>观看</div>
+      <div class="fstep gap">
+        <div class="fnm">商品点击率<span class="fvd gap">-6%</span></div>
+        <div class="fformula">商品点击 ÷ 直播间观看</div>
+        <div class="fvals"><span class="fme">67%</span><span class="fbm">标杆 87%</span></div>
+      </div>
+      <div class="fstage">商品<br>点击</div>
+      <div class="fstep">
+        <div class="fnm">直播间下单率<span class="fvd ok">+18%</span></div>
+        <div class="fformula">直播间下单 ÷ 商品点击</div>
+        <div class="fvals"><span class="fme">18.29%</span><span class="fbm">标杆 15.57%</span></div>
+      </div>
+      <div class="fstage">下单</div>
+    </div>
+    <div class="fchain">三段相乘 = 72.38% × 66.82% × 18.29% = <b>8.85%</b>（素材 CVR），低于标杆三段相乘 96.33% × 86.83% × 15.57% = <b>13.02%</b> 共 32%；<b>缺口在前两段</b>（观看率 -25%、商品点击 -23%），第三段直播间下单率反而高于标杆 18%。</div>
+    <div style="margin-top:16px">
+    <div class="tbl-wrap"><table class="mini fnl">
+      <thead><tr><th>直播间</th><th class="num">直播观看率</th><th class="num">商品点击率</th><th class="num">直播间下单率</th><th class="num">下单率</th><th class="num">下单率环比</th><th class="num">CTCVR</th><th class="num">CTCVR环比</th><th class="num">下单ROI</th><th class="num">下单单价(元)</th><th class="num">人均观看时长(秒)</th><th class="num">人均观看时长环比</th></tr></thead>
+      <tbody><tr><td>香仁净香-福利号</td><td class="num bad">72%</td><td class="num bad">67%</td><td class="num"><b style="color:#0B7A55">18.29%</b></td><td class="num">8.85%</td><td class="num"><b style="color:#DC2626">-29%</b></td><td class="num"><b style="color:#DC2626">4.07%</b></td><td class="num"><b style="color:#DC2626">-17%</b></td><td class="num bad">1.43</td><td class="num">202</td><td class="num"><b style="color:#DC2626">76</b></td><td class="num"><b style="color:#DC2626">-13%</b></td></tr><tr class="cmp-tr"><td>vs 标杆</td><td class="num"><b style="color:#DC2626">-25%</b></td><td class="num"><b style="color:#DC2626">-23%</b></td><td class="num"><b style="color:#0B7A55">+17%</b></td><td class="num"><b style="color:#DC2626">-32%</b></td><td class="num">—</td><td class="num"><b style="color:#DC2626">-84%</b></td><td class="num">—</td><td class="num"><b style="color:#DC2626">-21%</b></td><td class="num">—</td><td class="num"><b style="color:#DC2626">-33%</b></td><td class="num">—</td></tr><tr><td>标杆客户</td><td class="num"><b style="color:#0B7A55">96%</b></td><td class="num"><b style="color:#0B7A55">87%</b></td><td class="num">15.57%</td><td class="num">13.02%</td><td class="num">—</td><td class="num">25.10%</td><td class="num">—</td><td class="num">1.82</td><td class="num">—</td><td class="num">114</td><td class="num">—</td></tr></tbody>
+    </table></div>
+    </div>
+    <div class="notes">
+          <div class="note red"><span class="ico">!</span><span>漏斗的缺口在前两段：观看率 72%（标杆 96%，低 25%）、商品点击率 67%（标杆 87%，低 23%）——<b>广告点击进来的人，四分之一没进直播间；进来的人里又有三分之一没点商品</b>。这两段对应的是「素材与直播间的衔接」和「直播间前 3 分钟的商品展示引导」，不是货品问题（第三段下单率 18.29% 高于标杆 15.57%）。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>环比更值得警惕：下单率（素材 CVR）8.85% 环比 -29%、直播间下单率 18.29% 环比 -26%、人均观看时长 76 秒环比 -13%——<b>上期 24.77% 的直播间下单率是达标的，本期掉到 18.29%</b>；观看率反而是唯一环比改善的一段（+4%）。修的顺序：先把直播间下单率拉回 24% 以上（话术与促销机制），再修商品点击。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：下单率 = 直播观看率 × 商品点击率 × 直播间下单率 = 素材 CVR，与「直播间下单率」（漏斗第三段）是两个不同字段；下单率环比为本期 vs 上期同窗口三段相乘（上期 69.65% × 70.95% × 24.77% = 12.24%，与素材表 cvr 列一致）。CTCVR 环比 -17%。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="card">
+    <div class="card-h"><h3>3.5　退款与店铺三率</h3><span>三窗口退款 vs 大盘 · 店铺售后指标</span></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>主体</th><th class="num">24h退款率</th><th class="num">3日退款率</th><th class="num">14日退款率</th><th class="num">30日退款率</th><th class="num">总下单次数</th></tr></thead>
+      <tbody><tr><td>大盘（直播）</td><td class="num">16%</td><td class="num">19%</td><td class="num">27%</td><td class="num">27%</td><td class="num">—</td></tr><tr><td>香仁整体</td><td class="num"><b style="color:#0B7A55">12%</b></td><td class="num"><b style="color:#0B7A55">15%</b></td><td class="num"><b style="color:#0B7A55">25%</b></td><td class="num"><b style="color:#DC2626">28%</b></td><td class="num">475</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>短窗口与 14 日退款全面优于大盘：24h 12%（大盘 16%）、3 日 15%（19%）、14 日 25%（27%）——下单即退的冲动型退款控制得不错，商品描述与用户预期基本一致。</span></div>
+          <div class="note red"><span class="ico">!</span><span>唯一反转的是 30 日：28.00% vs 大盘 27.40%（高 0.6 个百分点），且环比 +41%（上期 19.83%）——<b>长周期退款在往上走</b>，说明「用了一段时间再退」的比例变高了；结合 14 日 25% 与 30 日 28% 只差 3.4 个百分点看，问题集中在 14-30 天这个区间，建议按退款原因拆 TOP3 商品定位。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>样本分级：本期 475 单属「中等」（形态可信、程度待确认），上期 1624 单；退款三窗口为 24 小时 / 3 日 / 14 日（另附 30 日参考），大盘为当期直播链路口径。</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>店铺三率</h3><span>有效评论率 · 差评率 · 品退/纠纷/CCR vs 大盘</span></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>店铺</th><th class="num">下单次数</th><th class="num">有效评论率</th><th class="num">差评率</th><th class="num">品退率</th><th class="num">纠纷率</th><th class="num">14日CCR</th></tr></thead>
+      <tbody><tr><td>大盘均值</td><td class="num">—</td><td class="num">3.79%</td><td class="num">6.51%</td><td class="num">0.20%</td><td class="num">0.22%</td><td class="num">1.84%</td></tr><tr><td>wxd30a26c3dc00c7be</td><td class="num">267</td><td class="num">3.00%</td><td class="num"><b style="color:#DC2626">12.50%</b></td><td class="num"><b style="color:#0B7A55">0.00%</b></td><td class="num"><b style="color:#0B7A55">0.16%</b></td><td class="num"><b style="color:#DC2626">2.26%</b></td></tr><tr><td>香仁净香清奕店</td><td class="num">133</td><td class="num">0.75%</td><td class="num"><b style="color:#0B7A55">0.00%</b></td><td class="num"><b style="color:#0B7A55">0.00%</b></td><td class="num"><b style="color:#0B7A55">0.00%</b></td><td class="num"><b style="color:#0B7A55">1.02%</b></td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note red"><span class="ico">!</span><span>主店铺 wxd30a26c3dc00c7be 差评率 12.50%（大盘 6.51%，高 92%）、14 日 CCR 2.26%（大盘 1.84%）——<b>267 单里出现 1 个差评，在小样本下会被放大成 12.5%</b>，但结合 CCR 同时偏高看，商品/物流体验确有具体问题；先按差评内容拆原因，再决定是否继续给该店加量。</span></div>
+          <div class="note green"><span class="ico">✓</span><span>香仁净香清奕店三项全优：差评率 0.00%、品退率 0.00%、纠纷率 0.00%、14 日 CCR 1.02%（大盘 1.84%）——133 单小样本但零硬伤，是可以优先承接增量的店铺。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：店铺三率为小店订单口径（14 日窗口）；有效评论率 = 有效评论数 ÷ 下单次数；差评率/品退率/纠纷率/CCR 均为大盘同口径对比。两店订单 267 + 133 = 400 单，与退款表 475 单的差异来自统计口径（退款表含直播链路全部订单）。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="card">
+    <div class="card-h"><h3>3.6　产品能力</h3><span>按客户视角组织 · 消耗占比与使用效果</span></div>
+    <div class="card-sub">智投类型结构（直播链路）</div>
+        <div class="tbl-wrap"><table class="mini w9"><thead><tr><th>直播间</th><th>智投类型</th><th>结算模式</th><th class="num">消耗占比</th><th class="num">消耗占比环比</th><th class="num">项目&广告数</th><th class="num">创意数量</th><th class="num">下单ROI</th><th class="num">出价(元)</th></tr></thead><tbody><tr><td rowspan="3">大盘（直播链路）</td><td>3.0广告</td><td>oCPX</td><td class="num">23%</td><td class="num">—</td><td class="num">9952</td><td class="num">19843</td><td class="num">1.61</td><td class="num">113</td></tr><tr><td>智投广告</td><td>oCPX</td><td class="num">27%</td><td class="num">—</td><td class="num">11166</td><td class="num">40992</td><td class="num">1.75</td><td class="num">127</td></tr><tr><td>全域通</td><td>CPA</td><td class="num">5%</td><td class="num">—</td><td class="num">622</td><td class="num">7010</td><td class="num">2.34</td><td class="num">131</td></tr><tr><td rowspan="2">香仁净香-福利号</td><td>智投广告</td><td>oCPX</td><td class="num"><b style="color:#0B7A55">91%</b></td><td class="num">0%</td><td class="num">26</td><td class="num">477</td><td class="num"><b style="color:#DC2626">1.44</b></td><td class="num">121</td></tr><tr><td>3.0广告</td><td>oCPX</td><td class="num">9%</td><td class="num"><b style="color:#DC2626">-1%</b></td><td class="num">6</td><td class="num">31</td><td class="num"><b style="color:#DC2626">1.40</b></td><td class="num">52</td></tr></tbody></table></div>
+    <div class="card-sub">潜客优投</div>
+        <div class="tbl-wrap"><table class="mini"><thead><tr><th>直播间</th><th>状态</th><th class="num">消耗占比</th><th class="num">消耗占比环比</th><th class="num">有消耗广告数</th><th class="num">调价系数</th><th class="num">下单ROI</th><th>使用效果</th></tr></thead><tbody><tr><td rowspan="2">香仁净香-福利号</td><td>未开启</td><td class="num">94%</td><td class="num"><b style="color:#DC2626">-3%</b></td><td class="num">136</td><td class="num">1.00</td><td class="num">1.43</td><td>—</td></tr><tr><td>开启</td><td class="num">6%</td><td class="num"><b style="color:#0B7A55">+123%</b></td><td class="num">12</td><td class="num">1.08</td><td class="num"><b style="color:#0B7A55">1.50</b></td><td><b style="color:#0B7A55">正向</b></td></tr></tbody></table></div>
+    <div class="card-sub">创意优投</div>
+        <div class="tbl-wrap"><table class="mini"><thead><tr><th>直播间</th><th>状态</th><th class="num">消耗占比</th><th class="num">消耗占比环比</th><th class="num">下单ROI</th></tr></thead><tbody><tr><td>香仁净香-福利号</td><td>未开启</td><td class="num">100%</td><td class="num"><b style="color:#DC2626">-3%</b></td><td class="num">1.43</td></tr></tbody></table></div>
+    <div class="card-sub">直播间商品表达（按推广产品库类型）</div>
+        <div class="tbl-wrap"><table class="mini w13"><thead><tr><th>客户简称</th><th>视频号名称</th><th>推广产品库类型</th><th class="num">日均消耗(万)</th><th class="num">消耗占比</th><th class="num">营销对象数</th><th class="num">有消耗广告数</th><th class="num">4+m重复广告占比</th><th class="num">创意指纹条均消耗(元)</th><th class="num">下单ROI</th><th class="num">出价(元)</th><th class="num">计价率</th><th>使用效果</th></tr></thead><tbody><tr><td>香仁</td><td>香仁净香-福利号</td><td>视频号直播</td><td class="num">0.48</td><td class="num">100%</td><td class="num">1</td><td class="num">136</td><td class="num">20%</td><td class="num">59</td><td class="num">1.43</td><td class="num">121</td><td class="num">1.05</td><td>-</td></tr><tr><td>香仁</td><td>香仁净香.</td><td>视频号直播</td><td class="num">—</td><td class="num">nan%</td><td class="num">0</td><td class="num">0</td><td class="num">50%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>-</td></tr></tbody></table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>智投渗透率是强项：智投广告占 91% 消耗（大盘 27%），ROI 1.44 与 3.0 广告 1.40 基本持平——已经把预算压在智投上，且没有出现「智投反而更差」的问题，这是本期 ROI 能守住门槛的重要支撑。</span></div>
+          <div class="note green"><span class="ico">✓</span><span>潜客优投已验证有效：开启部分 ROI 1.50 vs 未开启 1.43（正向），调价系数 1.08，但只占 6% 消耗（12 个广告）——<b>这是本期最明确的一个放大器</b>，可以把系数从 1.08 提到 1.15-1.20，并扩到更多广告。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>两个待启动：① 创意优投全量未开启（100% 消耗在未开启侧，ROI 1.43）——先对项目内 TOP3 素材试开，观察 2 周再决定是否扩大；② 直播间商品表达当前只有「视频号直播」一种产品库类型（消耗 100%），<b>没有使用微信小店商品表达</b>，而 4+m 重复广告占比 20% 偏高——可先挑 2-3 个主推品绑定小店商品做 A/B。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：智投类型按平台类型与结算模式拆分（3.0广告 / 智投广告 / 全域通；oCPX 与 CPA）；商品表达按推广产品库类型拆分，4+m 重复为在线广告口径；大盘为本土美妆直播链路同周期基准，日均消耗按脱敏要求不展示。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-h"><span class="n">05</span><h2>行动清单</h2><span class="hint">P0 / P1 / P2 一页纸</span></div>
+  <div class="card">
+    <div class="card-h"><h3>一页纸行动清单</h3><span>只给动作与口径，不设业绩目标</span></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th class="num">优先级</th><th>动作</th><th>对象</th><th>怎么动</th><th>依据数字</th></tr></thead>
+      <tbody><tr><td class="num" rowspan="2"><b style="color:#DC2626">P0</b></td><td>把直播间下单率拉回上期水平</td><td>香仁净香-福利号</td><td>直播间下单率从 18.29% 拉回 24% 以上：复看上期（24.77%）的讲解节奏与促销机制，先复制再优化</td><td>直播间下单率 18.29% vs 上期 24.77%（-26%）；素材 CVR 8.85% vs 上期 12.24%</td></tr><tr><td>压朋友圈占比、腾量给高 ROI 版位</td><td>香仁净香-福利号</td><td>朋友圈从 30% 压到 15% 以内；腾出的预算给微信公众号（ROI 2.25）、平台与内容广告（2.30）、微信小程序（1.63）</td><td>朋友圈 30%（标杆 2%）ROI 1.22 为六版位最低；公众号 3% ROI 2.25、PCAD 2% ROI 2.30</td></tr><tr><td class="num" rowspan="4">P1</td><td>修素材前 3 秒</td><td>全部素材</td><td>前 3 秒从「先铺垫」改成「先给结果/先给冲突」；把 3s 完播 25% 设为素材上线门槛</td><td>3s 完播 16% vs 标杆 50%（低 68%）；10s 完播 2% vs 27%</td></tr><tr><td>素材时长拉到 60-90 秒</td><td>全部素材</td><td>现主力素材平均 28 秒，先拉长到 60 秒以上，再观察 3s/10s 完播与 eco 变化</td><td>素材平均时长 28 秒 vs 标杆 149 秒；平均播放时长 4.93 秒 vs 17.24 秒</td></tr><tr><td>补基建量</td><td>香仁净香-福利号</td><td>项目&广告数从 32 补到 150+、创意指纹从 1129 补到 3000+（每周 2-3 组新品），补足有效参竞素材</td><td>项目&广告 32 个 vs 标杆 385（低 92%）；创意指纹 1129 条 vs 6053（低 81%）</td></tr><tr><td>横版视频从 1% 提到 15%</td><td>香仁净香-福利号</td><td>横版视频已有 13 个广告、ROI 3.53（大盘 1.58），把竖版视频的量迁 10-15% 过来做对比测试</td><td>横版 ROI 3.53 但只占 1% 消耗；竖版 98% 消耗 ROI 1.40 低于大盘 1.70</td></tr><tr><td class="num" rowspan="3">P2</td><td>收敛 4+m 重复广告</td><td>香仁净香-福利号</td><td>重复广告占比从 20% 压到 10% 以内，腾出的量给新素材</td><td>4+m 重复 20% vs 标杆 5%（高 302%）；新广告占比 2% vs 标杆 20%</td></tr><tr><td>主店铺差评治理</td><td>wxd30a26c3dc00c7be</td><td>按差评内容拆 TOP3 原因（商品/物流/客服），修好前不给该店加量；增量的承接优先给香仁净香清奕店</td><td>差评率 12.50% vs 大盘 6.51%；CCR 2.26% vs 1.84%；清奕店三项全 0</td></tr><tr><td>优投扩量与试开</td><td>香仁净香-福利号</td><td>潜客优投系数从 1.08 提到 1.15-1.20 并扩到更多广告；创意优投先对 TOP3 素材试开</td><td>潜客开启 ROI 1.50 vs 未开启 1.43（正向），仅占 6% 消耗；创意优投全量未开启</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note blue"><span class="ico">i</span><span>优先级主线：P0 先补 ROI 的转化缺口（直播间下单率 + 版位结构，这是守住门槛 1.4 的前置条件）→ P1 修素材与补基建（把量做起来）→ P2 重复广告治理 / 店铺治理 / 优投扩量（守底盘）。本期 ROI 1.43 = 门槛的 102%，<b>安全垫只有 2%，任何加量动作都必须与「修下单率」同步</b>，否则会等比放大缺口。</span></div>
+    </div>
+  </div>
+  <details>
+    <summary>口径附录</summary>
+    <div class="det-body">
+      <p>· 数据窗口：本周期 2026.11.23-12.06（14 天），对比周期 2026.11.09-11.22（14 天）；所有「日均」= 窗口合计 ÷ 14 天，取自基础版报告内文。</p>
+      <p>· 单链路客户（仅直播；本期小店直购与 CID 日均均为 0，按基础版规则未单独成链），加权 ROI 即直播链路 ROI 1.43；环比取基础版报告原值。</p>
+      <p>· 期望 ROI 门槛：香仁考核 ROI＞1.4。达成度 = 本期 ROI ÷ 1.4 —— 本期 1.43（102%）、上期 1.86（133%）；门槛对应下单成本上限 144 元（现 141 元）、客单价下限 197 元（现 202 元）。</p>
+      <p>· 标杆口径：按对标清单指定的主标杆锁定了指定视频号，该视频号当期直播日均消耗 0.04 万低于切换阈值 2 万，按清单规则切换为备选标杆；标杆按脱敏要求统称「标杆客户」，标杆/大盘的日均消耗绝对值不展示。</p>
+      <p>· 计价率为小数口径，0.8-1.2 为正常范围：本期 1.05 在正常范围内，本报告仅陈述不评价。</p>
+      <p>· 承接漏斗三段 = 直播观看率 × 商品点击率 × 直播间下单率，本期 8.85%（上期 12.24%）、标杆 13.02%，与素材表 cvr 列 8.63% 的差异来自各段取整。</p>
+      <p>· 退款三窗口为 24 小时 / 3 日 / 14 日（另附 30 日参考），大盘为当期直播链路口径；样本分级：本期 475 单（中等）、上期 1624 单。</p>
+      <p>· 素材指标（3s/5s/7s/10s 完播、点击率、平均播放时长、eco 分）均带「微信视频号」版位过滤；4+m重复广告占比为在线广告口径（直播按推广标的物维度取值）。</p>
+      <p>· 分天日耗 11-23、11-28~11-30、12-03、12-06 为真实无消耗（非数据缺失）；直播间清单：香仁净香-福利号（1 间，逐字取自基础版报告）。</p>
+    </div>
+  </details>
+  <div class="footer">香仁 · 竞价广告复盘（11.23-12.06） ｜ 数据窗口与口径见附录 ｜ 生成于 2026-12-09</div>
+</div>
+</div>
+<script>
+function showTab(id,btn){
+  document.querySelectorAll('.tabpanel').forEach(function(p){p.style.display='none'});
+  document.getElementById(id).style.display='block';
+  document.querySelectorAll('.tabbtn').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+}
+</script>
+<script>(function(){var _h=0,_t;function m(){var b=document.body;if(!b)return 0;return Math.max(b.scrollHeight,b.offsetHeight,Math.ceil(b.getBoundingClientRect().height))}function s(){var h=m();if(h>0&&h!==_h){_h=h;window.parent.postMessage({type:"iframe-resize",height:h},"*")}}function d(){clearTimeout(_t);_t=setTimeout(s,150)}if(document.readyState==="complete")s();else window.addEventListener("load",s);window.addEventListener("resize",d);if(typeof ResizeObserver!=="undefined"){var ro=new ResizeObserver(d);ro.observe(document.documentElement);if(document.body)ro.observe(document.body)}})();</script><div id="__idata_artifact_err_overlay__" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);display:none;width:min(640px,calc(100vw - 48px));max-height:80vh;padding:24px 28px;background:#ffffff;border:1px solid #fca5a5;border-left:4px solid #ef4444;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.12);z-index:2147483646;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif;color:#7f1d1d;box-sizing:border-box;"><div style="display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;margin-bottom:14px;"><span style="display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;background:#ef4444;color:#fff;border-radius:50%;font-size:14px;font-weight:bold;flex-shrink:0;">!</span><span>图表渲染失败</span></div><pre id="__idata_artifact_err_msg__" style="margin:0;padding:14px 16px;background:#fef2f2;border-radius:8px;font-size:12px;line-height:1.65;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:#7f1d1d;max-height:60vh;overflow:auto;"></pre><div style="margin-top:12px;font-size:11px;color:#9ca3af;line-height:1.5;"><span id="__idata_artifact_err_copy_inline__" style="color:#5867ed;cursor:pointer;text-decoration:underline;">复制错误</span><span style="margin-left:4px;">报告给大模型可自动修复该脚本</span></div><div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;"><button id="__idata_artifact_err_copy_btn__" type="button" style="padding:6px 14px;font-size:12px;background:#fff;color:#5867ed;border:1px solid #5867ed;border-radius:6px;cursor:pointer;">复制错误</button><button id="__idata_artifact_err_ignore_btn__" type="button" style="padding:6px 14px;font-size:12px;background:#fff;color:#7f1d1d;border:1px solid #fca5a5;border-radius:6px;cursor:pointer;">忽略错误</button></div></div><script>(function(){var ov=document.getElementById('__idata_artifact_err_overlay__');var msg=document.getElementById('__idata_artifact_err_msg__');if(!ov||!msg)return;var shownSet={};var m=window.location.pathname.match(/\/artifacts_v2\/([^/]+)\/(.+)$/);var sessionId=m?m[1]:'';var artifactName=m?decodeURIComponent(m[2]):'';function _hash(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0;}return (h>>>0).toString(36);}function _ignoreKey(t){return 'adw:artifact:err-ignored:'+sessionId+':'+artifactName+':'+_hash(t);}function _show(t){if(!t||shownSet[t])return;shownSet[t]=1;try{if(localStorage.getItem(_ignoreKey(t))){return;}}catch(_e){}msg.textContent=String(t).slice(0,3000);ov.style.display='block';}var q=window.__idata_artifact_error__||[];for(var i=0;i<q.length;i++)_show(q[i]);window.addEventListener('error',function(ev){var parts=[];if(ev.error&&(ev.error.stack||ev.error.message)){parts.push(String(ev.error.stack||ev.error.message));}else{parts.push(ev.message||'Unknown error');}if(ev.filename){parts.push('\n(at '+ev.filename+':'+(ev.lineno||'?')+':'+(ev.colno||'?')+')');}_show(parts.join('\n'));});window.addEventListener('unhandledrejection',function(ev){var r=ev.reason;_show((r&&(r.stack||r.message))||r||'Unhandled Promise rejection');});function _copyError(){var txt=msg.textContent;if(!txt)return;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){},function(){_copyFallback(txt);});}else{_copyFallback(txt);}}function _copyFallback(txt){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_e){}document.body.removeChild(ta);}function _ignoreError(){var txt=msg.textContent;try{localStorage.setItem(_ignoreKey(txt),'1');}catch(_e){}ov.style.display='none';}var copyInline=document.getElementById('__idata_artifact_err_copy_inline__');if(copyInline)copyInline.addEventListener('click',_copyError);var copyBtn=document.getElementById('__idata_artifact_err_copy_btn__');if(copyBtn){copyBtn.addEventListener('click',function(){_copyError();var orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(function(){copyBtn.textContent=orig;},1500);});}var ignoreBtn=document.getElementById('__idata_artifact_err_ignore_btn__');if(ignoreBtn)ignoreBtn.addEventListener('click',_ignoreError);})();</script><style id="__adata_wm_style__">.__adata_wm__{position:fixed;inset:0;pointer-events:none;z-index:2147483647;background-repeat:repeat;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160'><text x='50%' y='50%' fill='rgba(0,0,0,0.08)' font-size='14' font-family='-apple-system,Segoe UI,sans-serif' text-anchor='middle' transform='rotate(-25 120 80)'>annyyguo</text></svg>")}</style><div class="__adata_wm__" aria-hidden="true"></div></body></html>
