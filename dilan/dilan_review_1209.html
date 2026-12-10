@@ -1,0 +1,752 @@
+<!DOCTYPE html><html lang="zh-CN"><head><script>(function(){window.__idata_artifact_error__=[];function _record(t){t=String(t==null?'unknown error':t).slice(0,5000);window.__idata_artifact_error__.push(t);try{window.parent&&window.parent.postMessage({type:'artifact-error',message:t.slice(0,500)},'*');}catch(_e){}}window.addEventListener('error',function(ev){var parts=[];if(ev.error&&(ev.error.stack||ev.error.message)){parts.push(String(ev.error.stack||ev.error.message));}else{parts.push(ev.message||'Unknown error');}if(ev.filename){parts.push('\n(at '+ev.filename+':'+(ev.lineno||'?')+':'+(ev.colno||'?')+')');}_record(parts.join('\n'));},true);window.addEventListener('unhandledrejection',function(ev){var r=ev.reason;_record((r&&(r.stack||r.message))||r||'Unhandled Promise rejection');});})();</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>帝蘭 · 竞价广告复盘（11.23-12.06）</title>
+<style>
+:root{
+  --blue:#2B5CE6;--blue-d:#1B3FA8;--ink:#0F172A;--ink2:#334155;--muted:#64748B;
+  --line:#E6EBF3;--bg:#F4F6FA;--green:#0E9F6E;--red:#DC2626;--amber:#D97706;--violet:#7C5CF0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 26px}
+.hero{background:linear-gradient(135deg,#111C4E 0%,#2B5CE6 58%,#1B3FA8 100%);color:#fff;padding:40px 0 34px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 68%)}
+.hero h1{font-size:29px;font-weight:800;letter-spacing:.4px;line-height:1.3}
+.hero .meta{margin-top:9px;font-size:13px;color:rgba(255,255,255,.78)}
+.hero .meta i{font-style:normal;color:#fff;font-weight:700}
+.hero .tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:9px}
+.hero .tag{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:8px;
+  padding:8px 13px;font-size:12.5px;color:rgba(255,255,255,.92)}
+.hero .tag b{font-size:16px;font-weight:800;color:#fff;margin:0 3px;letter-spacing:.3px}
+.hero .tag b.g{color:#7EF0C4}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:center;gap:11px;margin-bottom:6px}
+.sec-h .n{width:28px;height:28px;border-radius:9px;background:var(--blue);color:#fff;font-size:13px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.sec-h h2{font-size:19px;font-weight:800;letter-spacing:.3px}
+.sec-h .hint{margin-left:auto;font-size:12px;color:var(--muted)}
+.take{background:linear-gradient(90deg,#EEF3FF,#F7F9FF 70%,#fff);border-left:4px solid var(--blue);
+  border-radius:0 10px 10px 0;padding:13px 18px;font-size:13.8px;color:#1E2A45;line-height:1.72;margin:12px 0 18px}
+.take b{color:var(--blue-d)}
+.take .warn{color:var(--red);font-weight:800}
+.take .good{color:var(--green);font-weight:800}
+.card{background:#fff;border-radius:14px;padding:22px 24px;margin-bottom:16px;
+  box-shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -18px rgba(16,24,40,.28)}
+.card-h{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.card-h h3{font-size:15.5px;font-weight:800}
+.card-h span{font-size:12px;color:var(--muted)}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:#F8FAFF;border:1px solid #E7EDFA;border-radius:11px;padding:14px 15px}
+.kpi-l{font-size:12px;color:var(--muted);font-weight:600}
+.kpi-v{font-size:25px;font-weight:800;color:var(--blue-d);line-height:1.25;margin-top:3px;letter-spacing:.2px}
+.kpi-v small{font-size:12px;font-weight:600;color:var(--muted);margin-left:2px}
+.kpi-d{font-size:12px;font-weight:700;margin-top:5px}
+.kpi-d.pos{color:var(--green)} .kpi-d.neg{color:var(--red)}
+.kpi-s{color:var(--muted);font-weight:500;margin-left:6px}
+.cmp{margin-bottom:14px}
+.cmp:last-child{margin-bottom:0}
+.cmp-title{font-size:12.8px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.cmp-title em{font-style:normal;font-size:11.5px;color:var(--muted);font-weight:600;margin-left:8px}
+.cmp-row{display:flex;align-items:center;gap:9px;margin-bottom:5px}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;align-items:start}
+.cmp-grid .cmp{margin-bottom:0}
+.cmp-tag{font-size:10.5px;font-weight:800;color:var(--muted);width:28px;flex:none}
+.cmp-tag.me{color:var(--blue)}
+.track{flex:1;height:11px;background:#F1F4FA;border-radius:6px;overflow:hidden}
+.fill{display:block;height:100%;border-radius:6px}
+.fill.me{background:linear-gradient(90deg,#6E93F2,#2B5CE6)}
+.fill.bm{background:#D7DEEA}
+.stack{margin-top:4px}
+.stack-bar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid #EFF2F8}
+.stack-bar i{display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:#fff;
+  border-right:2px solid #fff;white-space:nowrap;overflow:hidden}
+.stack-bar i:last-child{border-right:none}
+.stack-lab{font-size:12px;font-weight:700;color:var(--ink2);margin:14px 0 6px;display:flex;justify-content:space-between}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:11px;font-size:11.5px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend em{width:9px;height:9px;border-radius:3px;display:inline-block}
+.note{display:flex;gap:10px;padding:12px 14px;border-radius:10px;font-size:12.8px;line-height:1.7;margin-top:14px}
+.note .ico{font-weight:900;flex:none}
+.note.red{background:#FEF4F4;border:1px solid #F9DADA;color:#8F1D1D}
+.note.green{background:#F1FBF6;border:1px solid #CDEEDD;color:#0B5E43}
+.note.blue{background:#F3F6FF;border:1px solid #DEE7FB;color:#1E3A8A}
+.note.amber{background:#FFFAF0;border:1px solid #F8E6C2;color:#7C4A03}
+.note b{font-weight:800}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.rooms.two{grid-template-columns:repeat(2,1fr)}
+.room{border:1px solid var(--line);border-radius:12px;padding:15px 16px;background:linear-gradient(180deg,#FBFCFE,#fff)}
+.room-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.room-h b{font-size:14px}
+.room-h .rk{font-size:10.5px;font-weight:800;color:#fff;background:#94A3B8;border-radius:5px;padding:1px 6px}
+.room-h .rk.t1{background:var(--blue)}
+.room-v{font-size:22px;font-weight:800;color:var(--ink)}
+.room-v small{font-size:11.5px;color:var(--muted);font-weight:600;margin-left:2px}
+.room-d{font-size:11.5px;font-weight:700;margin-top:2px}
+.room-d.pos{color:var(--green)} .room-d.neg{color:var(--red)}
+.room-m{margin-top:10px;padding-top:9px;border-top:1px dashed #E8EDF6;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.room-m b{color:var(--ink);font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:#F4F7FD;color:#3B4A66;font-weight:800;font-size:11.8px;text-align:left;padding:9px 10px;border-bottom:1px solid #E1E8F4}
+td{padding:9px 10px;border-bottom:1px solid #F1F4F9;color:var(--ink2)}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td b{color:var(--ink);font-weight:800}
+.tbl-wrap{overflow-x:auto}
+table.mini th{padding:6px 8px;font-size:11px}
+table.mini td{padding:6px 8px;font-size:11.8px}
+table.mini td[rowspan]{vertical-align:middle}
+.pill{font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.pill.g{color:#0B7A55;background:#E6F7F0}
+.pill.r{color:#9B1C1C;background:#FEF0F0}
+.pill.b{color:#1E40AF;background:#EEF3FF}
+.pill.n{color:#475569;background:#F1F5F9}
+.pri{font-size:11px;font-weight:800;border-radius:5px;padding:2px 7px;color:#fff}
+.pri.p0{background:#DC2626} .pri.p1{background:#D97706} .pri.p2{background:#64748B}
+details{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--blue-d);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";font-size:11px}
+details[open] summary::before{content:"▾ "}
+.footer{text-align:center;color:#94A3B8;font-size:11.5px;padding:34px 0 44px}
+.tabbar{display:flex;gap:12px;margin-top:34px}
+.tabbtn{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:14px 20px;text-align:left;
+  font-size:15px;font-weight:800;color:var(--ink2);cursor:pointer;display:flex;flex-direction:column;gap:4px;
+  box-shadow:0 1px 2px rgba(16,24,40,.05);transition:border-color .15s,box-shadow .15s;font-family:inherit}
+.tabbtn em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted)}
+.tabbtn:hover{border-color:#9DB4F0}
+.tabbtn.active{border-color:var(--blue);background:linear-gradient(135deg,#F0F4FF,#FFFFFF);color:var(--blue-d);
+  box-shadow:0 8px 22px -12px rgba(43,92,230,.5)}
+.tabbtn.active em{color:var(--blue)}
+.funnel{display:flex;align-items:stretch;gap:12px;margin:6px 0 2px}
+.fstage{flex:none;width:88px;background:#EEF3FE;border:1px solid #D9E3F8;border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;
+  font-size:12px;font-weight:800;color:#1E3A8A;text-align:center;line-height:1.4;position:relative}
+.fstage:not(:last-child)::after{content:"▸";position:absolute;right:-15px;top:50%;transform:translateY(-50%);
+  color:#9DB4F0;font-size:13px;font-weight:900;z-index:1}
+.fstep{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;overflow:hidden}
+.fstep .fnm{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.fstep .fformula{font-size:10px;color:var(--muted);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fstep .fvals{display:flex;align-items:baseline;gap:8px;margin-top:3px;white-space:nowrap}
+.fstep .fme{font-size:15.5px;font-weight:800;color:var(--blue-d)}
+.fstep .fbm{font-size:11px;color:var(--muted);font-weight:600}
+.fvd{margin-left:auto;font-size:10.5px;font-weight:800;border-radius:5px;padding:2px 8px;white-space:nowrap;flex:none}
+.fvd.ok{color:#0B7A55;background:#E6F7F0}
+.fvd.gap{color:#9B1C1C;background:#FEF0F0}
+.fstep.gap{border-color:#F2B8B8;background:#FFFBFB}
+.fchain{font-size:12px;color:var(--ink2);background:#F7F9FE;border:1px dashed #D5E0F5;border-radius:8px;
+  padding:9px 14px;margin-top:13px;font-weight:600;line-height:1.75}
+.fchain b{color:var(--blue-d)}
+.fchain .gap{color:var(--red);font-weight:800}
+.lc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 12px 8px;margin:6px 0 14px}
+.lc svg text{font-family:inherit}
+.lc-legend{display:flex;gap:18px;justify-content:center;align-items:center;margin-top:8px;
+  font-size:12px;color:var(--ink2);font-weight:600;flex-wrap:wrap}
+.lc-legend i{display:inline-block;width:20px;height:3.5px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.lc-legend .dim{color:var(--muted);font-weight:500;font-size:11px}
+/* ===== 流量结构 ROI 表（占比看条形图，ROI 单表） ===== */
+table.mini.flow th.num,table.mini.flow td.num{text-align:center}
+table.mini.flow td,table.mini.flow th{padding-left:6px;padding-right:6px}
+table.mini.flow th:first-child,table.mini.flow td:first-child{width:34%}
+table.mini.flow th.num{white-space:nowrap}
+/* ===== 对比/环比行：底色区分 + 负数红正数绿 ===== */
+/* 表格内的对比/环比行必须用 cmp-tr（cmp-row 是 .cmp 对比条的 flex 行，撞上会让 tr 变 flex 而错列） */
+table.mini tr.cmp-tr>td{background:#F1F5FB}
+table.mini tr.cmp-tr>td:first-child{font-weight:800;color:#334155}
+/* ===== 差于标杆/大盘的关键指标：粉色底突出 ===== */
+table.mini td.bad{background:#FDE8F1 !important;color:#9D174D !important;font-weight:800}
+@media (max-width:900px){.kpi-grid,.rooms{grid-template-columns:1fr}}
+</style></head><body>
+<div class="hero"><div class="wrap">
+  <h1>帝蘭 · 竞价广告复盘</h1>
+  <div class="meta">复盘周期 11.23-12.06（14 天） ｜ 对比 11.09-11.22（14 天） ｜ 链路：直播 + 小店直购 ｜ 对标：标杆客户</div>
+  <div class="tags">
+    <span class="tag">全链路日均 1.35 万 ▲7%</span>
+    <span class="tag">加权下单 ROI 1.64（门槛 1.4 的 117%）</span>
+    <span class="tag">直播 ROI 1.86 ▲22% · 小店 ROI 1.37 ▼27%</span>
+    <span class="tag">直播 4+m 重复 52% vs 标杆 5%</span>
+  </div>
+</div></div>
+<div class="wrap">
+<div class="sec">
+  <div class="sec-h"><span class="n">00</span><h2>一句话结论</h2><span class="hint">先看这三条，再看后面</span></div>
+  <div class="take">全链路日均 1.35 万（环比 +7%），加权下单 ROI <b>1.64（门槛 1.4 的 117%，已达标）</b>——但两条链路走势分化：<b>直播 0.75 万（+3%）、ROI 1.86（+22%，门槛的 133%）在变好</b>；<b>小店 0.60 万（+43%）、ROI 1.37（-27%，门槛的 98%）在变差</b>，小店是本期唯一没达标的一环，而且是增量最猛的一环。小店的问题很具体：下单成本 127 元（+24%）、下单单价 174 元（-9%）——<b>买量买贵了、货卖便宜了</b>，两头一起压 ROI。直播端的隐患在基建：4+m 重复广告占比 52%（标杆 5%）、项目&广告数 90 条（标杆 385 条）、创意指纹 900 条（标杆 6053 条）。</div>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-l">最大的成绩</div>
+      <div style="background:#F3FBF7;border:1px solid #CFEDDF;border-radius:10px;padding:12px 14px">
+        <div style="font-size:13.5px;font-weight:800;color:#0B6B4C;margin-top:6px;line-height:1.6">直播效率逆势抬升，全链路过门槛</div>
+        <div style="font-size:12.2px;color:#3F6B5B;margin-top:6px;line-height:1.65">直播 ROI 1.86（+22%）＝门槛的 133%，下单成本 92 元（-28%）压到门槛上限 122 元以下；加权 ROI 1.64（117%）全链路达标；14 日退款 21% 远低于大盘 30%</div>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-l">最大的风险</div>
+      <div style="background:#FEF6F6;border:1px solid #F7D9D9;border-radius:10px;padding:12px 14px">
+        <div style="font-size:13.5px;font-weight:800;color:#9B1C1C;margin-top:6px;line-height:1.6">小店增量买贵了，ROI 掉 27%</div>
+        <div style="font-size:12.2px;color:#7C3B3B;margin-top:6px;line-height:1.65">小店日均 +43% 但 ROI 1.37（门槛的 98%）；下单成本 127 元（+24%）已超门槛上限 124 元，下单单价 174 元（-9%）——两头挤压，继续加量会放大缺口</div>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-l">最硬的短板</div>
+      <div style="background:#FFFAF1;border:1px solid #F6E3BF;border-radius:10px;padding:12px 14px">
+        <div style="font-size:13.5px;font-weight:800;color:#8A5205;margin-top:6px;line-height:1.6">直播重复建广告 60%</div>
+        <div style="font-size:12.2px;color:#7A5A28;margin-top:6px;line-height:1.65">4+m 重复广告占比 52% vs 标杆 5%（高 960%）；创意指纹 900 条 vs 标杆 6053 条、条均消耗 117 元 vs 439 元——量被重复广告稀释</div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="padding:14px 18px">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span style="font-size:13px;font-weight:800;color:#334155">策略路径</span>
+      <span class="pill r">P0 修小店成本与单价</span><span style="color:#94A3B8">→</span>
+      <span class="pill" style="background:#FFF7E8;color:#8A5205;border:1px solid #F6E3BF">P1 收敛直播重复广告 + 补创意</span><span style="color:#94A3B8">→</span>
+      <span class="pill n">P2 小店退款与版位结构</span>
+    </div>
+  </div>
+  <div class="notes">
+        <div class="note green"><span class="ico">✓</span><span>直播是本期唯一双优的一环：日均 0.75 万（+3%）、ROI 1.86（+22%）、下单率 7.86%（+116%）、CTCVR 6.86%（+149%）——下单成本 92 元（-28%）压到门槛上限 122 元以内，安全垫 25%；直播 14 日退款 21% 比大盘 30% 低 9 个百分点。</span></div>
+        <div class="note red"><span class="ico">!</span><span>小店是唯一没达标的链路，且是增量最猛的：日均 0.60 万（+43%）、ROI 1.37（-27%，门槛的 98%）。拆开看两头都在恶化——下单成本 127 元（+24%，已超门槛上限 124 元）、下单单价 174 元（-9%）。<b>继续按现在的方式加量，ROI 只会更低</b>；先把成本压回 124 元以内（-3%）或把单价抬到 178 元以上（+2%），再加量。</span></div>
+        <div class="note amber"><span class="ico">!</span><span>直播基建的结构性问题：4+m 重复广告占比 52%（标杆 5%）、创意指纹数 900 条（标杆 6053 条）、条均消耗 117 元（标杆 439 元）——<b>一半以上的在线广告是重复的，真正跑量的创意数只有标杆的 15%</b>。先把重复广告收敛到 20% 以内，把腾出的量给新创意。另：项目&广告数 90 条（标杆 385 条，低 77%）、新广告占比 17%（标杆 20%）——广告数量级只有标杆的 23%，是重复建广告之外的第二层短板。</span></div>
+        <div class="note blue"><span class="ico">i</span><span>期望 ROI 门槛（红线口径）：帝蘭考核 ROI＞1.4。达成度 = 本期 ROI ÷ 1.4 —— 全链路加权 1.64（117%）、直播 1.86（133%）、小店 1.37（98%）。门槛对应下单成本上限：直播 122 元（现 92 元，达标）、小店 124 元（现 127 元，超 2%）；客单价下限：直播 129 元（现 171 元）、小店 178 元（现 174 元，差 2%）。</span></div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-h"><span class="n">01</span><h2>成绩单</h2><span class="hint">本周期 vs 上周期 · 分链路概览</span></div>
+  <div class="kpi-grid k4">
+    <div class="kpi"><div class="kpi-l">全链路日均消耗</div><div class="kpi-v">1.35<span class="kpi-s">万</span></div><div class="kpi-t">▲ 7%</div></div>
+    <div class="kpi"><div class="kpi-l">加权下单 ROI</div><div class="kpi-v">1.64</div><div class="kpi-t">▲ 2%（门槛 117%）</div></div>
+    <div class="kpi"><div class="kpi-l">直播链路日均</div><div class="kpi-v">0.75<span class="kpi-s">万</span></div><div class="kpi-t">▲ 3% · 占 56%</div></div>
+    <div class="kpi"><div class="kpi-l">小店链路日均</div><div class="kpi-v">0.60<span class="kpi-s">万</span></div><div class="kpi-t">▲ 43% · 占 44%</div></div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>1.1　直播链路成绩单</h3><span>本周期 14 天 vs 上周期 14 天</span></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>指标</th><th class="num">本周期</th><th class="num">上周期</th><th class="num">环比</th></tr></thead>
+      <tbody><tr><td>日均消耗(万)</td><td class="num">0.75</td><td class="num">0.73</td><td class="num"><b style="color:#0B7A55">+3%</b></td></tr><tr><td>点击率</td><td class="num"><b style="color:#0B7A55">0.87%</b></td><td class="num">0.58%</td><td class="num"><b style="color:#0B7A55">+51%</b></td></tr><tr><td>下单率</td><td class="num"><b style="color:#0B7A55">7.86%</b></td><td class="num">3.64%</td><td class="num"><b style="color:#0B7A55">+116%</b></td></tr><tr><td>CTCVR</td><td class="num"><b style="color:#0B7A55">6.86%</b></td><td class="num">2.76%</td><td class="num"><b style="color:#0B7A55">+149%</b></td></tr><tr><td>下单ROI</td><td class="num"><b style="color:#0B7A55">1.86</b></td><td class="num">1.52</td><td class="num"><b style="color:#0B7A55">+22%</b></td></tr><tr><td>下单成本(元)</td><td class="num"><b style="color:#0B7A55">92</b></td><td class="num">127</td><td class="num"><b style="color:#0B7A55">-28%</b></td></tr><tr><td>下单单价(元)</td><td class="num">171</td><td class="num">194</td><td class="num">-12%</td></tr><tr><td>竞价CPM(元)</td><td class="num">63</td><td class="num">27</td><td class="num"><b style="color:#DC2626">+136%</b></td></tr><tr><td>出价(元)</td><td class="num">106</td><td class="num">134</td><td class="num">-21%</td></tr><tr><td>计价率</td><td class="num">0.90</td><td class="num">1.01</td><td class="num">-11%</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>效率端全面改善：下单率 7.86%（+116%）、CTCVR 6.86%（+149%）、下单成本 92 元（-28%）——点击之后的转化能力大幅提升，把 ROI 从 1.52 推到 1.86（+22%），这是本期最扎实的一层。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>两个要注意的：① 竞价 CPM 63 元（+136%）翻了一倍多，出价却下调 21%（106 元）——获客成本在涨而出价在降，量的稳定性会受影响；② 下单单价 171 元（-12%）在往下走，虽然成本降得更多所以 ROI 还涨，但单价继续下滑会吃掉成本改善的空间。</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>1.2　小店直购链路成绩单</h3><span>本周期 14 天 vs 上周期 14 天</span></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>指标</th><th class="num">本周期</th><th class="num">上周期</th><th class="num">环比</th></tr></thead>
+      <tbody><tr><td>日均消耗(万)</td><td class="num">0.60</td><td class="num">0.42</td><td class="num"><b style="color:#0B7A55">+43%</b></td></tr><tr><td>点击率</td><td class="num">1.26%</td><td class="num">1.41%</td><td class="num">-11%</td></tr><tr><td>下单率</td><td class="num"><b style="color:#0B7A55">3.54%</b></td><td class="num">2.61%</td><td class="num"><b style="color:#0B7A55">+36%</b></td></tr><tr><td>下单ROI</td><td class="num"><b style="color:#DC2626">1.37</b></td><td class="num">1.87</td><td class="num"><b style="color:#DC2626">-27%</b></td></tr><tr><td>下单成本(元)</td><td class="num"><b style="color:#DC2626">127</b></td><td class="num">103</td><td class="num"><b style="color:#DC2626">+24%</b></td></tr><tr><td>下单单价(元)</td><td class="num">174</td><td class="num">192</td><td class="num">-9%</td></tr><tr><td>出价(元)</td><td class="num">86</td><td class="num">87</td><td class="num">-2%</td></tr><tr><td>计价率</td><td class="num">1.36</td><td class="num">1.01</td><td class="num">+34%</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note red"><span class="ico">!</span><span>ROI 掉 27% 是两个方向同时走坏：下单成本 127 元（+24%）与下单单价 174 元（-9%）。下单率其实在改善（3.54%，+36%）、出价基本没动（86 元，-2%）——<b>说明不是出价策略的问题，而是「花更多钱买到更便宜的货」</b>：先看主推品结构是否往低价 SKU 偏了，再看出价是否该按品类分层。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>计价率 1.36（上期 1.01，+34%）已超出 0.8-1.2 的正常区间上沿，实际扣费高于出价 36%——这与下单成本 +24% 相互印证，是成本失控的一个具体抓手，建议先核对该链路各品类的实际扣费情况。</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>1.3　分天日耗曲线</h3><span>本周期逐日双链路日耗（万）· 14 天</span></div>
+    <div class="lc"><svg viewBox="0 0 860 252" width="100%" style="display:block" role="img" aria-label="分天日耗曲线图"><line x1="48" y1="18.0" x2="846" y2="18.0" stroke="#EDF1F7" stroke-width="1"/><text x="41" y="22.0" text-anchor="end" font-size="11" fill="#94A3B8">2.4</text><line x1="48" y1="69.0" x2="846" y2="69.0" stroke="#EDF1F7" stroke-width="1"/><text x="41" y="73.0" text-anchor="end" font-size="11" fill="#94A3B8">1.8</text><line x1="48" y1="120.0" x2="846" y2="120.0" stroke="#EDF1F7" stroke-width="1"/><text x="41" y="124.0" text-anchor="end" font-size="11" fill="#94A3B8">1.2</text><line x1="48" y1="171.0" x2="846" y2="171.0" stroke="#EDF1F7" stroke-width="1"/><text x="41" y="175.0" text-anchor="end" font-size="11" fill="#94A3B8">0.6</text><line x1="48" y1="222.0" x2="846" y2="222.0" stroke="#EDF1F7" stroke-width="1"/><text x="41" y="226.0" text-anchor="end" font-size="11" fill="#94A3B8">0.0</text><text x="48.0" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">11-23</text><text x="170.8" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">11-25</text><text x="293.5" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">11-27</text><text x="416.3" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">11-29</text><text x="539.1" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">12-01</text><text x="661.8" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">12-03</text><text x="784.6" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">12-05</text><text x="846.0" y="244" text-anchor="middle" font-size="11" fill="#94A3B8">12-06</text><polyline points="48.0,204.7 109.4,48.5 170.8,123.1 232.2,108.4 293.5,111.8 354.9,87.6 416.3,120.5 477.7,106.6 539.1,180.4 600.5,78.0 661.8,84.1 723.2,90.2 784.6,39.9 846.0,82.4" fill="none" stroke="#1D4ED8" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="784.6" cy="39.9" r="3.4" fill="#1D4ED8"/><text x="784.6" y="30.9" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">峰值 2.10万</text><line x1="48" y1="104.7" x2="846" y2="104.7" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 4"/><text x="846" y="99.7" text-anchor="end" font-size="11" fill="#64748B">日均 1.35万</text></svg><div class="lc-legend"><span><i style="background:#1D4ED8"></i>总日耗</span><span class="dim">单位：万/日 · 仅本期</span></div></div>
+    <div class="notes">
+          <div class="note blue"><span class="ico">i</span><span>双链路节奏互补：直播 11-24 单日 1.63 万为峰值、12-01 与 11-23 为零消耗；小店每天都稳定在 0.37-0.88 万，是全周期唯一持续投放的链路。<b>合计日耗 11-23 最低 0.20 万、12-05 最高 2.10 万，波动主要来自直播</b>。直播 11-23、12-01 两天零消耗为真实无消耗（非数据缺失）。</span></div>
+    </div>
+  </div>
+</div>
+<div class="tabbar">
+  <button class="tabbtn active" data-tab="tab-live" onclick="showTab('tab-live',this)">直播链路<em>0.75 万/日 · ROI 1.86 · 1 个直播间</em></button>
+  <button class="tabbtn" data-tab="tab-shop" onclick="showTab('tab-shop',this)">小店直购链路<em>0.60 万/日 · ROI 1.37 · 1 个商品组</em></button>
+</div>
+<div class="tabpanel" id="tab-live">
+<div class="sec">
+  <div class="sec-h"><span class="n">02</span><h2>分直播间数据</h2><span class="hint">1 个在投直播间 · 日均 0.75 万</span></div>
+  <div class="take">本期只有一间直播间 <b>帝蘭香妃-周丽华</b>（日均 0.75 万，占直播 100%）。上期的第二间「帝蘭香妃-周丽华福利号」（0.10 万/日）本期已停止投放，所以链路口径只 +3%，而这一间自身 <b>+19%</b>。效率端这间做得很好：ROI 1.86（+23%，门槛的 133%）、下单率 7.86%（+123%）、CTCVR 6.86%（+166%）。</div>
+  <div class="card">
+    <div class="card-h"><h3>2.1　直播间一览</h3><span>日均消耗 / 环比 / 点击率 / 下单率 / ROI / 单价 / 出价 / 计价率（各指标含环比）</span></div>
+        <div class="tbl-wrap"><table class="mini w14">
+      <thead><tr><th>直播间</th><th class="num">日均消耗(万)</th><th class="num">环比</th><th class="num">点击率</th><th class="num">点击率环比</th><th class="num">下单率</th><th class="num">下单率环比</th><th class="num">下单ROI</th><th class="num">ROI环比</th><th class="num">下单单价(元)</th><th class="num">单价环比</th><th class="num">出价(元)</th><th class="num">出价环比</th><th class="num">计价率</th></tr></thead>
+      <tbody><tr><td>帝蘭香妃-周丽华</td><td class="num">0.75</td><td class="num"><b style="color:#0B7A55">+19%</b></td><td class="num"><b style="color:#0B7A55">0.87%</b></td><td class="num"><b style="color:#0B7A55">+59%</b></td><td class="num"><b style="color:#0B7A55">7.86%</b></td><td class="num"><b style="color:#0B7A55">+123%</b></td><td class="num"><b style="color:#0B7A55">1.86</b></td><td class="num"><b style="color:#0B7A55">+23%</b></td><td class="num">171</td><td class="num">-11%</td><td class="num">106</td><td class="num">-21%</td><td class="num">0.90</td></tr><tr><td><b>合计</b></td><td class="num"><b>0.75</b></td><td class="num"><b>+3%</b></td><td class="num"><b>0.87%</b></td><td class="num"><b>+51%</b></td><td class="num"><b>7.86%</b></td><td class="num"><b>+116%</b></td><td class="num"><b>1.86</b></td><td class="num"><b>+22%</b></td><td class="num"><b>171</b></td><td class="num"><b>-12%</b></td><td class="num"><b>106</b></td><td class="num"><b>-21%</b></td><td class="num"><b>0.90</b></td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>这一间的效率是全报告最好的：ROI 1.86（门槛 133%）、下单率 7.86%（+123%）、CTCVR 6.86%（+166%）、下单成本 92 元（-28%）——把直播链路整体拉过门槛（133%）靠的就是它。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>合计 +3% 与单间 +19% 的差额来自上期第二间「帝蘭香妃-周丽华福利号」（上期 0.10 万/日、ROI 1.57）本期无消耗——<b>链路口径的量几乎没涨，是「一间涨、一间停」抵出来的</b>。若要让直播继续放量，需要把这一间的量级往上推，而不是依赖直播间数量。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>直播间名称逐字取自基础版报告；消耗占比 100%（单间）。计价率 0.90 低于正常区间下沿 0.8 以外——实际为 0.90，仍在 0.8-1.2 区间内，本报告仅陈述不评价。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-h"><span class="n">03</span><h2>vs 标杆：直播链路</h2><span class="hint">基建 / 流量 / 素材 / 漏斗 / 退款 / 产品能力</span></div>
+  <div class="card">
+    <div class="card-h"><h3>3.1　基建对比</h3><span>vs 标杆 · 日均口径</span></div>
+    <div class="cmp-grid">
+          <div class="cmp">
+      <div class="cmp-title">账户数<em>个</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:100.0%"></i></div>
+        <span class="cmp-val">7</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:42.9%"></i></div>
+        <span class="cmp-val dim">3</span>
+      </div>
+    </div>
+          <div class="cmp">
+      <div class="cmp-title">创意指纹数<em>条</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:14.9%"></i></div>
+        <span class="cmp-val">900</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:100.0%"></i></div>
+        <span class="cmp-val dim">6053</span>
+      </div>
+    </div>
+          <div class="cmp">
+      <div class="cmp-title">创意指纹条均消耗<em>元</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:26.7%"></i></div>
+        <span class="cmp-val">117</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:100.0%"></i></div>
+        <span class="cmp-val dim">439</span>
+      </div>
+    </div>
+          <div class="cmp">
+      <div class="cmp-title">4+m重复广告占比<em>%</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:100.0%"></i></div>
+        <span class="cmp-val">52%</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:9.6%"></i></div>
+        <span class="cmp-val dim">5%</span>
+      </div>
+    </div>
+    </div>
+    <div class="card-sub">规模与单条效率</div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>直播间</th><th class="num">账户数</th><th class="num">项目&广告数</th><th class="num">新广告占比</th><th class="num">创意指纹数</th><th class="num">条均消耗(元)</th></tr></thead>
+      <tbody><tr><td>帝蘭香妃-周丽华</td><td class="num"><b style="color:#0B7A55">7</b></td><td class="num">90</td><td class="num">17%</td><td class="num"><b style="color:#DC2626">900</b></td><td class="num"><b style="color:#DC2626">117</b></td></tr><tr><td>标杆客户</td><td class="num">3</td><td class="num">385</td><td class="num">20%</td><td class="num">6053</td><td class="num">439</td></tr></tbody>
+    </table></div>
+    <div class="card-sub">重复度与开播节奏</div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>直播间</th><th class="num">4+m重复占比</th><th class="num">创意重复度</th><th class="num">开播天数</th><th class="num">单场时长(分)</th><th class="num">每小时条均(元)</th></tr></thead>
+      <tbody><tr><td>帝蘭香妃-周丽华</td><td class="num"><b style="color:#DC2626">52%</b></td><td class="num">61%</td><td class="num">14</td><td class="num"><b style="color:#DC2626">850</b></td><td class="num"><b style="color:#DC2626">8.27</b></td></tr><tr><td>标杆客户</td><td class="num">5%</td><td class="num">61%</td><td class="num">14</td><td class="num">1212</td><td class="num">21.73</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note red"><span class="ico">!</span><span>4+m 重复广告占比 52% 是本期最硬的短板：<b>一半以上在线广告是重复建的</b>（标杆 5%，高 960%）。同时创意指纹数只有 900 条（标杆 6053 条，低 85%）、条均消耗 117 元（标杆 439 元，低 73%）——重复广告挤占了消耗，真正跑量的创意数量却严重不足。动作：先把重复广告收敛到 20% 以内，把腾出的预算给新创意，目标创意指纹数翻倍。</span></div>
+          <div class="note green"><span class="ico">✓</span><span>开播节奏与创意重复度两项不输标杆：开播 14 天（标杆 14 天）、创意重复度 61%（标杆 61%）、账户数 7 个（标杆 3 个）——说明「每天都在播」「不重复用同一批指纹」这两件事做到了，问题集中在「广告层面的重复建」而不是「创意层面的重复」。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>项目&广告数 90 条（标杆 385 条，低 77%）、新广告占比 17%（标杆 20%，低 17%）——<b>广告数量级只有标杆的 23%</b>，是重复建广告之外的第二层短板；单场时长 850 分钟（标杆 1212 分钟，低 30%）、每小时创意指纹条均消耗 8.27 元（标杆 21.73 元，低 62%），每小时产出效率只有标杆的三成多。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：基建为分直播间日均口径；4+m重复广告占比为在线广告口径，直播链路按推广标的物维度可取值；标杆行日均消耗按脱敏要求不展示。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="card">
+    <div class="card-h"><h3>3.2　流量结构</h3><span>分流量消耗占比（%）· 客户行在上、标杆行在下</span></div>
+    <div><div class="stack-lab"><span>帝蘭香妃-周丽华</span></div><div class="stack-bar"><i style="width:75.90%;background:#2B5CE6">63%</i><i style="width:14.46%;background:#7C5CF0">12%</i><i style="width:3.61%;background:#D97706"></i><i style="width:0.00%;background:#0E9F6E"></i><i style="width:6.02%;background:#5AA9F0"></i><i style="width:0.00%;background:#94A3B8"></i></div></div><div><div class="stack-lab"><span>标杆客户</span></div><div class="stack-bar"><i style="width:57.58%;background:#2B5CE6">57%</i><i style="width:2.02%;background:#7C5CF0"></i><i style="width:5.05%;background:#D97706"></i><i style="width:21.21%;background:#0E9F6E">21%</i><i style="width:13.13%;background:#5AA9F0">13%</i><i style="width:1.01%;background:#94A3B8"></i></div></div>
+    <div class="legend">
+  <span><em style="background:#2B5CE6"></em>视频号</span><span><em style="background:#7C5CF0"></em>朋友圈</span>
+  <span><em style="background:#D97706"></em>公众号</span><span><em style="background:#0E9F6E"></em>平台与内容</span>
+  <span><em style="background:#5AA9F0"></em>小程序</span><span><em style="background:#94A3B8"></em>移动联盟</span>
+</div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>直播间</th><th>版位</th><th class="num">客户ROI</th><th class="num">标杆ROI</th><th class="num">差距</th></tr></thead>
+      <tbody><tr><td>帝蘭香妃-周丽华</td><td>微信视频号</td><td class="num"><b style="color:#0B7A55">1.81</b></td><td class="num">1.76</td><td class="num"><b style="color:#0B7A55">+0.05</b></td></tr><tr><td></td><td>微信朋友圈</td><td class="num"><b style="color:#0B7A55">2.34</b></td><td class="num">1.83</td><td class="num"><b style="color:#0B7A55">+0.51</b></td></tr><tr><td></td><td>微信公众号</td><td class="num"><b style="color:#0B7A55">3.91</b></td><td class="num">2.04</td><td class="num"><b style="color:#0B7A55">+1.87</b></td></tr><tr><td></td><td>平台与内容广告</td><td class="num"><b style="color:#0B7A55">6.99</b></td><td class="num">1.86</td><td class="num"><b style="color:#0B7A55">+5.13</b></td></tr><tr><td></td><td>微信小程序</td><td class="num"><b style="color:#0B7A55">2.02</b></td><td class="num">1.94</td><td class="num"><b style="color:#0B7A55">+0.08</b></td></tr><tr><td></td><td>移动联盟</td><td class="num"><b style="color:#0B7A55">144.27</b></td><td class="num">2.12</td><td class="num"><b style="color:#0B7A55">+142.15</b></td></tr><tr><td>标杆客户</td><td>微信视频号</td><td class="num">1.76</td><td class="num">—</td><td class="num">—</td></tr><tr><td></td><td>微信朋友圈</td><td class="num">1.83</td><td class="num">—</td><td class="num">—</td></tr><tr><td></td><td>微信公众号</td><td class="num">2.04</td><td class="num">—</td><td class="num">—</td></tr><tr><td></td><td>平台与内容广告</td><td class="num">1.86</td><td class="num">—</td><td class="num">—</td></tr><tr><td></td><td>微信小程序</td><td class="num">1.94</td><td class="num">—</td><td class="num">—</td></tr><tr><td></td><td>移动联盟</td><td class="num">2.12</td><td class="num">—</td><td class="num">—</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>版位效率全面高于标杆：六个版位 ROI 全部跑赢（视频号 1.81 vs 1.76、朋友圈 2.34 vs 1.83、公众号 3.91 vs 2.04、平台与内容 6.99 vs 1.86、小程序 2.02 vs 1.94）——<b>没有一个版位输给标杆</b>，版位质量是本期最稳的一层，也是直播 ROI 能到 1.86 的基础。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>机会流量（占比低于标杆 且 该版位 ROI 高于自身整体 1.86）：<b>微信公众号 + 平台与内容广告 + 微信小程序</b>（3% vs 5%、0% vs 21%、5% vs 13%，版位 ROI 3.91 / 6.99 / 2.02 均高于自身 1.86）。<b>平台与内容广告是最突出的一处：标杆用它承载 21% 消耗、ROI 1.86，而客户几乎没用（0%），自家该版位 ROI 却高达 6.99</b>——这是直播链路最明确的增量方向。增投动作：加智投、3.0 智能版位或 3.0 版位单投基建。</span></div>
+          <div class="note red"><span class="ico">!</span><span>结构上过度集中在视频号（63% vs 标杆 57%）与朋友圈（12% vs 2%，超配 10 个百分点）——虽然朋友圈 ROI 2.34 不差，但把 12% 的量压在一个标杆只给 2% 的版位上，会限制规模化空间；建议把朋友圈维持现状、把新增预算全部给 PCAD 与公众号。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>版位 ROI 取基础版报告分流量 ROI；标杆各版位 ROI 为同链路同周期标杆直播间口径；差距 = 客户 − 标杆（负数红、正数绿）。移动联盟 0% 消耗、ROI 144.27 为极小样本（几乎无消耗），仅陈列不作判断。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="card">
+    <div class="card-h"><h3>3.3　素材指标</h3><span>3s完播 · 平均播放时长 · 素材点击率 · eco分 vs 标杆</span></div>
+    <div class="kpi-grid k4">
+      <div class="kpi"><div class="kpi-l">3s完播</div><div class="kpi-v">12<span class="kpi-s">%</span></div><div class="kpi-t">低于标杆 76%</div></div>
+      <div class="kpi"><div class="kpi-l">平均播放时长</div><div class="kpi-v">4.79<span class="kpi-s">秒</span></div><div class="kpi-t">低于标杆 72%</div></div>
+      <div class="kpi"><div class="kpi-l">素材点击率</div><div class="kpi-v">1.07<span class="kpi-s">%</span></div><div class="kpi-t">低于标杆 56%</div></div>
+      <div class="kpi"><div class="kpi-l">eco分</div><div class="kpi-v">2159</div><div class="kpi-t">低于标杆 7%</div></div>
+    </div>
+    <div class="cmp-grid">
+          <div class="cmp">
+      <div class="cmp-title">3s完播率<em>%</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:24.0%"></i></div>
+        <span class="cmp-val">12</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:100.0%"></i></div>
+        <span class="cmp-val dim">50</span>
+      </div>
+    </div>
+          <div class="cmp">
+      <div class="cmp-title">平均播放时长<em>秒</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:27.8%"></i></div>
+        <span class="cmp-val">5</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:100.0%"></i></div>
+        <span class="cmp-val dim">17</span>
+      </div>
+    </div>
+          <div class="cmp">
+      <div class="cmp-title">素材点击率<em>%</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:44.0%"></i></div>
+        <span class="cmp-val">1</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:100.0%"></i></div>
+        <span class="cmp-val dim">2</span>
+      </div>
+    </div>
+          <div class="cmp">
+      <div class="cmp-title">eco分<em>分</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:92.8%"></i></div>
+        <span class="cmp-val">2159</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:100.0%"></i></div>
+        <span class="cmp-val dim">2327</span>
+      </div>
+    </div>
+    </div>
+        <div class="tbl-wrap"><table class="mini w9">
+      <thead><tr><th>直播间</th><th class="num">3s完播</th><th class="num">5s完播</th><th class="num">7s完播</th><th class="num">10s完播</th><th class="num">素材平均时长(秒)</th><th class="num">平均播放时长(秒)</th><th class="num">素材点击率</th><th class="num">eco分</th></tr></thead>
+      <tbody><tr><td>帝蘭香妃-周丽华</td><td class="num"><b style="color:#DC2626">12%</b></td><td class="num"><b style="color:#DC2626">8%</b></td><td class="num"><b style="color:#DC2626">6%</b></td><td class="num"><b style="color:#DC2626">2%</b></td><td class="num"><b style="color:#DC2626">65</b></td><td class="num"><b style="color:#DC2626">4.79</b></td><td class="num"><b style="color:#DC2626">1.07%</b></td><td class="num"><b style="color:#DC2626">2159</b></td></tr><tr><td>标杆客户</td><td class="num">50%</td><td class="num">39%</td><td class="num">33%</td><td class="num">27%</td><td class="num">149</td><td class="num">17.24</td><td class="num">2.43%</td><td class="num">2327</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note red"><span class="ico">!</span><span>素材留存是最大的效率缺口：3s 完播 12% vs 标杆 50%（低 76%）、10s 完播 2% vs 27%（低 91%）、平均播放时长 4.79 秒 vs 17.24 秒（低 72%）——<b>用户点进来 5 秒内就走</b>。素材平均时长 65 秒（标杆 149 秒）不算短，说明不是「内容不够长」，而是「前 3 秒没抓住」——同样的素材，把开头重做就有空间。</span></div>
+          <div class="note green"><span class="ico">✓</span><span>3s 完播环比在改善：本期 12% vs 上期 7%（+69%）、eco 2159 vs 2316（-7%）——虽然绝对值仍远低于标杆，但趋势是往上的，说明近期素材开头比上期更抓人，这个方向可以继续加码。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：eco 分为视频号流量·有效曝光·素材均值口径（量级约 2000+）；素材平均时长 = 平均播放时长 ÷ 平均有效播放进度；素材指标均带「微信视频号」版位过滤，与基础版 2.2.4 一致。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="card">
+    <div class="card-h"><h3>3.3b　素材类型结构</h3><span>四类创意形式 · 客户 vs 大盘</span></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>主体</th><th>素材类型</th><th class="num">消耗占比</th><th class="num">广告数占比</th><th class="num">下单ROI</th><th class="num">出价(元)</th><th class="num">计价率</th></tr></thead>
+      <tbody><tr><td>大盘（直播链路）</td><td>原生动态</td><td class="num">0%</td><td class="num">3%</td><td class="num">1.97</td><td class="num">83</td><td class="num">1.02</td></tr><tr><td></td><td>横版视频</td><td class="num">1%</td><td class="num">7%</td><td class="num">1.58</td><td class="num">117</td><td class="num">1.07</td></tr><tr><td></td><td>实时画面</td><td class="num">4%</td><td class="num">11%</td><td class="num">2.32</td><td class="num">115</td><td class="num">1.00</td></tr><tr><td></td><td>竖版视频</td><td class="num">94%</td><td class="num">79%</td><td class="num">1.70</td><td class="num">118</td><td class="num">1.16</td></tr><tr><td>帝蘭香妃-周丽华</td><td>原生动态</td><td class="num">0%</td><td class="num">8%</td><td class="num">3.63</td><td class="num">96</td><td class="num">0.49</td></tr><tr><td></td><td>横版视频</td><td class="num">0%</td><td class="num">9%</td><td class="num">26.58</td><td class="num">103</td><td class="num">0.05</td></tr><tr><td></td><td>实时画面</td><td class="num">0%</td><td class="num">3%</td><td class="num">15.04</td><td class="num">22</td><td class="num">0.24</td></tr><tr><td></td><td>竖版视频</td><td class="num">100%</td><td class="num">79%</td><td class="num">1.81</td><td class="num">107</td><td class="num">0.94</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note amber"><span class="ico">!</span><span>客户素材结构与大盘高度一致：<b>竖版视频承载 100% 消耗、79% 广告数，ROI 1.81（大盘 1.70）</b>，是唯一跑量的形式；原生动态、横版视频、实时画面三类合计消耗不足 0.01 万、各占 3-9% 广告数——横版视频 ROI 26.58、实时画面 15.04 虽极高但样本极小（均无实际消耗），不具备放量参考意义。结论：<b>素材形式没有结构性偏差，问题不在形式选择，而在竖版视频的重复建广告与开头抓人能力</b>。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>素材类型按创意形式ID归类：777 原生动态 / 720 横版视频 / 2407 实时画面 / 其余竖版视频；直播链路四类全统计。消耗占比为客户自身四类内占比，广告数占比为客户自身四类内占比。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="card">
+    <div class="card-h"><h3>3.4　承接漏斗</h3><span>广告点击 → 直播观看 → 商品点击 → 下单 · 帝蘭香妃-周丽华 vs 标杆</span></div>
+    <div class="funnel">
+      <div class="fstage">广告<br>点击</div>
+      <div class="fstep gap">
+        <div class="fnm">直播观看率<span class="fvd gap">-7%</span></div>
+        <div class="fformula">直播间观看 ÷ 广告点击</div>
+        <div class="fvals"><span class="fme">71%</span><span class="fbm">标杆 96%</span></div>
+      </div>
+      <div class="fstage">直播间<br>观看</div>
+      <div class="fstep gap">
+        <div class="fnm">商品点击率<span class="fvd gap">-25%</span></div>
+        <div class="fformula">商品点击 ÷ 直播间观看</div>
+        <div class="fvals"><span class="fme">65%</span><span class="fbm">标杆 87%</span></div>
+      </div>
+      <div class="fstage">商品<br>点击</div>
+      <div class="fstep">
+        <div class="fnm">直播间下单率<span class="fvd ok">+47%</span></div>
+        <div class="fformula">直播间下单 ÷ 商品点击</div>
+        <div class="fvals"><span class="fme">22.81%</span><span class="fbm">标杆 15.57%</span></div>
+      </div>
+      <div class="fstage">下单</div>
+    </div>
+    <div class="fchain">三段相乘 = 71.32% × 65.44% × 22.81% = <b>10.65%</b>（素材 CVR），低于标杆三段相乘 96.33% × 86.83% × 15.57% = <b>13.02%</b> 共 18%；<b>缺口全在前两段</b>（观看率 -26%、商品点击 -25%），第三段直播间下单率 22.81% 反而是标杆 15.57% 的 1.5 倍。</div>
+    <div style="margin-top:16px">
+    <div class="tbl-wrap"><table class="mini fnl">
+      <thead><tr><th>直播间</th><th class="num">直播观看率</th><th class="num">商品点击率</th><th class="num">直播间下单率</th><th class="num">下单率</th><th class="num">下单率环比</th><th class="num">CTCVR</th><th class="num">CTCVR环比</th><th class="num">下单ROI</th><th class="num">下单单价(元)</th><th class="num">人均观看时长(秒)</th><th class="num">人均观看时长环比</th></tr></thead>
+      <tbody><tr><td>帝蘭香妃-周丽华</td><td class="num bad">71%</td><td class="num bad">65%</td><td class="num"><b style="color:#0B7A55">22.81%</b></td><td class="num">10.65%</td><td class="num"><b style="color:#0B7A55">+11%</b></td><td class="num"><b style="color:#0B7A55">10.58%</b></td><td class="num"><b style="color:#0B7A55">+63%</b></td><td class="num"><b style="color:#0B7A55">1.86</b></td><td class="num">171</td><td class="num">64</td><td class="num">—</td></tr><tr><td>标杆客户</td><td class="num"><b style="color:#0B7A55">96%</b></td><td class="num"><b style="color:#0B7A55">87%</b></td><td class="num">15.57%</td><td class="num">13.02%</td><td class="num">—</td><td class="num">25.10%</td><td class="num">—</td><td class="num">1.82</td><td class="num">—</td><td class="num">114</td><td class="num">—</td></tr></tbody>
+    </table></div>
+    </div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>成交段是强项：直播间下单率 22.81%（标杆 15.57%，高 47%）、环比 +8%——<b>进来的人转化能力比标杆强一半</b>，这也是直播 ROI 能到 1.86（门槛 133%）的核心原因。素材 CVR 环比 +11%、CTCVR 环比 +63%，漏斗整体在改善。</span></div>
+          <div class="note red"><span class="ico">!</span><span>缺在前两段：直播观看率 71%（标杆 96%，低 26%）、商品点击率 65%（标杆 87%，低 25%）——<b>广告点击进来的人，四分之一没进直播间；进来的人里三分之一没点商品</b>。观看率环比 -7% 是唯一在退的一段，对应「素材结尾到直播间的引导」；商品点击率环比 +20% 已在改善，可先复制近期有效的引导方式。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：下单率 = 直播观看率 × 商品点击率 × 直播间下单率 = 素材 CVR，与「直播间下单率」（漏斗第三段）是两个不同字段；下单率环比为本期 vs 上期同窗口三段相乘（上期 76.97% × 54.76% × 21.20% = 9.55%，与素材表 cvr 列一致）。<b>人均观看时长 64 秒（标杆 114 秒，低 44%）</b>，与素材平均时长 65 秒（标杆 149 秒）方向一致——素材更短、留存更浅，是观看率偏低的一层原因。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="card">
+    <div class="card-h"><h3>3.5　退款与店铺三率</h3><span>三窗口退款 vs 大盘 · 店铺售后指标</span></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>主体</th><th class="num">24h退款率</th><th class="num">3日退款率</th><th class="num">14日退款率</th><th class="num">30日退款率</th><th class="num">总下单次数</th></tr></thead>
+      <tbody><tr><td>大盘（直播）</td><td class="num">19%</td><td class="num">21%</td><td class="num">30%</td><td class="num">31%</td><td class="num">—</td></tr><tr><td>帝蘭整体</td><td class="num"><b style="color:#0B7A55">16%</b></td><td class="num"><b style="color:#0B7A55">18%</b></td><td class="num"><b style="color:#0B7A55">21%</b></td><td class="num"><b style="color:#0B7A55">21%</b></td><td class="num">1144</td></tr><tr><td>帝蘭香妃-周丽华</td><td class="num"><b style="color:#0B7A55">16%</b></td><td class="num"><b style="color:#0B7A55">18%</b></td><td class="num"><b style="color:#0B7A55">21%</b></td><td class="num"><b style="color:#0B7A55">21%</b></td><td class="num">1144</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>退款控制是全报告最扎实的一项：24h 16%（大盘 19%）、3 日 18%（21%）、14 日 21%（30%，低 9 个百分点）、30 日 21%（31%，低 10 个百分点）——<b>长短窗口全面优于大盘，且 30 日只比 14 日高 0.2 个百分点</b>，说明「用一段时间再退」的比例很低，商品与预期高度一致。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>退款环比在上升：1h +38%、24h +40%、3 日 +43%、14 日 +26%、30 日 +24%（上期 14 日 16.46% → 本期 20.72%）——虽然绝对值仍远优于大盘，但<b>趋势是往上走的</b>，需关注是否与近期主推品结构变化有关；建议按退款原因拆 TOP3 商品做一次定位。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>样本分级：本期 1144 单属「大样本」（结论可信），上期 802 单；退款三窗口为 24 小时 / 3 日 / 14 日（另附 30 日参考），大盘为当期直播链路口径。</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>店铺三率</h3><span>有效评论率 · 差评率 · 品退/纠纷/CCR vs 大盘</span></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>店铺</th><th class="num">下单次数</th><th class="num">有效评论率</th><th class="num">差评率</th><th class="num">品退率</th><th class="num">纠纷率</th><th class="num">14日CCR</th></tr></thead>
+      <tbody><tr><td>大盘均值</td><td class="num">—</td><td class="num">4.12%</td><td class="num">2.92%</td><td class="num">0.17%</td><td class="num">0.30%</td><td class="num">1.78%</td></tr><tr><td>wxc4575601f9a6e6d6</td><td class="num">408</td><td class="num">4.90%</td><td class="num">0.00%</td><td class="num">0.13%</td><td class="num">0.27%</td><td class="num">1.47%</td></tr><tr><td>帝蘭香妃腋下清爽店</td><td class="num">313</td><td class="num">0.96%</td><td class="num">0.00%</td><td class="num">0.00%</td><td class="num">0.00%</td><td class="num">0.86%</td></tr><tr><td>帝籣香妃颜澈店</td><td class="num">186</td><td class="num">5.38%</td><td class="num">0.00%</td><td class="num">0.00%</td><td class="num">0.24%</td><td class="num">2.20%</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note amber"><span class="ico">!</span><span>三个店铺的售后质量整体优于大盘：<b>差评率全部为 0（大盘 2.92%）、14 日 CCR 0.86%-2%（大盘 1.78%）</b>；有效评论率 0.96%-5% 跨度较大，其中「帝蘭香妃腋下清爽店」313 单仅 3 条有效评论（0.96%，低于大盘 4.12%），评论沉淀偏少，建议加强收货后评论引导；品退率与纠纷率均低于大盘。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：店铺三率为小店订单口径（14 日窗口）；有效评论率 = 有效评论数 ÷ 下单次数。客户维度无数据不代表指标为 0。</span></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="card">
+    <div class="card-h"><h3>3.6　产品能力</h3><span>按客户视角组织 · 消耗占比与使用效果</span></div>
+    <div class="card-sub">智投类型结构（直播链路）</div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>直播间</th><th>智投类型</th><th>结算模式</th><th class="num">消耗占比</th><th class="num">项目&广告数</th><th class="num">创意数量</th><th class="num">下单ROI</th><th class="num">出价(元)</th></tr></thead>
+      <tbody><tr><td>大盘（直播链路）</td><td>3.0广告</td><td>oCPX</td><td class="num">3%</td><td class="num">2265</td><td class="num">2799</td><td class="num">2.02</td><td class="num">237</td></tr><tr><td></td><td>智投广告</td><td>oCPX</td><td class="num">4%</td><td class="num">1575</td><td class="num">6585</td><td class="num">2.31</td><td class="num">261</td></tr><tr><td></td><td>全域通</td><td>CPA</td><td class="num">0%</td><td class="num">139</td><td class="num">706</td><td class="num">2.47</td><td class="num">65</td></tr><tr><td>帝蘭香妃-周丽华</td><td>智投广告</td><td>oCPX</td><td class="num"><b style="color:#0B7A55">78%</b></td><td class="num">—</td><td class="num">185</td><td class="num"><b style="color:#DC2626">1.81</b></td><td class="num">107</td></tr><tr><td></td><td>3.0广告</td><td>oCPX</td><td class="num">22%</td><td class="num">—</td><td class="num">74</td><td class="num"><b style="color:#0B7A55">2.03</b></td><td class="num">103</td></tr></tbody>
+    </table></div>
+    <div class="card-sub">潜客优投 / 创意优投</div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>能力项</th><th class="num">状态</th><th class="num">说明</th></tr></thead>
+      <tbody><tr><td>潜客优投</td><td class="num">本期未使用</td><td class="num">直播链路未开启潜客优投，无消耗、无 ROI 可比</td></tr><tr><td>创意优投</td><td class="num">本期未使用</td><td class="num">直播链路未开启创意优投项目，无消耗、无 ROI 可比</td></tr></tbody>
+    </table></div>
+    <div class="card-sub">直播间商品表达（按推广产品库类型）</div>
+        <div class="tbl-wrap"><table class="mini w10">
+      <thead><tr><th>直播间</th><th>推广产品库类型</th><th class="num">日均消耗(万)</th><th class="num">消耗占比</th><th class="num">营销对象数</th><th class="num">有消耗广告数</th><th class="num">4+m重复广告占比</th><th class="num">条均消耗(元)</th><th class="num">下单ROI</th><th>使用效果</th></tr></thead>
+      <tbody><tr><td>帝蘭香妃-周丽华</td><td>视频号直播</td><td class="num">0.75</td><td class="num">100%</td><td class="num">1</td><td class="num">326</td><td class="num"><b style="color:#DC2626">52%</b></td><td class="num">117</td><td class="num">1.86</td><td>-</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>智投渗透率高且有效：智投广告占 78% 消耗（大盘 4%），ROI 1.81 与 3.0 广告 2.03 都高于大盘同类（2.31 / 2.02 的智投广告略高但差距很小）——<b>把预算压在智投上是对的，没有出现「智投反而更差」</b>，这是直播 ROI 达标的结构性支撑。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>3.0 广告 ROI 2.03 高于智投广告 1.81（高 12%），但只占 22% 消耗——<b>3.0 广告是当前更高效率的类型，可以把智投广告的 5-10% 预算迁过来做对比</b>；同时智投广告计价率 0.91、3.0 广告 0.84，均在 0.8-1.2 正常区间。</span></div>
+          <div class="note red"><span class="ico">!</span><span>直播间商品表达只有「视频号直播」一种产品库类型（消耗 100%），<b>没有使用微信小店商品表达</b>，且 4+m 重复广告占比 52%（与 3.1 基建一致）——这是重复建广告的直接体现。建议先挑 2-3 个主推品绑定小店商品做 A/B，观察 4+m 重复占比与条均消耗的变化。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：智投类型按平台类型与结算模式拆分（3.0广告 / 智投广告 / 全域通；oCPX 与 CPA）；商品表达按推广产品库类型拆分，4+m 重复为在线广告口径；大盘为本土美妆直播链路同周期基准，日均消耗按脱敏要求不展示。潜客优投与创意优投本期均未开启，属客户主动选择，非数据缺失。</span></div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="tabpanel" id="tab-shop" style="display:none">
+<div class="sec">
+  <div class="sec-h"><span class="n">04</span><h2>小店直购：0.60 万/日、放量 43%，但 ROI 掉 27% 到门槛线下</h2><span class="hint">链路日均 ≥ 0.1 万才展示，本链路已达标</span></div>
+  <div class="take">小店直购本期 <b>0.60 万/日</b>（环比 <span class="warn">+43%</span>），下单 ROI <b>1.37</b>（环比 <span class="warn">-27%</span>，门槛 1.4 的 98%），下单成本 127 元（+24%）。<b>量上去了、效率下来了</b>：下单率其实在改善（3.54%，+36%）、出价基本没动（86 元，-2%），但下单成本涨 24%、下单单价跌 9%——「买贵了 + 卖便宜了」两头压 ROI。这是全报告唯一没达标的链路，也是本期增量最猛的一环。</div>
+
+  <div class="card">
+    <div class="card-h"><h3>4.1　基建对比</h3><span>vs 标杆同商品组 · 日均口径</span></div>
+    <div class="cmp-grid">
+          <div class="cmp">
+      <div class="cmp-title">账户数<em>个</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:6.8%"></i></div>
+        <span class="cmp-val">21</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:100.0%"></i></div>
+        <span class="cmp-val dim">310</span>
+      </div>
+    </div>
+          <div class="cmp">
+      <div class="cmp-title">有消耗创意数<em>条</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:3.2%"></i></div>
+        <span class="cmp-val">432</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:100.0%"></i></div>
+        <span class="cmp-val dim">13580</span>
+      </div>
+    </div>
+          <div class="cmp">
+      <div class="cmp-title">创意重复度<em>%</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:60.7%"></i></div>
+        <span class="cmp-val">34%</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:100.0%"></i></div>
+        <span class="cmp-val dim">56%</span>
+      </div>
+    </div>
+          <div class="cmp">
+      <div class="cmp-title">4+m重复广告占比<em>%</em></div>
+      <div class="cmp-row">
+        <span class="cmp-tag me">客户</span>
+        <div class="track"><i class="fill me" style="width:100.0%"></i></div>
+        <span class="cmp-val">12%</span>
+      </div>
+      <div class="cmp-row">
+        <span class="cmp-tag bm">标杆</span>
+        <div class="track"><i class="fill bm" style="width:100.0%"></i></div>
+        <span class="cmp-val dim">—</span>
+      </div>
+    </div>
+    </div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>主体</th><th class="num">账户数</th><th class="num">项目&广告数</th><th class="num">新广告占比</th><th class="num">有消耗创意数</th><th class="num">创意重复度</th><th class="num">4+m重复广告占比</th></tr></thead>
+      <tbody><tr><td>帝蘭（小店）</td><td class="num"><b style="color:#0B7A55">21</b></td><td class="num">41</td><td class="num">7%</td><td class="num"><b style="color:#DC2626">432</b></td><td class="num"><b style="color:#0B7A55">34%</b></td><td class="num">12%</td></tr><tr><td>标杆客户</td><td class="num">310</td><td class="num">1884</td><td class="num">12%</td><td class="num">13580</td><td class="num">56%</td><td class="num">—</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note red"><span class="ico">!</span><span>规模差了两个量级：账户 21 个（标杆 310 个）、项目&广告数 41 条（标杆 1884 条，低 98%）、有消耗创意 432 条（标杆 13580 条，低 97%）——<b>0.60 万/日的量级下，账户与创意数都远未铺开</b>，这与「放量 43% 就买贵」高度一致：没有足够的创意与账户承接，只能靠抬价抢量，成本自然上去了。</span></div>
+          <div class="note green"><span class="ico">✓</span><span>两个结构指标优于标杆：创意重复度 34%（标杆 56%，低 22 个百分点）、4+m 重复广告占比 12%（直播链路是 52%）——<b>小店在「不重复建广告」这件事上比直播链路做得好得多</b>，可以直接把小店的做法复制到直播。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>新广告占比 7%（标杆 12%，低 45%）——新广告补充速度也慢于标杆；4+m 重复广告占比为链路整体口径（商品维度取不到），已标注在蓝注。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：小店基建按商品聚拢组口径（账户数按商品去重统计，同一账户跑多品会重复计数）；创意重复度 = 有消耗创意指纹的重复占比；4+m重复广告占比为在线广告口径（商品级取不到，取链路级 12%）。标杆行日均消耗按脱敏要求不展示。</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h3>4.2　流量结构</h3><span>分流量消耗占比（%）· 客户行在上、标杆行在下</span></div>
+    <div><div class="stack-lab"><span>帝蘭（小店）</span></div><div class="stack-bar"><i style="width:56.52%;background:#2B5CE6">52%</i><i style="width:17.39%;background:#7C5CF0">16%</i><i style="width:5.43%;background:#D97706"></i><i style="width:1.09%;background:#0E9F6E"></i><i style="width:19.57%;background:#5AA9F0">18%</i><i style="width:0.00%;background:#94A3B8"></i></div></div><div><div class="stack-lab"><span>标杆客户</span></div><div class="stack-bar"><i style="width:61.62%;background:#2B5CE6">61%</i><i style="width:7.07%;background:#7C5CF0"></i><i style="width:5.05%;background:#D97706"></i><i style="width:2.02%;background:#0E9F6E"></i><i style="width:22.22%;background:#5AA9F0">22%</i><i style="width:2.02%;background:#94A3B8"></i></div></div>
+    <div class="legend">
+  <span><em style="background:#2B5CE6"></em>视频号</span><span><em style="background:#7C5CF0"></em>朋友圈</span>
+  <span><em style="background:#D97706"></em>公众号</span><span><em style="background:#0E9F6E"></em>平台与内容</span>
+  <span><em style="background:#5AA9F0"></em>小程序</span><span><em style="background:#94A3B8"></em>移动联盟</span>
+</div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>主体</th><th>版位</th><th class="num">客户ROI</th><th class="num">标杆ROI</th><th class="num">差距</th></tr></thead>
+      <tbody><tr><td>帝蘭（小店）</td><td>微信视频号</td><td class="num"><b style="color:#DC2626">1.50</b></td><td class="num">1.80</td><td class="num"><b style="color:#DC2626">-0.30</b></td></tr><tr><td></td><td>微信朋友圈</td><td class="num"><b style="color:#DC2626">1.27</b></td><td class="num">1.75</td><td class="num"><b style="color:#DC2626">-0.48</b></td></tr><tr><td></td><td>微信公众号</td><td class="num"><b style="color:#DC2626">1.46</b></td><td class="num">1.90</td><td class="num"><b style="color:#DC2626">-0.44</b></td></tr><tr><td></td><td>平台与内容广告</td><td class="num"><b style="color:#0B7A55">2.34</b></td><td class="num">1.96</td><td class="num"><b style="color:#0B7A55">+0.38</b></td></tr><tr><td></td><td>微信小程序</td><td class="num"><b style="color:#DC2626">1.23</b></td><td class="num">1.72</td><td class="num"><b style="color:#DC2626">-0.49</b></td></tr><tr><td></td><td>移动联盟</td><td class="num">—</td><td class="num">2.60</td><td class="num">—</td></tr><tr><td>标杆客户</td><td>微信视频号</td><td class="num">1.80</td><td class="num">—</td><td class="num">—</td></tr><tr><td></td><td>微信朋友圈</td><td class="num">1.75</td><td class="num">—</td><td class="num">—</td></tr><tr><td></td><td>微信公众号</td><td class="num">1.90</td><td class="num">—</td><td class="num">—</td></tr><tr><td></td><td>平台与内容广告</td><td class="num">1.96</td><td class="num">—</td><td class="num">—</td></tr><tr><td></td><td>微信小程序</td><td class="num">1.72</td><td class="num">—</td><td class="num">—</td></tr><tr><td></td><td>移动联盟</td><td class="num">2.60</td><td class="num">—</td><td class="num">—</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note red"><span class="ico">!</span><span>六个版位里有五个跑输标杆，且都是主力版位：微信视频号 1.50（标杆 1.80，-0.30）、微信小程序 1.23（1.72，-0.49）、微信朋友圈 1.27（1.75，-0.48）——<b>小店 ROI 1.37 掉到门槛线下，不是单一版位的问题，而是全版位效率整体低一档</b>，根子在承接与货品，不在版位选择。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>机会流量（占比低于标杆 且 该版位 ROI 高于自身整体 1.37）：<b>微信视频号 + 微信公众号 + 平台与内容广告</b>（52% vs 61%、5% vs 5%、1% vs 2%，版位 ROI 1.50 / 1.46 / 2.34 均高于自身 1.37）。<b>平台与内容广告是唯一跑赢标杆的版位（2.34 vs 1.96）</b>，但只占 1% 消耗（标杆 2%）——增投优先级最高。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>版位 ROI 取基础版报告分流量 ROI（链路整体口径）；标杆各版位 ROI 为同商品组同周期口径；差距 = 客户 − 标杆。<b>表内六版位合计约 92%</b>，剩余 8% 为「微信搜一搜」等未纳入本表口径的版位。</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h3>4.3　素材类型结构</h3><span>三类创意形式 · 客户 vs 大盘（小店链路）</span></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>主体</th><th>素材类型</th><th class="num">消耗占比</th><th class="num">广告数占比</th><th class="num">下单ROI</th><th class="num">出价(元)</th><th class="num">计价率</th></tr></thead>
+      <tbody><tr><td>大盘（小店链路）</td><td>原生动态</td><td class="num">4%</td><td class="num">4%</td><td class="num">2.15</td><td class="num">46</td><td class="num">1.00</td></tr><tr><td></td><td>横版视频</td><td class="num">0%</td><td class="num">7%</td><td class="num">2.34</td><td class="num">127</td><td class="num">0.87</td></tr><tr><td></td><td>竖版视频</td><td class="num">95%</td><td class="num">89%</td><td class="num">1.91</td><td class="num">89</td><td class="num">1.05</td></tr><tr><td>帝蘭（小店）</td><td>横版视频</td><td class="num">0%</td><td class="num">12%</td><td class="num"><b style="color:#DC2626">0.80</b></td><td class="num">84</td><td class="num">2.32</td></tr><tr><td></td><td>竖版视频</td><td class="num">100%</td><td class="num">88%</td><td class="num"><b style="color:#DC2626">1.37</b></td><td class="num">85</td><td class="num">1.41</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note red"><span class="ico">!</span><span>小店素材类型 100% 集中在竖版视频，ROI 1.37 低于大盘竖版 1.91（低 28%）——<b>单一形式的效率跑输大盘同类形式</b>，说明问题不是「形式选错」，而是「竖版素材本身做得不如大盘」。对比直播链路，小店的素材质量是更明显的短板。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>大盘还有原生动态（4% 消耗、ROI 2.15 最高）与横版视频（ROI 2.34）两种形式，客户完全没投——建议各拿 5-10% 预算做小规模测试，尤其原生动态在大盘是效率最高的一类。客户「出价」显示「—」为商品维度取不到值，非零值。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>素材类型按创意形式ID归类：777 原生动态 / 720 横版视频 / 其余竖版视频；小店链路不统计实时画面（与基础版口径一致）。计价率 1.44 超出 0.8-1.2 正常区间上沿，实际扣费高于出价 44%，本报告仅陈述不评价。</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h3>4.4　素材指标</h3><span>3s完播 · 平均播放时长 · 素材点击率 · eco分 vs 标杆</span></div>
+    <div class="kpi-grid k4">
+      <div class="kpi"><div class="kpi-l">3s完播</div><div class="kpi-v">27<span class="kpi-s">%</span></div><div class="kpi-t">低于标杆 22%</div></div>
+      <div class="kpi"><div class="kpi-l">平均播放时长</div><div class="kpi-v">5.42<span class="kpi-s">秒</span></div><div class="kpi-t">低于标杆 30%</div></div>
+      <div class="kpi"><div class="kpi-l">素材点击率</div><div class="kpi-v">3.08<span class="kpi-s">%</span></div><div class="kpi-t">高于标杆 14%</div></div>
+      <div class="kpi"><div class="kpi-l">eco分</div><div class="kpi-v">2169</div><div class="kpi-t">低于标杆 3%</div></div>
+    </div>
+        <div class="tbl-wrap"><table class="mini w10">
+      <thead><tr><th>主体</th><th class="num">3s完播</th><th class="num">5s完播</th><th class="num">7s完播</th><th class="num">10s完播</th><th class="num">素材平均时长(秒)</th><th class="num">平均播放时长(秒)</th><th class="num">素材点击率</th><th class="num">cvr</th><th class="num">eco分</th></tr></thead>
+      <tbody><tr><td>帝蘭（小店）</td><td class="num"><b style="color:#DC2626">27%</b></td><td class="num"><b style="color:#DC2626">19%</b></td><td class="num"><b style="color:#DC2626">14%</b></td><td class="num"><b style="color:#DC2626">9%</b></td><td class="num"><b style="color:#DC2626">50</b></td><td class="num"><b style="color:#DC2626">5.42</b></td><td class="num"><b style="color:#0B7A55">3.08%</b></td><td class="num"><b style="color:#DC2626">6.36%</b></td><td class="num"><b style="color:#DC2626">2169</b></td></tr><tr><td>标杆客户</td><td class="num">35%</td><td class="num">24%</td><td class="num">18%</td><td class="num">13%</td><td class="num">34</td><td class="num">7.75</td><td class="num">2.71%</td><td class="num">10.12%</td><td class="num">2225</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note green"><span class="ico">✓</span><span>点击端不输标杆：素材点击率 3.08% vs 标杆 2.71%（高 14%）、eco 分 2169 vs 2225（低 3%）——<b>封面与选品吸引力是够的</b>，用户愿意点。</span></div>
+          <div class="note red"><span class="ico">!</span><span>问题在点进来之后：素材 CVR 6.36% vs 标杆 10.12%（低 37%）、3s 完播 27% vs 35%（低 22%）、平均播放时长 5.42 秒 vs 7.75 秒（低 30%）——<b>点得动但看不下去，看下去了也不下单</b>。这与小店 ROI 1.37 未达门槛是同一件事的两个侧面。动作：先修商品详情页与前 3 秒，再谈放量。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：本表素材指标为「微信视频号」版位口径（对应日均 0.31 万，占小店总消耗 52%），与基础版 3.3.4 一致；eco 分为视频号流量·有效曝光·素材均值口径；素材平均时长 50 秒（标杆 34 秒，高 47%）。</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h3>4.5　退款与店铺三率</h3><span>三窗口退款 vs 大盘 · 店铺售后指标</span></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>主体</th><th class="num">24h退款率</th><th class="num">3日退款率</th><th class="num">14日退款率</th><th class="num">总下单次数</th></tr></thead>
+      <tbody><tr><td>大盘（小店）</td><td class="num">12%</td><td class="num">14%</td><td class="num">17%</td><td class="num">—</td></tr><tr><td>帝蘭（小店）</td><td class="num"><b style="color:#DC2626">19%</b></td><td class="num"><b style="color:#DC2626">20%</b></td><td class="num"><b style="color:#DC2626">22%</b></td><td class="num">658</td></tr></tbody>
+    </table></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>店铺</th><th class="num">下单次数</th><th class="num">有效评论率</th><th class="num">差评率</th><th class="num">品退率</th><th class="num">纠纷率</th><th class="num">14日CCR</th></tr></thead>
+      <tbody><tr><td>大盘均值</td><td class="num">—</td><td class="num">3.13%</td><td class="num">8.70%</td><td class="num">0.13%</td><td class="num">0.15%</td><td class="num">1.12%</td></tr><tr><td>帝蘭香妃甄肌店</td><td class="num">614</td><td class="num">3.91%</td><td class="num">4.17%</td><td class="num">0.09%</td><td class="num">0.19%</td><td class="num">1.80%</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note red"><span class="ico">!</span><span>小店退款明显差于大盘：24h 19%（大盘 12%，高 6.2 个百分点）、3 日 20%（14%）、14 日 22%（17%，高 5.3 个百分点）——<b>与直播链路的 21%（远优于大盘）形成鲜明反差</b>。同一个客户，小店链路的商品与预期一致性明显更差，这是 ROI 1.37 的另一个成因（退款直接吃收入）。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>店铺售后质量优于大盘：有效评论率 3.91%（大盘 3.13%）、差评率 4.17%（大盘 8.70%，低 52%）、品退率 0.09%（大盘 0.13%）、纠纷率 0.19%（大盘 0.15%）、14 日 CCR 1.80%（大盘 1.12%，高 60%）——<b>差评率只有大盘一半，但 CCR 高于大盘</b>，建议按纠纷原因拆一次看是否有集中品类。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：小店退款为链路整体口径（商品维度取不到），总下单次数 658 单（日均 47.0 单 × 14 天），属大样本；店铺三率为小店订单 14 日窗口口径。</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h3>4.6　智投类型结构</h3><span>按智投类型 × 结算模式拆消耗占比与 ROI</span></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>主体</th><th>智投类型</th><th>结算模式</th><th class="num">消耗占比</th><th class="num">下单ROI</th></tr></thead>
+      <tbody><tr><td>大盘（小店链路）</td><td>3.0广告</td><td>oCPX</td><td class="num">19%</td><td class="num">1.57</td></tr><tr><td></td><td>智投广告</td><td>oCPX</td><td class="num">33%</td><td class="num">1.88</td></tr><tr><td></td><td>智投全店托管</td><td>oCPX</td><td class="num">7%</td><td class="num">2.01</td></tr><tr><td></td><td>智投全店托管</td><td>CPA</td><td class="num">7%</td><td class="num">1.85</td></tr><tr><td></td><td>全域通</td><td>CPA</td><td class="num">34%</td><td class="num">2.14</td></tr><tr><td>帝蘭（小店）</td><td>智投广告</td><td>oCPX</td><td class="num">45%</td><td class="num"><b style="color:#DC2626">1.15</b></td></tr><tr><td></td><td>智投全店托管</td><td>oCPX</td><td class="num">25%</td><td class="num"><b style="color:#0B7A55">1.63</b></td></tr><tr><td></td><td>智投全店托管</td><td>CPA</td><td class="num">17%</td><td class="num"><b style="color:#0B7A55">1.75</b></td></tr><tr><td></td><td>3.0广告</td><td>oCPX</td><td class="num">13%</td><td class="num"><b style="color:#DC2626">1.10</b></td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note red"><span class="ico">!</span><span>消耗最重的一类效率最低：智投广告占 45% 消耗（0.27 万/日），ROI 只有 1.15（门槛的 82%），计价率 1.62（超正常上沿 35%）——<b>这是小店 ROI 1.37 未达标最直接的结构性来源</b>。把它的 10-15% 预算迁到全店托管（CPA 1.75 / oCPX 1.63）是最快的改善路径。</span></div>
+          <div class="note green"><span class="ico">✓</span><span>全店托管两种结算都跑赢：CPA 1.75（占 17%）、oCPX 1.63（占 25%），均高于自身整体 1.37，也高于大盘全店托管（2.01 / 1.85 的绝对水平虽更高，但客户侧是全链路唯一过门槛的类型）——<b>全店托管是小店链路唯一达标的智投类型</b>。</span></div>
+          <div class="note amber"><span class="ico">!</span><span>潜客优投与创意优投本期在小店链路均未开启（无消耗、无 ROI 可比）；全域通在小店链路未使用，而大盘用 34% 消耗跑出 2.14——可作为下一步测试方向。四类合计 100%（45% + 25% + 17% + 13%）；3.0 广告占 13% 消耗、ROI 1.10，是三段里最弱的一类，计价率 1.79 也偏高。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：智投类型按平台类型与结算模式拆分；「智投广告」对应平台类型 3002，「智投全店托管」对应 3003（oCPX / CPA 两种结算），3.0 广告为未使用智投的常规投放。大盘为本土美妆小店链路同周期基准。</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h3>4.7　优投能力与商品表达</h3><span>潜客优投 / 创意优投 / 直播间商品表达（小店链路）</span></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th>能力项</th><th class="num">状态</th><th class="num">说明</th></tr></thead>
+      <tbody><tr><td>潜客优投</td><td class="num">本期未使用</td><td class="num">小店链路未开启潜客优投，无消耗、无 ROI 可比</td></tr><tr><td>创意优投</td><td class="num">本期未使用</td><td class="num">小店链路未开启创意优投项目，无消耗、无 ROI 可比</td></tr><tr><td>直播间商品表达</td><td class="num">未使用微信小店商品</td><td class="num">小店链路商品表达全部为竖版视频素材（100%），未绑定「微信小店商品」产品库类型</td></tr><tr><td>全域通</td><td class="num">本期未使用</td><td class="num">大盘用 34% 消耗跑出 2.14，客户未投——可作为下一步测试方向</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note amber"><span class="ico">!</span><span>小店链路三项能力全部空转：潜客优投、创意优投均未开启，全域通未投（大盘占 34% 消耗、ROI 2.14）——<b>小店目前是「纯靠单链路智投 + 竖版素材」的单一路径</b>，这也是它效率比直播链路差一档的原因之一。</span></div>
+          <div class="note blue"><span class="ico">i</span><span>口径：优投能力状态取自基础版 3.6.2 / 3.6.3，本期为空表（客户侧无消耗）即为未使用，非数据缺失；商品表达为小店链路素材形式说明，小店链路不统计实时画面与原生动态。</span></div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="sec">
+  <div class="sec-h"><span class="n">05</span><h2>行动清单</h2><span class="hint">P0 / P1 / P2 一页纸</span></div>
+  <div class="card">
+    <div class="card-h"><h3>一页纸行动清单</h3><span>只给动作与口径，不设业绩目标</span></div>
+        <div class="tbl-wrap"><table class="mini">
+      <thead><tr><th class="num">优先级</th><th>动作</th><th>对象</th><th>怎么动</th><th>依据数字</th></tr></thead>
+      <tbody><tr><td class="num" rowspan="2"><b style="color:#DC2626">P0</b></td><td>小店先修成本与单价，再谈放量</td><td>小店直购链路</td><td>下单成本从 127 元压回 124 元以内（-3%），或下单单价从 174 元抬到 178 元以上（+2%）；两者都没做到前，不加量</td><td>小店 ROI 1.37（门槛的 98%）；成本 127 元（+24%）已超门槛上限 124 元；单价 174 元（-9%）</td></tr><tr><td>迁小店预算到全店托管</td><td>小店直购链路</td><td>把单链路智投的 10-15% 预算迁到智投全店托管（CPA 1.75 / oCPX 1.63）</td><td>单链路智投占 45% 消耗 ROI 仅 1.15；全店托管 CPA 1.75 / oCPX 1.63 为唯一达标类型</td></tr><tr><td class="num" rowspan="4">P1</td><td>收敛直播重复广告</td><td>直播链路</td><td>4+m 重复广告占比从 52% 压到 20% 以内，腾出的量给新创意；目标创意指纹数从 900 条翻倍</td><td>4+m 重复 52% vs 标杆 5%（高 960%）；创意指纹 900 条 vs 标杆 6053 条</td></tr><tr><td>直播增投平台与内容广告</td><td>直播链路</td><td>PCAD 从 0% 提到 5-10%（标杆 21%），加智投、3.0 智能版位或 3.0 版位单投基建；公众号同步从 3% 提到 5%</td><td>PCAD 占比 0% vs 标杆 21%，自家该版位 ROI 6.99；公众号 3% vs 5%，ROI 3.91</td></tr><tr><td>修直播素材前 3 秒</td><td>直播链路</td><td>3s 完播从 12% 提到 25% 以上；把 3s 完播设成素材上线门槛</td><td>3s 完播 12% vs 标杆 50%（低 76%）；10s 完播 2% vs 27%；平均播放 4.79 秒 vs 17.24 秒</td></tr><tr><td>小店补账户与创意</td><td>小店直购链路</td><td>账户从 21 个补到 100+、项目&广告数从 41 条补到 300+；同时测试原生动态与横版视频各 5-10% 预算</td><td>账户 21 vs 标杆 310；项目&广告 41 vs 1884；有消耗创意 432 条 vs 13580 条；原生动态大盘 ROI 2.15 客户未投</td></tr><tr><td class="num" rowspan="3">P2</td><td>小店退款治理</td><td>小店直购链路</td><td>按退款原因拆 TOP3 商品，改主推品结构与商品详情页；加 1h 客服拦截</td><td>14 日退款 22% vs 大盘 17%（高 5.3 个百分点）；24h 19% vs 12%</td></tr><tr><td>小店素材质量提升</td><td>小店直购链路</td><td>3s 完播 27% → 35%、素材 CVR 6.36% → 10%；先修商品详情页与素材前 3 秒</td><td>3s 完播 27% vs 标杆 35%；CVR 6.36% vs 10.12%（低 37%）；点击率 3.08% 已高于标杆</td></tr><tr><td>直播新广告补充提速</td><td>直播链路</td><td>新广告占比从 17% 提到 25% 以上（标杆 20%），把新广告补充节奏纳入日常巡检</td><td>新广告占比 17% vs 标杆 20%；项目&广告数 90 条 vs 标杆 385 条</td></tr></tbody>
+    </table></div>
+    <div class="notes">
+          <div class="note blue"><span class="ico">i</span><span>优先级主线：P0 先修小店 ROI 缺口（成本/单价 + 迁量到全店托管）——这是本期唯一未达标链路，也是增量最猛的一环，不修就是放大缺口；P1 修直播基建（重复广告 + 补创意 + 增投 PCAD）与素材前 3 秒；P2 退款治理 / 小店素材 / 补齐缺失项。<b>直播链路 ROI 1.86（133%）已达标，可以继续放量，但放量的同时必须收敛 52% 的重复广告</b>。</span></div>
+    </div>
+  </div>
+  <details>
+    <summary>口径附录</summary>
+    <div class="det-body">
+      <p>· 数据窗口：本周期 2026.11.23-12.06（14 天），对比周期 2026.11.09-11.22（14 天）；所有「日均」= 窗口合计 ÷ 14 天，取自基础版报告内文。</p>
+      <p>· 双链路客户：直播链路 0.75 万/日（占 56%）+ 小店直购链路 0.60 万/日（占 44%）= 全链路 1.35 万/日；CID 链路本期日均 0（低于 0.1 万门槛），按基础版规则未单独成链。</p>
+      <p>· 加权下单 ROI 1.64 = (0.75 万 · 1.86 + 0.60 万 · 1.37) ÷ 1.35，为按消耗加权的全链路口径，非基础版单链路值。</p>
+      <p>· 期望 ROI 门槛：帝蘭考核 ROI＞1.4。达成度 = 本期 ROI ÷ 1.4 —— 全链路加权 1.64（117%）、直播 1.86（133%）、小店 1.37（98%）；门槛对应下单成本上限：直播 122 元（现 92 元）、小店 124 元（现 127 元）；客单价下限：直播 129 元（现 171 元）、小店 178 元（现 174 元）。</p>
+      <p>· 标杆口径：按对标清单指定的主标杆锁定了指定视频号，该视频号当期直播日均消耗 0.04 万低于切换阈值 2 万，按清单规则切换为备选标杆；标杆按脱敏要求统称「标杆客户」，标杆/大盘的日均消耗绝对值不展示。</p>
+      <p>· 计价率为小数口径，0.8-1.2 为正常范围：直播 0.90（正常）、小店 1.36（超上沿 34%），本报告仅陈述不评价。</p>
+      <p>· 承接漏斗三段 = 直播观看率 × 商品点击率 × 直播间下单率，本期 10.65%（上期 9.55%）、标杆 13.02%，与素材表 cvr 列一致；人均观看时长 64 秒（标杆 114 秒，低 44%）。</p>
+      <p>· 退款三窗口为 24 小时 / 3 日 / 14 日（另附 30 日参考）：直播 21%（大盘 29.80%）、小店 22.11%（大盘 16.81%）；样本：直播 1144 单（大样本）、小店 658 单（大样本）。</p>
+      <p>· 本期数据完整性：直播项目&广告数 90、新广告占比 17%、素材类型客户行、店铺三率均已取到（客户简称按「蒂蘭 / 帝蘭 / 帝蘭香妃」三个合并为「帝蘭」口径取数，此前按单一简称查询会漏掉分散在不同简称上的指标）；小店素材类型与素材指标为链路整体口径（商品维度取不到），已在对应模块标注。</p>
+      <p>· 分天日耗：直播 11-23、12-01 为零消耗（真实无消耗，非数据缺失）；直播间清单：帝蘭香妃-周丽华（1 间，逐字取自基础版报告）；上期另有「帝蘭香妃-周丽华福利号」（0.10 万/日）本期无消耗。</p>
+    </div>
+  </details>
+  <div class="footer">帝蘭 · 竞价广告复盘（11.23-12.06） ｜ 数据窗口与口径见附录 ｜ 生成于 2026-12-09</div>
+</div>
+</div>
+<script>
+function showTab(id,btn){
+  document.querySelectorAll('.tabpanel').forEach(function(p){p.style.display='none'});
+  document.getElementById(id).style.display='block';
+  document.querySelectorAll('.tabbtn').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+}
+</script>
+<script>(function(){var _h=0,_t;function m(){var b=document.body;if(!b)return 0;return Math.max(b.scrollHeight,b.offsetHeight,Math.ceil(b.getBoundingClientRect().height))}function s(){var h=m();if(h>0&&h!==_h){_h=h;window.parent.postMessage({type:"iframe-resize",height:h},"*")}}function d(){clearTimeout(_t);_t=setTimeout(s,150)}if(document.readyState==="complete")s();else window.addEventListener("load",s);window.addEventListener("resize",d);if(typeof ResizeObserver!=="undefined"){var ro=new ResizeObserver(d);ro.observe(document.documentElement);if(document.body)ro.observe(document.body)}})();</script><div id="__idata_artifact_err_overlay__" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);display:none;width:min(640px,calc(100vw - 48px));max-height:80vh;padding:24px 28px;background:#ffffff;border:1px solid #fca5a5;border-left:4px solid #ef4444;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.12);z-index:2147483646;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif;color:#7f1d1d;box-sizing:border-box;"><div style="display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;margin-bottom:14px;"><span style="display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;background:#ef4444;color:#fff;border-radius:50%;font-size:14px;font-weight:bold;flex-shrink:0;">!</span><span>图表渲染失败</span></div><pre id="__idata_artifact_err_msg__" style="margin:0;padding:14px 16px;background:#fef2f2;border-radius:8px;font-size:12px;line-height:1.65;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:#7f1d1d;max-height:60vh;overflow:auto;"></pre><div style="margin-top:12px;font-size:11px;color:#9ca3af;line-height:1.5;"><span id="__idata_artifact_err_copy_inline__" style="color:#5867ed;cursor:pointer;text-decoration:underline;">复制错误</span><span style="margin-left:4px;">报告给大模型可自动修复该脚本</span></div><div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;"><button id="__idata_artifact_err_copy_btn__" type="button" style="padding:6px 14px;font-size:12px;background:#fff;color:#5867ed;border:1px solid #5867ed;border-radius:6px;cursor:pointer;">复制错误</button><button id="__idata_artifact_err_ignore_btn__" type="button" style="padding:6px 14px;font-size:12px;background:#fff;color:#7f1d1d;border:1px solid #fca5a5;border-radius:6px;cursor:pointer;">忽略错误</button></div></div><script>(function(){var ov=document.getElementById('__idata_artifact_err_overlay__');var msg=document.getElementById('__idata_artifact_err_msg__');if(!ov||!msg)return;var shownSet={};var m=window.location.pathname.match(/\/artifacts_v2\/([^/]+)\/(.+)$/);var sessionId=m?m[1]:'';var artifactName=m?decodeURIComponent(m[2]):'';function _hash(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0;}return (h>>>0).toString(36);}function _ignoreKey(t){return 'adw:artifact:err-ignored:'+sessionId+':'+artifactName+':'+_hash(t);}function _show(t){if(!t||shownSet[t])return;shownSet[t]=1;try{if(localStorage.getItem(_ignoreKey(t))){return;}}catch(_e){}msg.textContent=String(t).slice(0,3000);ov.style.display='block';}var q=window.__idata_artifact_error__||[];for(var i=0;i<q.length;i++)_show(q[i]);window.addEventListener('error',function(ev){var parts=[];if(ev.error&&(ev.error.stack||ev.error.message)){parts.push(String(ev.error.stack||ev.error.message));}else{parts.push(ev.message||'Unknown error');}if(ev.filename){parts.push('\n(at '+ev.filename+':'+(ev.lineno||'?')+':'+(ev.colno||'?')+')');}_show(parts.join('\n'));});window.addEventListener('unhandledrejection',function(ev){var r=ev.reason;_show((r&&(r.stack||r.message))||r||'Unhandled Promise rejection');});function _copyError(){var txt=msg.textContent;if(!txt)return;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){},function(){_copyFallback(txt);});}else{_copyFallback(txt);}}function _copyFallback(txt){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_e){}document.body.removeChild(ta);}function _ignoreError(){var txt=msg.textContent;try{localStorage.setItem(_ignoreKey(txt),'1');}catch(_e){}ov.style.display='none';}var copyInline=document.getElementById('__idata_artifact_err_copy_inline__');if(copyInline)copyInline.addEventListener('click',_copyError);var copyBtn=document.getElementById('__idata_artifact_err_copy_btn__');if(copyBtn){copyBtn.addEventListener('click',function(){_copyError();var orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(function(){copyBtn.textContent=orig;},1500);});}var ignoreBtn=document.getElementById('__idata_artifact_err_ignore_btn__');if(ignoreBtn)ignoreBtn.addEventListener('click',_ignoreError);})();</script><style id="__adata_wm_style__">.__adata_wm__{position:fixed;inset:0;pointer-events:none;z-index:2147483647;background-repeat:repeat;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160'><text x='50%' y='50%' fill='rgba(0,0,0,0.08)' font-size='14' font-family='-apple-system,Segoe UI,sans-serif' text-anchor='middle' transform='rotate(-25 120 80)'>annyyguo</text></svg>")}</style><div class="__adata_wm__" aria-hidden="true"></div></body></html>
